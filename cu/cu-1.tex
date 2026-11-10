@@ -1,0 +1,178 @@
+%!TEX root = ../proyecto.tex
+
+% Plantilla para caso de uso sencillo con ejemplos de comandos e intrucciones.
+%-------------------------------------- COMIENZA descripción del caso de uso.
+
+\begin{UseCase}{CU1}{Crear cuenta de paciente}{
+		% La descripción debe describir el evento de inicio del caso de uso, Breve descripción de la trayectoria y estado final del caso de uso.
+		Cuando una persona quiera crear una cuenta como paciente para recibir consultas de la clínica, da de alta su cuenta insertando los datos que se le piden en el formulario de crear paciente. Tras llenar de manera correcta el formulario, el sistema crea su cuenta y podrá acceder a las funciones de la página.
+	}
+	\UCitem{Versión}{\color{Gray}
+		0.1 % Ponga un número de versión, 
+	}\UCitem{Autor}{\color{Gray}
+		. % Analista responsable de especificar el CU
+	}\UCitem{Supervisa}{\color{Gray}
+		. % Analista responsable de verificar que está correcto.
+		% TODO: Dar de alta al actor Usuario
+	}\UCitem{Actor}{
+		\hyperlink{Paciente}{Paciente} % No olvide dar de alta el actor.
+	}\UCitem{Propósito}{\begin{Titemize}%Indique los fines, objetivos, propósitos o valores agregados del Caso de uso.
+			\Titem Que los pacientes puedan usar el sistema.
+			\Titem Que el sistema sepa que usuarios acceden al sistema.
+			\Titem Que el sistema sepa que información mostrarle a cada usuario.
+		\end{Titemize}
+	}\UCitem{Entradas}{\begin{Titemize}
+			% TODO: Dar de alta las entidades que se listan.
+			\Titem \hyperlink{Paciente.curp}{CURP del paciente}. % El identificador no acepta acentos, espacios ni eñes.
+
+			\Titem \hyperlink{Paciente.nombre}{Nombre del paciente}. % El identificador no acepta acentos, espacios ni eñes.
+			
+			\Titem \hyperlink{Paciente.primerApellido}{Primer apellido del paciente}. % Liste todos los datos de entrada
+			
+			\Titem \hyperlink{Paciente.segundoApellido}{Segundo apellido del paciente}. % Liste todos los datos de entrada
+			
+			\Titem \hyperlink{Paciente.genero}{Género del paciente}. % Liste todos los datos de entrada
+			
+			\Titem \hyperlink{Paciente.nacimiento}{Fecha de Nacimiento del paciente}. % Liste todos los datos de entrada
+			
+			\Titem \hyperlink{Paciente.telefono}{Teléfono personal del paciente}. % Liste todos los datos de entrada
+			
+			\Titem \hyperlink{Paciente.correo}{Correo del paciente} con el cual accederá a su cuenta. % Liste todos los datos de entradas
+			
+			\Titem \hyperlink{Paciente.password}{Contraseña del Paciente} la cual deberá ingresar dos veces. % Liste todos los datos de entrada
+			
+			\Titem \hyperlink{Paciente.password}{Confirmar Contraseña del Paciente} la cual deberá ingresar dos veces.
+			
+			\Titem \hyperlink{CodigoPostal.id}{Código postal donde vive el paciente}.
+					
+			\Titem \hyperlink{Colonia.nombre}{Colonia donde vive el paciente}.
+			
+			\Titem \hyperlink{Municipio.nombre}{Municipio donde vive el paciente}.
+
+			\Titem \hyperlink{Entidad.nombre}{Entidad federativa donde vive el paciente}.
+			
+			\Titem \hyperlink{Domicilio.calle}{Calle donde vive el paciente}.
+			
+			\Titem \hyperlink{Domicilio.exterior}{Número exterior de la calle donde vive el paciente}.                
+
+			\Titem \hyperlink{Domicilio.interior}{Número interior de la vivienda del paciente}.                
+		\end{Titemize}
+	}\UCitem{Origen}{\begin{Titemize}
+			\Titem Se introducen desde el teclado. % Indique por qué medio se introducen los datos, 
+			\Titem Seleccionando con el mouse.   
+			\Titem Selecciona la ubicación del usuario desde un mapa de Google Maps. % Si es más de uno, indique qué datos corresponden a cada medio de entrada.
+		\end{Titemize}
+	}\UCitem{Salidas}{\begin{Titemize}
+			% TODO: Dar de alta las entidades que se listan.
+			\Titem Alerta con mensaje de éxito.
+		\end{Titemize}
+	}\UCitem{Destino}{\begin{Titemize}
+			\Titem Se muestra en la pantalla \IUref{IU1}{Inicio Paciente}. % Indique por qué medio se muestran los datos, 
+			
+		\end{Titemize}
+	}\UCitem{Precondiciones}{\begin{Titemize}
+			% Incluya precondiciones lógicas, de negocio e incluso las que debe atender el usuario. 
+			% Muchas precondiciones provienen de reglas de negocios, otras estarán asociadas a manejo de errores.
+			% Otras están relacionadas con casos de uso que deben ejecutarse previamente, como registrar un producto.
+			\Titem No debe haber una cuenta registrada con la CURP o correo del paciente.
+		\end{Titemize}
+	}\UCitem{Postcondiciones}{\begin{Titemize}
+			% Indique todas las postcondiciones.
+			% Por ejemplo, Cambios en el sistema.
+			% Cambios en la BD una vez terminado el CU.
+			% Efectos colaterales.
+			% Condiciones de término.
+			\Titem Habrá en el sistema un nuevo paciente registrado.
+			\Titem El paciente podrá iniciar sesión en el sistema.
+		\end{Titemize}
+	}\UCitem{Errores}{\begin{Titemize}
+			% Escriba todos los errores que puedan ocurrir en el sistema, para cada error recuerde:
+			% Ponerle un identificador.
+			% Describir la condición o escenario que detona el error.
+			% Describir la forma en que debe reaccionar el sistema: si la reacción corresponde a varios pasos, use mejor una trayectoria alternativa.
+			% Relacione el error con la trayectoria principal.
+			\Titem {\bf \hypertarget{CU1.E1}{E1}}: Si el paciente deja uno de los campos obligatorios en blanco, o el dato proporcionado no corresponde al tipo, fotmato o lonjitud especificada, el sistema detiene al paciente de crear su cuenta y le pide que llene o corrija los datos correspondientes. Continúa en el paso \ref{cu1.introduceDatos}.
+			\Titem {\bf \hypertarget{CU1.E2}{E2}}: Si en el campo de confirmar contraseña el paciente introduce una contraseña distinta de la que escribió en el campo de contraseña, el sistema detiene al paciente de crear su cuenta y le pide que los dos campos mencionados sean iguales. Continúa en el paso \ref{cu1.introduceDatos}.
+			\Titem {\bf \hypertarget{CU1.E3}{E3}}: Cuando el paciente presione el botón de crear cuenta y haya introducido un correo o curp que ya tiene una cuenta vinculada, el sistema detiene al paciente de crear su cuenta y le informa que no puede registrarse utilizando dicho correo o curp ya que estos ya están registrados. Continúa en el paso \ref{cu1.introduceDatos}.
+			\Titem {\bf \hypertarget{CU1.E4}{E4}}: Cuando el paciente ingrese una fecha de nacimiento que indique que el paciente tiene menos de 18 años, el sistema no le permitirá crear su cuenta y le indicará al usuario que debe ser mayor de edad para utilizar el sistema. Continúa en el paso \ref{cu1.introduceDatos}.
+		\end{Titemize}
+	}\UCitem{Tipo}{
+		% Especifique el tipo de caso de uso, puede ser: "Caso de uso primario" o 
+		% "Viene de \\hyperref{CUY}{CUY nombre del CU}" cuando se desprende desde otro caso de uso mediante un extends.
+		Caso de uso primario.
+	}\UCitem{Observaciones}{
+		% Indique las observaciones al caso de uso, las cuales pueden ser:
+		% - Ninguna
+		% - Dudas sobre el procedimiento o la especificación.
+		% - Issues detectados.
+		% - Suposiciones realizadas.
+		% - Cualquier otra especificación que considere pertinente que no pudo colocarse en los demás atributos del Caso de uso.
+		% - Aclaraciones.
+		% - Notas para el usuario o desarrollador.
+		% - Pendientes (TODO's) en caso de no usar los comentarios.
+		No se contempla el uso del sistema para menores de edad.
+	}
+\end{UseCase}
+
+%--------------------------------------
+\begin{UCtrayectoria}
+	% Cada paso debe iniciar con un verbo en infinitivo, siempre especificando el objetivo del paso más la acción en concreto.
+	% \UCpaso[\UCactor] se refiere al actor y \UCpaso se refiere al sistema.
+	% A continuación vienen ejemplos de pasos:
+	% En el siguiente paso: "Ingresa al sistema" es el objetivo del paso y "escribiendo la URL de la aplicación" es la acción en concreto.
+	
+	\UCpaso [\UCactor] Ingresa al sistema escribiendo la URL de la aplicación.
+	\UCpaso Muestra a la pantalla principal.
+	\UCpaso [\UCactor] Solicita registrar su cuenta presionando el enlace \IUbutton{Crear cuenta}.
+	\UCpaso Solicita los datos el paciente mediante la pantalla \IUref{IU2}{Crear Cuenta}.
+	% En el siguiente paso se referencia una interfaz:
+	\UCpaso [\UCactor] \label{cu1.introduceDatos} Proporciona sus datos \Trayref{CU1}{A}.
+
+	\UCpaso [\UCactor] Presiona el botón de \IUbutton{crear cuenta}.
+	% En el siguiente paso está etiquetado para ser referenciado por un error o trayectoria alternativa:
+	\UCpaso [\UCsist] Verifica que todos los campos obligatorios estén llenos \ErrorRef{CU1}{E1}{Llenar campos vacíos}.
+	\UCpaso Verifica que todos los datos proporcionados cumplan con su especificación de formato, tipo y tamaño.
+
+	\UCpaso [\UCsist] Verifica que la confirmación de contraseña sea igual a la contraseña \ErrorRef{CU1}{E2}{Campos de confirmar contraseña y contraseña no son iguales}.
+	\UCpaso [\UCsist] Verifica que el correo ingresado no tenga una cuenta ya existente \ErrorRef{CU1}{E3}{Cuenta ya existente}.
+	\UCpaso [\UCsist] Verifica que la CURP ingresada no tenga una cuenta ya existente \ErrorRef{CU1}{E3}{Cuenta ya existente}.
+	\UCpaso [\UCsist] Verifica que el paciente sea mayor de edad \ErrorRef{CU1}{E4}{Fecha de nacimiento inválida}.
+	\UCpaso Crea la cuenta del usuario.
+	\UCpaso [\UCsist] Manda mensaje de cuenta creada con éxito y manda al usuario a la pantalla de \IUref{IU1}{Inicio Paciente}.
+	% En el siguiente paso se referencia un error.
+	
+\end{UCtrayectoria}
+
+%--------------------------------------
+% Las trayectorias alternativas se identifican con letras: A, B, C, etc.
+\begin{UCtrayectoriaA}{CU1}{A}{La fecha de nacimiento indica que el paciente es menor de edad}
+	\UCpaso [\UCsist] Muestra al paciente los campos para agregar los datos de su familiar.
+	
+	\UCpaso [\UCactor] Llena el campo de nombre escribiendo el nombre del familiar en el campo de nombre.
+	\UCpaso [\UCactor] Llena el campo de primer apellido escribiendo el primer apellido de su familiar en el campo de primer apellido.
+	\UCpaso [\UCactor] Llena el campo de segundo apellido escribiendo el segundo apellido de su familiar en el campo de segundo apellido.
+	\UCpaso [\UCactor] Llena el campo de fecha de nacimiento seleccionando el día de nacimiento de su familiar en el calendario que se proporciona en el formulario.
+	\UCpaso [\UCactor] Llena el campo de género seleccionando en la casilla de opciones de género una de las tres posibles opciones: masculino, femenino u otros.
+	\UCpaso [\UCactor] Llena el campo de teléfono escribiendo en la casilla de teléfono un número válido de 10 dígitos.
+	
+	\UCpaso [\UCsist] Verifica que la edad del familiar del paciente sea mayor de 18 años \ErrorRef{CU1}{E8}{Familiar menor de edad}.
+	
+	% Se puede desprender otra trayectoria alternativa si es necesario.
+	% Finalice la trayectoria indicando si la ejecución se integra a la trayectoria anterior o si termina la ejecución del CU.
+	% Verifique que la redacción de la trayectoria deje en claro si el objetivo del CU se alcanzó o no.
+	\UCpaso[] El Caso de Uso continúa en el paso \ref{cu1.introduceCodigoPostal}.
+\end{UCtrayectoriaA}
+
+%--------------------------------------
+% Puntos de extensión
+
+\begin{UCtrayectoriaA}{CU1}{B}{El sistema posicionó de manera incorrecta el domicilio del usuario en el mapa}
+	\UCpaso[\UCactor] El paciente corrige la posición presionando la ubicación correcta en el mapa.
+	% Se puede desprender otra trayectoria alternativa si es necesario.
+	% Finalice la trayectoria indicando si la ejecución se integra a la trayectoria anterior o si termina la ejecución del CU.
+	% Verifique que la redacción de la trayectoria deje en claro si el objetivo del CU se alcanzó o no.
+	\UCpaso[] El Caso de Uso continúa en el paso 15 {\bf \hypertarget{CU1.E7}{E7}}
+	\ref{cu1.introduceDatos}.
+\end{UCtrayectoriaA}
+
+%-------------------------------------- TERMINA descripción del caso de uso.

@@ -1,0 +1,48 @@
+% !TeX root = ../proyecto.tex
+%--------------------------------------
+\section{IU12 Pantalla de Perfil del Terapeuta}
+
+\subsection{Objetivo}
+\cdtInstrucciones{Pantalla a la que tiene acceso un terapeuta una vez que haya creado su cuenta e iniciado sesión, en la cual tendrá acceso a la visualización y edición de sus datos personales, consultorios, certificaciones, títulos y comentarios con calificaciones de los pacientes.}
+
+\subsection{Diseño}
+\cdtInstrucciones{Tras iniciar sesión, el usuario puede visualizar y editar sus datos personales, ubicación de consultorios, certificaciones, títulos, y ver los comentarios con calificaciones recibidos de los pacientes.}
+
+\IUfig[.7]{perfilTerapeuta1}{IU53}{Perfil Terapeuta - Parte 1.}
+
+\IUfig[.7]{perfilTerapeuta2}{IU53}{Perfil Terapeuta - Parte 2.}
+
+%\IUfig[ancho de la figura: valor entre 1 y .1]{Nombre corto de la pantalla sin espacios ni acentos}{IUXX}{Nombre largo de la pantalla.}
+
+\subsection{Salidas}
+
+\cdtInstrucciones{Coinciden con el caso de {CU1}}
+
+\subsection{Entradas}
+
+\begin{itemize}
+	\item No tiene
+\end{itemize}
+
+\subsection{Comandos}
+\cdtInstrucciones{Describa cada control (botones, áreas de drag and drop, componentes interactivos, animaciones, etc.) que se pueden utilizar dentro de la pantalla indicando qué hacen y si cambia de pantalla.}
+
+\begin{itemize}
+	\item \IUbutton{Editar Datos Personales}: Permite al usuario editar su información personal, como nombre, apellido, fecha de nacimiento, género, teléfono, etc.
+	\item \IUbutton{Añadir y Editar Consultorio}: Permite al usuario añadir o editar la información de sus consultorios, incluyendo la ubicación en el mapa.
+	\item \IUbutton{Añadir Certificación}: Permite al usuario añadir una nueva certificación a su perfil, especificando el nombre, descripción, clasificación, fecha de adquisición y subir el documento en formato PDF.
+	\item \IUbutton{Editar Certificación}: Permite al usuario editar las certificaciones existentes.
+	\item \IUbutton{Añadir Título}: Permite al usuario añadir un nuevo título a su perfil, especificando el nombre, tipo de titulación (licenciatura, maestría, doctorado), descripción, clasificación, fecha de adquisición y subir el documento en formato PDF.
+	\item \IUbutton{Editar Título}: Permite al usuario editar los títulos existentes.
+\end{itemize}
+
+\subsection{Componentes Interactivos}
+\cdtInstrucciones{Describe los componentes interactivos presentes en la pantalla.}
+
+\begin{itemize}
+	\item \textbf{Datos Personales:} Muestra la información personal del terapeuta incluyendo nombre, apellidos, RFC, fecha de nacimiento, género, teléfono, correo electrónico, especialidades y años de experiencia.
+	\item \textbf{Lista de Consultorios:} Muestra la lista de consultorios del terapeuta con su ubicación en un mapa.
+	\item \textbf{Lista de Certificaciones:} Muestra la lista de certificaciones del terapeuta, con campos para nombre, descripción, clasificación, fecha de adquisición y posibilidad de subir el documento en formato PDF.
+	\item \textbf{Lista de Títulos:} Muestra la lista de títulos del terapeuta, con campos para nombre, tipo de titulación, descripción, clasificación, fecha de adquisición y posibilidad de subir el documento en formato PDF.
+	\item \textbf{Feedback:} Muestra los comentarios y calificaciones de los pacientes sobre el terapeuta, con estrellas de calificación y texto del comentario.
+\end{itemize}

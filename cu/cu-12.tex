@@ -1,0 +1,110 @@
+% !TeX root = ../proyecto.tex
+
+% Plantilla para caso de uso sencillo con ejemplos de comandos e instrucciones.
+%-------------------------------------- COMIENZA descripción del caso de uso.
+
+\begin{UseCase}{CU1.14}{Editar Datos Personales}{
+		Un usuario (terapeuta, paciente o profesionista) puede editar la información de sus datos personales en su perfil.
+		\label{cu1.14}
+	}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{Hariel Padilla Sanchez}
+	\UCitem{Supervisa}{Vicente David Jimenez Hernández}
+	\UCitem{Actor}{\hyperlink{Usuario}{Usuario (terapeuta, paciente o profesionista)}}
+	\UCitem{Propósito}{
+		\begin{Titemize}
+			\Titem Permitir a los usuarios editar su información personal en su perfil.
+		\end{Titemize}
+	}
+	\UCitem{Entradas}{
+		\begin{Titemize}
+			\Titem \hyperlink{TerapistaT.nombre}{Nombre}.
+			\Titem \hyperlink{TerapistaT.primerApellido}{Primer apellido}.
+			\Titem \hyperlink{TerapistaT.segundoApellido}{Segundo apellido}.
+			\Titem \hyperlink{TerapistaT.genero}{Género}.
+			\Titem \hyperlink{TerapistaT.nacimiento}{Fecha de nacimiento}.
+			\Titem \hyperlink{TerapistaT.telefono}{Teléfono}.
+			\Titem \hyperlink{TerapistaT.correo}{Correo electrónico}.
+
+		\end{Titemize}
+	}
+	\UCitem{Origen}{
+		Los datos son proporcionados por el usuario a través de un formulario en la interfaz de usuario.
+	}
+	\UCitem{Salidas}{
+		\begin{Titemize}
+			\Titem Confirmación de que la información personal se ha guardado correctamente.
+			\Titem Actualización de los datos personales en el perfil del usuario.
+		\end{Titemize}
+	}
+	\UCitem{Destino}{
+		Interfaz de perfil del usuario.
+	}
+	\UCitem{Precondiciones}{
+		\begin{Titemize}
+			\Titem El usuario debe estar autenticado en el sistema.
+		\end{Titemize}
+	}
+	\UCitem{Postcondiciones}{
+		\begin{Titemize}
+			\Titem La información personal del usuario se guarda en la base de datos.
+			\Titem Los datos personales en el perfil del usuario se actualizan.
+		\end{Titemize}
+	}
+	\UCitem{Errores}{
+		\begin{Titemize}
+			\Titem \textbf{E1}: Si el usuario deja uno de los campos obligatorios en blanco, el sistema muestra un mensaje de error y solicita que se complete el campo vacío. Continúa en el paso \ref{cu1.14.introduceDatos}.
+			\Titem \textbf{E2}: Si el correo electrónico no tiene un formato válido, el sistema muestra un mensaje de error y solicita que se ingrese un correo válido. Continúa en el paso \ref{cu1.14.introduceDatos}.
+		\end{Titemize}
+	}
+	\UCitem{Tipo}{
+		Caso de uso primario
+	}
+	\UCitem{Observaciones}{
+		Es importante que los datos personales sean precisos y estén actualizados.
+	}
+\end{UseCase}
+
+%--------------------------------------
+\begin{UCtrayectoria}
+	% Cada paso debe iniciar con un Verbo en infinitivo, siempre especificando el objetivo del paso más la acción en concreto.
+	% \UCpaso[\UCactor] se refiere al actor y \UCpaso se refiere al sistema.
+	% A continuación vienen ejemplos de pasos:
+	% En el siguiente paso: "Ingresa al sistema" es el objetivo del paso y "escribiendo la URL de la aplicación" es la acción en concreto.
+	
+	\UCpaso [\UCactor] Ingresa al sistema escribiendo la URL de la aplicación.
+	\UCpaso [\UCactor] Se autentica en la plataforma ingresando su nombre de usuario y contraseña.
+	\UCpaso [\UCactor] Navega hasta su perfil seleccionando la opción ''Perfil''.
+	\UCpaso [\UCactor] Selecciona la opción ''Editar Datos Personales''.\IUref{IU53}{Perfil Profesionista}
+	\UCpaso [\UCactor] \label{cu1.14.introduceDatos} Llena los campos de información personal, incluyendo nombre, apellidos, género, fecha de nacimiento, teléfono, correo electrónico y especialidades (si aplica).
+	\UCpaso [\UCactor] Presiona el botón de ''Guardar''.
+	% En el siguiente paso está etiquetado para ser referenciado por un error o trayectoria alternativa:
+	\UCpaso [\UCsist] Verifica que todos los campos obligatorios estén llenos \ErrorRef{CU1.14}{E1}{Llenar campos vacíos}.
+	\UCpaso [\UCsist] Verifica que el correo electrónico tenga un formato válido \ErrorRef{CU1.14}{E2}{Correo no válido}.
+	\UCpaso [\UCsist] Guarda la información personal en la base de datos.
+	\UCpaso [\UCsist] Muestra un mensaje de confirmación indicando que la información se ha guardado correctamente.
+	\UCpaso [\UCsist] Actualiza los datos personales en el perfil del usuario.
+\end{UCtrayectoria}
+
+%--------------------------------------
+% Las trayectorias alternativas se identifican con Letras: A, B, C, etc.
+\begin{UCtrayectoriaA}{CU1.14}{A}{El usuario decide cancelar la edición}
+	\UCpaso [\UCactor] Selecciona el botón "Cancelar".
+	\UCpaso [\UCsist] El sistema muestra un mensaje de confirmación de cancelación.
+	\UCpaso [\UCsist] Redirige al usuario a la pantalla de perfil sin guardar los cambios.
+\end{UCtrayectoriaA}
+
+%--------------------------------------
+% Puntos de extensión
+\begin{UCtrayectoriaA}{CU1.14}{B}{El usuario decide cambiar la contraseña}
+	\UCpaso [\UCactor] Selecciona la opción "Cambiar Contraseña".
+	\UCpaso [\UCsist] El sistema muestra los campos para ingresar la contraseña actual y la nueva contraseña.
+	\UCpaso [\UCactor] Llena los campos con la información requerida.
+	\UCpaso [\UCactor] Presiona el botón "Guardar Contraseña".
+	\UCpaso [\UCsist] Verifica que la contraseña actual sea correcta.
+	\UCpaso [\UCsist] Guarda la nueva contraseña en la base de datos.
+	\UCpaso [\UCsist] Muestra un mensaje de confirmación indicando que la contraseña se ha cambiado correctamente.
+	\UCpaso [] El Caso de Uso continúa en el paso \ref{cu1.14.introduceDatos}.
+\end{UCtrayectoriaA}
+
+%-------------------------------------- TERMINA descripción del caso de uso.

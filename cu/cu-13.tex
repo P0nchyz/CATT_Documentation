@@ -1,0 +1,111 @@
+% !TeX root = ../proyecto.tex
+
+% Plantilla para caso de uso sencillo con ejemplos de comandos e instrucciones.
+%-------------------------------------- COMIENZA descripción del caso de uso.
+
+\begin{UseCase}{CU1.13}{Añadir o Editar Consultorios}{
+		Un Terapeuta puede añadir o editar la información de sus consultorios en su perfil.
+		\label{cu1.13}
+	}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{Hariel Padilla Sanchez}
+	\UCitem{Supervisa}{Vicente David Jimenez Hernández}
+	\UCitem{Actor}{\hyperlink{Terapeuta}{Terapeuta}}
+	\UCitem{Propósito}{
+		\begin{Titemize}
+			\Titem Permitir a los terapeutas añadir nuevos consultorios o editar la información de los existentes en su perfil.
+		\end{Titemize}
+	}
+	\UCitem{Entradas}{
+		\begin{Titemize}
+			\Titem \hyperlink{Consultorio.nombre}{Nombre del consultorio}.
+			\Titem \hyperlink{Consultorio.calle}{Calle del consultorio}.
+			\Titem \hyperlink{Consultorio.exterior}{Número exterior del consultorio}.
+			\Titem \hyperlink{Colonia.nombre}{Colonia del consultorio}.
+			\Titem \hyperlink{Municipio.nombre}{Municipio del consultorio}.
+			\Titem \hyperlink{Delegacion.nombre}{Delegación del consultorio}.
+			\Titem \hyperlink{CodigoPostal.id}{Código postal del consultorio}.
+			\Titem \hyperlink{Telefono.numero}{Teléfono del consultorio}.
+		\end{Titemize}
+	}
+	\UCitem{Origen}{
+		\begin{Titemize}
+			\Titem Los datos son proporcionados por el terapeuta a través de un formulario en la interfaz de usuario.
+			
+			\Titem Seleccionado con el mouse
+		\end{Titemize}
+	}
+	\UCitem{Salidas}{
+		\begin{Titemize}
+			\Titem Confirmación de que la información del consultorio se ha guardado correctamente.
+			\Titem Actualización de la lista de consultorios en el perfil del terapeuta.
+		\end{Titemize}
+	}
+	\UCitem{Destino}{
+		Interfaz de perfil del terapeuta.
+	}
+	\UCitem{Precondiciones}{
+		\begin{Titemize}
+			\Titem El terapeuta debe estar autenticado en el sistema.
+		\end{Titemize}
+	}
+	\UCitem{Postcondiciones}{
+		\begin{Titemize}
+			\Titem La información del consultorio se guarda en la base de datos.
+			\Titem La lista de consultorios en el perfil del terapeuta se actualiza.
+		\end{Titemize}
+	}
+	\UCitem{Errores}{
+		\begin{Titemize}
+			\Titem \textbf{E1}: Si el terapeuta deja uno de los campos obligatorios en blanco, el sistema muestra un mensaje de error y solicita que se complete el campo vacío. Continúa en el paso \ref{cu1.13.introduceDatos}.
+			\Titem \textbf{E2}: Si la dirección del consultorio no es válida, el sistema muestra un mensaje de error y solicita que se ingrese una dirección válida. Continúa en el paso \ref{cu1.13.introduceDatos}.
+		\end{Titemize}
+	}
+	\UCitem{Tipo}{
+		Caso de uso primario
+	}
+	\UCitem{Observaciones}{
+		Es importante que los datos del consultorio sean precisos para que los pacientes puedan localizarlo fácilmente.
+	}
+\end{UseCase}
+
+%--------------------------------------
+\begin{UCtrayectoria}
+	% Cada paso debe iniciar con un Verbo en infinitivo, siempre especificando el objetivo del paso más la acción en concreto.
+	% \UCpaso[\UCactor] se refiere al actor y \UCpaso se refiere al sistema.
+	% A continuación vienen ejemplos de pasos:
+	% En el siguiente paso: "Ingresa al sistema" es el objetivo del paso y "escribiendo la URL de la aplicación" es la acción en concreto.
+	
+	\UCpaso [\UCactor] Ingresa al sistema escribiendo la URL de la aplicación.
+	\UCpaso [\UCactor] Se autentica en la plataforma ingresando su nombre de usuario y contraseña.
+	\UCpaso [\UCactor] Navega hasta su perfil seleccionando la opción ''Perfil''.\IUref{IU53}{Perfil Profesionista}
+	\UCpaso [\UCactor] Selecciona la opción "Añadir y Editar Consultorio".
+	\UCpaso [\UCactor] \label{cu1.13.introduceDatos} Llena los campos de información del consultorio, incluyendo nombre, dirección (calle, número exterior, colonia, municipio, delegación, código postal) y teléfono.
+	\UCpaso [\UCactor] Presiona el botón de "Guardar".
+	% En el siguiente paso está etiquetado para ser referenciado por un error o trayectoria alternativa:
+	\UCpaso [\UCsist] Verifica que todos los campos obligatorios estén llenos \ErrorRef{CU1.13}{E1}{Llenar campos vacíos}.
+	\UCpaso [\UCsist] Verifica que la dirección del consultorio sea válida \ErrorRef{CU1.13}{E2}{Dirección no válida}.
+	\UCpaso [\UCsist] Guarda la información del consultorio en la base de datos.
+	\UCpaso [\UCsist] Muestra un mensaje de confirmación indicando que la información se ha guardado correctamente.
+	\UCpaso [\UCsist] Actualiza la lista de consultorios en el perfil del terapeuta.
+\end{UCtrayectoria}
+
+%--------------------------------------
+% Las trayectorias alternativas se identifican con Letras: A, B, C, etc.
+\begin{UCtrayectoriaA}{CU1.13}{A}{El terapeuta decide añadir un nuevo consultorio}
+	\UCpaso [\UCactor] Selecciona el botón "+" junto a la sección de consultorios para añadir un nuevo consultorio.
+	\UCpaso [\UCsist] El sistema muestra los campos necesarios para registrar un nuevo consultorio.
+	\UCpaso [\UCactor] Llena los campos de información del consultorio, incluyendo nombre, dirección (calle, número exterior, colonia, municipio, delegación, código postal) y teléfono.
+	\UCpaso [] El Caso de Uso continúa en el paso \ref{cu1.13.introduceDatos}.
+\end{UCtrayectoriaA}
+
+%--------------------------------------
+% Puntos de extensión
+\begin{UCtrayectoriaA}{CU1.13}{B}{El terapeuta decide editar un consultorio existente}
+	\UCpaso [\UCactor] Selecciona el consultorio de la lista de consultorios.
+	\UCpaso [\UCsist] El sistema muestra los campos con la información del consultorio seleccionado.
+	\UCpaso [\UCactor] Edita la información del consultorio.
+	\UCpaso [] El Caso de Uso continúa en el paso \ref{cu1.13.introduceDatos}.
+\end{UCtrayectoriaA}
+
+%-------------------------------------- TERMINA descripción del caso de uso.

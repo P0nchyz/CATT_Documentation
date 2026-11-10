@@ -1,0 +1,82 @@
+%!TEX root = ../proyecto.tex
+
+% Plantilla para caso de uso sencillo con ejemplos de comandos e instrucciones.
+%-------------------------------------- COMIENZA descripción del caso de uso.
+
+%\begin{UseCase}[archivo de imágen]{UCX}{Nombre del Caso de uso}{
+%--------------------------------------
+\begin{UseCase}{CU5}{Iniciar sesión}{
+		Cuando un usuario desea iniciar sesión debe identificarse ante el sistema con su correo y contraseña. Si los datos son correctos el sistema le otorgará el acceso a las funciones e información que le corresponden según su usuario y función.
+	}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{Vicente David Jimenez Hernández}
+	\UCitem{Supervisa}{Pedro Daniel Ugalde Derbez}
+	\UCitem{Actor}{Todos}
+	\UCitem{Propósito}{
+		\begin{Titemize}
+			\Titem Controlar el acceso al sistema.
+		\end{Titemize}
+	}
+	\UCitem{Entradas}{
+		\begin{Titemize}
+			\Titem Correo del usuario
+			\Titem Contraseña.
+		\end{Titemize}
+	}
+	
+	\UCitem{Origen}{
+		Los datos son proporcionados a través de un formulario.
+	}
+	
+	\UCitem{Salidas}{
+		\begin{Titemize}
+			\Titem Mensaje de bienvenida.
+			\Titem Mensajes de error de inicio de sesión.
+		\end{Titemize}
+	}
+	
+	\UCitem{Destino}{
+		Pantalla del usuario
+	}
+	
+	\UCitem{Precondiciones}{
+		\begin{Titemize}
+			\Titem El usuario debe estar registrado previamente.
+		\end{Titemize}
+	}
+	
+	\UCitem{Postcondiciones}{
+		\begin{Titemize}
+			\Titem El sistema otorgará acceso al usuario solo a las funciones e información que le correspondan de acuerdo a la tabla de accesos.
+		\end{Titemize}
+	}
+	
+	\UCitem{Errores}{
+		\begin{Titemize}
+			\Titem {\bf \hypertarget{CU5.E1}{E1}}: En caso de que el usuario no haya introducido alguno de los dtos solicitados el sistema muestra el mensaje ``Debe capturar todos los datos'' y continúa en el paso \ref{cu5.introduceDatos}.
+			\Titem {\bf \hypertarget{CU5.E2}{E2}}: En caso de que el usuario no esté registrado el sistema muestra el mensaje ``No se encuentra registrado el usuario'' y continua en el paso \ref{cu5.introduceDatos}.
+			\Titem {\bf \hypertarget{CU5.E3}{E3}}: El caso de que la contraseña no sea la correcta el sistema muestra el menaje ``La contraseña no es correcta'' y continua en el paso \ref{cu5.introduceDatos}.
+		\end{Titemize}
+	}
+	
+	\UCitem{Tipo}{
+		Caso de uso primario, se ejecuta directamente.
+	}
+	
+	\UCitem{Observaciones}{
+		Ninguna.
+	}
+\end{UseCase}
+
+%--------------------------------------
+\begin{UCtrayectoria}	
+	\UCpaso [\UCactor] Ingresa al sistema escribiendo la URL de la aplicación.
+	\UCpaso Muestra la pantalla de inicio de sesión \IUref{IU1}{Inicio de sesión}.
+	\UCpaso [\UCactor] \label{cu5.introduceDatos} Ingresa su correo y contraseña.
+	\UCpaso [\UCactor] Solicita ingresar presionando el botón \IUbutton{Ingresar}.
+	\UCpaso Busca la cuenta del usuario con el correo ingresado.\ErrorRef{CU5}{E1}{Hay campos vacíos}.\ErrorRef{CU5}{E2}{No está registrado el usuario}.
+	\UCpaso Verifica que la contraseña ingresada corresponda con la contraseña almacenada.\ErrorRef{CU5}{E3}{La contraseña no coincide}.
+	\UCpaso Otorga el acceso al sistema.
+	\UCpaso Muestra la interfaz de usuario principal de acuerdo al rol del usuario.
+\end{UCtrayectoria}
+

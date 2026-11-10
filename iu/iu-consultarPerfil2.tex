@@ -1,0 +1,37 @@
+
+%--------------------------------------
+\section{IU130 Interfaz Opciones de Inicio}
+
+\subsection{Objetivo}
+\cdtInstrucciones{Proveer un menú de opciones al usuario activo desde la pantalla de inicio, permitiéndole acceder a diferentes funciones, incluyendo la consulta de perfil.}
+
+\subsection{Diseño}
+\cdtInstrucciones{El menú se despliega al hacer clic en la foto de perfil en la esquina superior derecha, mostrando opciones como "Perfil", "Cerrar Sesión", "Eliminar Cuenta" y "Ayuda".}
+
+\IUfig[.9]{OPCIONES INICIO}{IU130}{Opciones del Menú de Inicio.}
+
+\subsection{Salidas}
+
+\cdtInstrucciones{Liste las salidas de la interfaz. Si coinciden con las del caso de uso solo indíquelo. Esta lista debe incluir los mensajes.}
+
+\begin{itemize}
+	\item Acceso a diferentes funciones del sitio.
+\end{itemize}
+
+\subsection{Entradas}
+
+\cdtInstrucciones{Liste las entradas de la interfaz. Si coinciden con las del caso de uso solo indíquelo.}
+
+\begin{itemize}
+	\item Ninguna.
+\end{itemize}
+
+\subsection{Comandos}
+\cdtInstrucciones{Describa cada control (botones, áreas de drag and drop, componentes interactivos, animaciones, etc.) que se puede utilizar dentro de la pantalla indicando lo que hacen y si cambia de pantalla.}
+
+\begin{itemize}
+	\item \IUbutton{Perfil}: Lleva al usuario a la pantalla de perfil \IUref{IU12}{Pantalla de Perfil del Usuario Activo}.
+	\item \IUbutton{Cerrar Sesión}: Cierra la sesión del usuario y lo redirige a la pantalla de inicio de sesión.
+	\item \IUbutton{Eliminar Cuenta}: Permite al usuario eliminar su cuenta de manera permanente.
+	\item \IUbutton{Ayuda}: Muestra la ayuda del sistema.
+\end{itemize}

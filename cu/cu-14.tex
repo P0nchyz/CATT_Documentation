@@ -1,0 +1,76 @@
+% Plantilla para caso de uso sencillo con ejemplos de comandos e instrucciones.
+%-------------------------------------- COMIENZA descripción del caso de uso.
+
+\begin{UseCase}{CU1.14}{Calificar Profesionista}{
+		Un Cliente puede calificar la calidad de servicio de un profesionista dándole entre 1 y 5 estrellas.
+	}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{Pedro Daniel Ugalde Derbez}
+	\UCitem{Supervisa}{Vicente David Jimenez Hernández}
+	\UCitem{Actor}{\hyperlink{Cliente}{Cliente}}
+	\UCitem{Propósito}{
+		\begin{Titemize}
+			\Titem Permitir a los clientes calificar la calidad de servicio de los profesionistas.
+		\end{Titemize}
+	}
+	\UCitem{Entradas}{
+		\begin{Titemize}
+			\Titem  \hyperlink{Calificacion.estrellas}{calificacion entre 1-5 estrellas indicando la calidad de servicio de un profesionista}.
+		\end{Titemize}
+	}
+	\UCitem{Origen}{
+		dando clic a la cantidad de estrellas de un profesionista
+	}
+	\UCitem{Salidas}{
+		\begin{Titemize}
+			\Titem Cambio de color en las estrellas dadas al profesionista.
+			
+		\end{Titemize}
+	}
+	\UCitem{Destino}{
+		\Titem Se muestra en la pantalla \IUref{IU1}{Pagina Principal Paciente}.
+	}
+	\UCitem{Precondiciones}{
+		\begin{Titemize}
+			\Titem El cliente debe haber recibido un servicio del profesionista.
+			\Titem El cliente debe estar autenticado en el sistema(debe tener una cuenta).
+		\end{Titemize}
+	}
+	\UCitem{Postcondiciones}{
+		\begin{Titemize}
+			\Titem Registro de la calificación en la base de datos.
+			\Titem Actualización del promedio de calificaciones del profesionista.
+		\end{Titemize}
+	}
+	\UCitem{Errores}{
+		\begin{Titemize}
+			\Titem \textbf{E1}:Si el paciente nunca ah generado una cita con el profesionista no se le va a permitir calificarlo \ref{cu14.No ah tenido experiencia}.
+			
+		\end{Titemize}
+	}
+	\UCitem{Tipo}{
+	\Titem	Despues de Inicio de Sesion
+	\Titem	Despues de Crear cuenta de paciente / familiar
+	}
+	\UCitem{Observaciones}{
+		La calificación es importante para mantener la calidad del servicio en la plataforma.
+	}
+\end{UseCase}
+
+%--------------------------------------
+\begin{UCtrayectoria}
+	% Cada paso debe iniciar con un Verbo en infinitivo, siempre especificando el objetivo del paso más la acción en concreto.
+	% \UCpaso[\UCactor] se refiere al actor y \UCpaso se refiere al sistema.
+	% A continuación vienen ejemplos de pasos:
+	% En el siguiente paso: "Ingresa al sistema" es el objetivo del paso y "escribiendo la URL de la aplicación" es la acción en concreto.
+	
+	\UCpaso [\UCactor] El paciente Selecciona el perfil de un profesionista con el cual ah tenido citas\label{cu14.No ah tenido experiencia}.
+	\UCpaso [\UCsist] Lo lleva a la vista del perfil del profesionista seleccionado
+	\UCpaso [\UCactor]  Selecciona una calificación entre 1 y 5 estrellas.
+	\UCpaso [\UCsist] Guarda la calificación dada en la tabla de Calificaciones.
+	\UCpaso [\UCsist] Actualiza el promedio de calificaciones del profesionista.
+\end{UCtrayectoria}
+
+%--------------------------------------
+% Las trayectorias alternativas se identifican con Letras: A, B, C, etc.
+

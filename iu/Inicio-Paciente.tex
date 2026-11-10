@@ -1,0 +1,42 @@
+% !TeX root = ../proyecto.tex
+%--------------------------------------
+\section{Pantalla de Inicio del Paciente}
+
+\subsection{Objetivo}
+	\cdtInstrucciones{Pantalla a la que tiene acceso un paciente una vez que haya creado su cuenta e iniciado sesion, en la cual tendra acceso a todas las funciones de su actor}
+
+\subsection{Diseño}
+	\cdtInstrucciones{tras Iniciar sesion el usuario puede visualizar la lista de profesionistas cerca de su area, usar filtros para ordenar los profesionistas, o saltar a otras pantallas como ver su perfil, su avance o sus chats que tiene.
+
+\IUfig[.7]{Login}{IU1}{Inicio Paciente.}
+
+%\IUfig[ancho de la figura: valor entre 1 y .1]{Nombre corto de la pantalla sin espacions ni acentos}{IUXX}{Nombre largo de la pantalla.}
+
+\subsection{Salidas}
+
+	\cdtInstrucciones{coinciden con el caso de {CU1}}
+
+	
+\subsection{Entradas}
+
+	
+	\begin{itemize}
+	\item	no tiene
+	\end{itemize}
+
+\subsection{Comandos}
+	\cdtInstrucciones{Describa cada control (botónes, areas de drag and drop, componentes interactivos, animaciones, etc.) que se puede utilizar dentro de la pantalla indicando o que hacen y si cambia de pantalla.}
+
+\begin{itemize}
+	\item \IUbutton{Mi progreso}: envia al usuario a ver el progreso que ah tenido con cierto terapista en base a sus citas 
+	\item \IUbutton{Estadisticas del sitio}: MUestra la pantalla con datos estadisticos del sitio
+	\item \IUbutton{Expediente}: Muestra al usuario el expediente que se ahgenerado de los terapistas con los que ah tenido sesiones
+	\item \IUbutton{Mis citas}:Muestra la pantalla con las citas pendientes del usuario
+	\item \IUbutton{Mis Chats}:Muestra la pantalla con los chats del usuario
+	
+	\item \IUbutton{Perfil}: MUestra la pantalla con el perfil del usuario.
+	
+	\item \IUbutton{Cerrar sesion}:Cierra la sesion del paciente y lo regresa a la pantalla de inicio
+	
+	\item \IUbutton{Eliminar Cuenta}: Elimina la cuenta del usuario y lo regresa a la pantalla de inicio
+	\end{itemize}

@@ -1,0 +1,509 @@
+% !TeX root = proyecto.tex
+
+%=========================================================
+\chapter{Modelo del Negocio}	
+\label{cap:reqSist}
+
+\cdtInstrucciones{El sistema CATT está diseñado para ser utilizado por cuatro tipos de actores, cada uno con funciones y permisos específicos de acuerdo con su participación en el proceso de Trabajos Terminales..}
+
+%----------------------------------------------------------
+\section{Actores del sistema}
+
+\begin{Usuario}{\hypertarget{estudiante}{\subsection{Estudiante}}}{
+		Persona inscrita en la institución que participa en el desarrollo de un Trabajo Terminal y utiliza la plataforma CATT para consultar información, gestionar sus actividades y documentos, así como mantener comunicación con los responsables de su proyecto.
+	}
+	\item[Responsabilidades:
+	] 
+	
+	\begin{itemize}
+		\item Solicitar y utilizar el acceso a la plataforma.
+		\item Consultar los requisitos, lineamientos y fechas del proceso.
+		\item Elaborar y entregar protocolos y documentos solicitados.
+		\item Atender las observaciones realizadas por los profesores y el personal de CATT.
+		\item Cumplir con las actividades y fechas establecidas en el cronograma.
+		\item Consultar notificaciones y anuncios oficiales.
+		\item Mantener comunicación con sus profesores y el personal de CATT mediante el chat integrado.
+	\end{itemize}
+	
+	\item[Perfil:] 
+	\begin{itemize}
+		\item Ser estudiante de la institución y participar en el proceso de Trabajos Terminales.
+		\item Contar con disposición para cumplir las actividades y entregas establecidas.
+		\item Tener capacidad de organización y comunicación. 
+		\item Disponibilidad para atender notificaciones y dar seguimiento a su proyecto.
+	\end{itemize}
+	
+	\item[Procesos en los que participa:] 
+	\begin{itemize}
+		\item PC-01 Solicitar acceso a la plataforma.
+		\item PC-02 Registrar información del Trabajo Terminal.
+		\item PC-03 Consultar información, requisitos y anuncios oficiales.
+		\item PC-04 Cargar y entregar protocolos y documentos.
+		\item PC-05 Consultar y descargar documentos.
+		\item PC-06 Consultar observaciones y retroalimentación.
+		\item PC-07 Consultar el seguimiento del Trabajo Terminal.
+		\item PC-08 Comunicarse mediante el chat integrado.
+		\item PC-09 Consultar notificaciones.
+	\end{itemize}
+\end{Usuario}
+
+\begin{Usuario}{\hypertarget{profesor}{\subsection{Profesor}}}{
+		Docente que participa en el proceso de Trabajos Terminales desempeñando uno o varios roles académicos: jefe de Academia, Sinodal, Director o Profesor de Seguimiento. Utiliza la plataforma para consultar documentación, comunicarse con los participantes y realizar actividades correspondientes a su función.
+	}
+	\item[Responsabilidades:] 
+	\begin{itemize}
+		\item Consultar los documentos de los Trabajos Terminales que le correspondan.
+		\item Revisar documentos y proporcionar observaciones académicas.
+		\item Mantener comunicación con estudiantes y otros participantes mediante el chat integrado.
+		\item Consultar información, notificaciones y anuncios oficiales.
+		\item Dar seguimiento al desarrollo de los Trabajos Terminales de acuerdo con el rol asignado.
+		\item Participar en la revisión y evaluación de los proyectos, según sus responsabilidades académicas.
+	\end{itemize}
+	
+	\item[Perfil:] 
+	\begin{itemize}
+		\item Pertenecer al personal académico de la institución.
+		\item Estar autorizado para participar en el proceso de Trabajos Terminales.
+		\item Conocer de los procedimientos académicos relacionados con los Trabajos Terminales.
+		\item Contar con la capacidad para revisar y evaluar documentación académica.
+		\item Poseer habilidades de comunicación y seguimiento académico.
+	\end{itemize}
+	
+	\item[Procesos en los que participa:] 
+	\begin{itemize}
+		\item PC-03 Consultar información, requisitos y anuncios oficiales.
+		\item PC-05 Consultar y descargar documentos.
+		\item PC-06 Consultar observaciones y retroalimentación.
+		\item PC-07 Consultar el seguimiento del Trabajo Terminal.
+		\item PC-08 Comunicarse mediante el chat integrado.
+		\item PC-09 Consultar notificaciones.
+		\item PC-10 Revisar documentos y registrar observaciones.
+		\item PC-11 Consultar y distribuir protocolos pendientes de asignación, según el rol autorizado.
+	\end{itemize}
+\end{Usuario}
+
+\begin{Usuario}{\hypertarget{APersonalDeLaCATT}{\subsection{Personal de la CATT}}}{
+		Persona encargada de administrar y coordinar las actividades relacionadas con los Trabajos Terminales. Utiliza la plataforma CATT para gestionar usuarios, administrar información y documentación, publicar comunicados oficiales y mantener comunicación con los participantes del proceso.
+	}
+	\item[Responsabilidades:] 
+	\begin{itemize}
+		\item Administrar las cuentas y permisos de acceso de los usuarios.
+		\item Mantener actualizada la información relacionada con los Trabajos Terminales.
+		\item Coordinar la asignación de profesores y sinodales conforme a los procedimientos establecidos.
+		\item Gestionar y verificar la documentación entregada por los estudiantes.
+		\item Dar seguimiento a los procesos administrativos de los Trabajos Terminales.
+		\item Publicar anuncios y comunicados oficiales.
+		\item Atender solicitudes y mantener comunicación con los usuarios.
+		\item Verificar el cumplimiento de los requisitos y fechas establecidas.
+	\end{itemize}
+	
+	\item[Perfil:] 
+	\begin{itemize}
+		\item Pertenecer al personal administrativo de la CATT.
+		\item Conocer de los procedimientos administrativos de los Trabajos Terminales.
+		\item Contar con la capacidad para organizar y administrar información y documentos digitales.
+		\item Tener manejo de plataformas web y herramientas de comunicación.
+		\item Contar con habilidades para administrar usuarios y coordinar actividades.	
+	\end{itemize}
+	
+	\item[Procesos en los que participa:] 
+	\begin{itemize}
+		\item PC-03 Consultar información, requisitos y anuncios oficiales.
+		\item PC-05 Consultar y descargar documentos.
+		\item PC-07 Consultar el seguimiento del Trabajo Terminal.
+		\item PC-08 Comunicarse mediante el chat integrado.
+		\item PC-09 Consultar notificaciones.
+		\item PC-12 Registrar y administrar usuarios.
+		\item PC-13 Autorizar o revocar accesos a la plataforma.
+		\item PC-14 Gestionar asignaciones de profesores y sinodales.
+		\item PC-15 Gestionar y verificar documentos.
+		\item PC-16 Publicar y administrar anuncios oficiales.
+		\item PC-17 Gestionar solicitudes relacionadas con los Trabajos Terminales.
+		\item PC-18 Gestionar avisos y notificaciones.
+	\end{itemize}
+\end{Usuario}
+
+\begin{Usuario}{\hypertarget{ADirectorExterno}{\subsection{Director externo}}}{
+		Profesional externo a la institución que participa en la dirección de un Trabajo Terminal. Utiliza la plataforma CATT para consultar documentación, mantener comunicación con los participantes y dar seguimiento al desarrollo del proyecto bajo su responsabilidad.
+	}
+	\item[Responsabilidades:] 
+	\begin{itemize}
+		\item Consultar los documentos relacionados con el Trabajo Terminal que dirige.
+		\item Revisar avances y proporcionar observaciones o recomendaciones. 
+		\item Orientar a los estudiantes durante el desarrollo del proyecto.
+		\item Mantener comunicación con los estudiantes y profesores mediante el chat integrado.
+		\item Consultar notificaciones e información relevante del Trabajo Terminal.
+		\item Dar seguimiento al desarrollo del proyecto de acuerdo con sus responsabilidades.
+	\end{itemize}
+	
+	\item[Perfil:] 
+	\begin{itemize}
+		\item Ser un profesional externo autorizado para participar en la dirección de un Trabajo Terminal.
+		\item Contar con conocimientos especializados en el área relacionada con el proyecto.
+		\item Poseer capacidad para orientar y revisar trabajos académicos.
+		\item Tener conocimientos básicos sobre el uso de herramientas digitales.
+		\item Contar con disponibilidad para comunicarse y dar seguimiento al proyecto.
+	\end{itemize}
+	
+	\item[Procesos en los que participa:] 
+	\begin{itemize}
+		\item PC-03 Consultar información, requisitos y anuncios oficiales.
+		\item PC-05 Consultar y descargar documentos.
+		\item PC-07 Consultar el seguimiento del Trabajo Terminal.
+		\item PC-08 Comunicarse mediante el chat integrado.
+		\item PC-09 Consultar notificaciones.
+		\item PC-10 Revisar documentos y registrar observaciones.
+	\end{itemize}
+\end{Usuario}
+
+
+
+%---------------------------------------------------------
+\section{Términos del Negocio}
+\label{sec:terminosDeNegocio}
+
+\cdtInstrucciones{En esta sección describa todos los términos del negocio que aparecen en la especificación del sistema.}
+
+\begin{description}
+
+	\item[\hypertarget{tESCOM}{ESCOM:}] Escuela Superior de Cómputo.
+	\item[\hypertarget{tCATT}{CATT:}] Comisión Académica de Trabajos Terminales.
+	\item[\hypertarget{tISC}{ISC:}] Programa académico de Ingeniería en Sistemas Computacionales.
+	\item[\hypertarget{tProtocolo}{Protocolo:}] Propuesta de trabajo que desarrollarán los alumnos.
+	\item[\hypertarget{tTT}{TT:}] Trabajo Terminal.
+	\item[\hypertarget{tTTI}{TT-I:}] ({\em es un tipo de \hyperlink{tTT}{TT}}) Trabajo Terminal uno.
+	\item[\hypertarget{tTTII}{TT-II:}] ({\em es un tipo de \hyperlink{tTT}{TT}}) Trabajo Terminal dos.
+	\item[\hypertarget{tTTR}{TTR:}] ({\em es un tipo de \hyperlink{tTT}{TT}}) Trabajo Terminal remedial.
+	\item[\hypertarget{tProfesorSeguimiento}{Profesor de Seguimiento:}] Encargado de evaluar y llevar un control de la evolución de los alumnos en cuanto al desarrollo de su \hyperlink{tTT}{TT} por \hyperlink{tPeriodoEscolar}{periodo escolar}.
+	\item[\hypertarget{tUA}{UA:}] Unidad de Aprendizaje.
+	\item[\hypertarget{tPeriodoEscolar}{Periodo escolar:}] Semestre escolar y comprende el equivalente a medio año del \hyperlink{tCicloEscolar}{ciclo escolar}.
+	\item[\hypertarget{tCicloEscolar}{Ciclo escolar:}] Año escolar o año académico y comprende todo un año de actividades académicas.
+
+\end{description}
+
+%----------------------------------------------------------
+\section{Modelo del dominio del problema}
+\label{sec:hechosDeNegocio}
+
+\cdtInstrucciones{En esta sección describa todas las entidades del negocio y sus relaciones.}
+
+El modelo del dominio del problema se muestra en la figura~\ref{fig:modeloDeDominio}, a continuación se describen cada una de las entidades y sus relaciones.
+
+\begin{figure}[htpb!]
+	\begin{center}
+		\includegraphics[angle=90,width=.95\textwidth]{images/modeloDelDominioDelProblema}
+		\caption{Modelo del dominio del problema}
+		\label{fig:modeloDeDominio}
+	\end{center}
+\end{figure}
+
+\begin{cdtEntidad}{Paciente}{Paciente}
+	\brAttr{id}{id}{Id}{Número de registro utilizado para identificar al paciente}{Sí}
+	\brAttr{nombre}{nombre}{Palabra Corta}
+	{Nombre o nombres del paciente.}{Sí}
+	\brAttr{primerApellido}{Primer apellido}{Palabra Corta}
+	{Primer apellido del paciente.}{Sí}
+	\brAttr{segundoApellido}{Segundo apellido}{Palabra Corta}
+	{Segundo apellido del paciente.}{No}
+	\brAttr{nacimiento}{Nacimiento}{Fecha}
+	{Fecha de nacimiento del paciente.}{Sí}
+	\brAttr{genero}{Género}{Domicilio}
+	{Género del paciente.}{No}
+	\brAttr{telefono}{Teléfono}{Telefono}
+	{Teléfono para contactar al paciente.}{Sí}
+	\brAttr{correo}{Correo}{Correo}
+	{Correo del paciente para acceso a las funciones del sitio y de su cuenta.}{Sí}
+	\brAttr{Password}{Password}{Password}
+	{contraseña de la cuenta del paciente, la cuál le concede acceso a su sesión.}{Sí}
+	\brAttr{promedioEstrellas}{prommedioEstrellas}{numerp}{Promedio de las calificaciones de varios usuarios}{Sí}
+	\brAttr{Familiar.id}{Familiar.id}{llave foranea}
+	{En caso de ser menor una cuenta debe estar asociada a otra cuenta de un familiar.}{No}
+	\brAttr{Domicilio.id}{Domicilio.id}{llave foranea}
+	{El paciente debe tener un Domicilio al que esta asociado la cuenta.}{No}
+	\brAttr{Expediente.id}{Expediente.id}{llave foranea}
+	{El paciente debe tener un expediente con notas de los distintos profesionistas con los que ah tenido consulta.}{No}
+	\cdtEntityRelSection
+	\brRel{\brRelComposition}{Domicilio}{Un \hyperlink{Paciente}{Paciente} reside en un \hyperlink{Domicilio}{Domicilio}}	
+	\brRel{\brRelComposition}{Familiar}{Un \hyperlink{Paciente}{Paciente} puede tener un \hyperlink{Familiar}{Familiar} que administre su cuenta.}
+	\brRel{\brRelComposition}{Expediente}{Un \hyperlink{Paciente}{Paciente} tiene un  \hyperlink{Expediente}{Expediente} medico generado por un profesionista}
+	\brRel{\brRelComposition}{Seguimiento}{Un \hyperlink{Paciente}{Paciente} tiene un  \hyperlink{Seguimiento}{Seguimiento}con las consultas medicas de un profesionista}
+	\brRel{\brRelAgregation}{Comentario}{Un \hyperlink{Paciente}{Paciente} puede crear comentarios en le perfil de un profesionista}	
+	\brRel{\brRelAgregation}{Calificacion}{Un \hyperlink{Paciente}{Paciente} puede dejar una calificación en le perfil de un profesionista}	
+\end{cdtEntidad}
+
+\begin{cdtEntidad}{Familiar}{Familiar}
+	\brAttr{id}{id}{Id}{Número de registro utilizado para identificar al familiar}{Sí}
+	\brAttr{nombre}{\hypertarget{Familiar.nombre}{Nombre}}{Palabra Corta}
+	{Nombre o nombres del familiar.}{Sí}
+	\brAttr{primerApellido}{\hypertarget{Familiar.primerApellido}{Primer apellido}}{Palabra Corta}
+	{Primer apellido del familiar.}{Sí}
+	\brAttr{segundoApellido}{\hypertarget{Familiar.segundoApellido}{Segundo apellido}}{Palabra Corta}
+	{Segundo apellido del familiar.}{No}
+	\brAttr{nacimiento}{\hypertarget{Familiar.nacimiento}{Nacimiento}}{Fecha}
+	{Fecha de nacimiento del familiar.}{Sí}
+	\brAttr{genero}{\hypertarget{Familiar.genero}{Género}}{Palabra Corta}
+	{Género del familiar.}{No}
+	\brAttr{telefono}{\hypertarget{Familiar.telefono}{Teléfono}}{Telefono}
+	{Teléfono para contactar al familiar.}{Sí}
+	\brAttr{correo}{\hypertarget{Familiar.correo}{Correo}}{Correo}
+	{Correo del familiar para acceso a las funciones del sitio y de su cuenta.}{Sí}
+	\brAttr{password}{\hypertarget{Familiar.password}{Password}}{Password}
+	{Contraseña de la cuenta del familiar, la cuál le concede acceso a su sesión.}{Sí}
+	\brAttr{Paciente.id}{Paciente.id}{Llave foránea}
+	{El familiar debe estar asociado a una cuenta de un paciente.}{No}
+	\cdtEntityRelSection
+	\brRel{\brRelComposition}{Paciente}{Un \hyperlink{Familiar}{Familiar} está asociado a un \hyperlink{Paciente}{Paciente}}	
+\end{cdtEntidad}
+
+%- - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+\begin{cdtEntidad}{TerapistaT}{TerapistaT}
+	\brAttr{id}{id}{Id}{Número de registro utilizado para identificar al terapista}{Sí}
+	\brAttr{nombre}{Nombre}{Palabra Corta}
+	{Nombre o nombres del terapista.}{Sí}
+	\brAttr{primerApellido}{Primer apellido}{Palabra Corta}
+	{Primer apellido del terapista.}{Sí}
+	\brAttr{segundoApellido}{Segundo apellido}{Palabra Corta}
+	{Segundo apellido del terapista.}{No}
+	\brAttr{nacimiento}{Nacimiento}{Fecha}
+	{Fecha de nacimiento del terapista.}{Sí}
+	\brAttr{genero}{Género}{Palabra Corta}
+	{Género del terapista.}{No}
+	\brAttr{rfc}{RFC}{Cadena corta}
+	{rfc del terapista.}{Si}
+	\brAttr{experiencia}{Experiencia}{Fecha}
+	{Fecha en la inicio a ejercer el terapista.}{Si}
+	\brAttr{correo}{Correo}{Correo}
+	{Correo del terapista para acceso a las funciones del sitio y de su cuenta.}{Sí}
+	\brAttr{Password}{Password}{Password}
+	{contraseña de la cuenta del terapista, la cuál le concede acceso a su sesión.}{Sí}
+	\brAttr{promedioEstrellas}{prommedioEstrellas}{numerp}{Promedio de las calificaciones de varios usuarios}{Sí}
+	\cdtEntityRelSection
+	\brRel{\brRelComposition}{Especializacion}{Un \hyperlink{Terapista}{Terapista} tiene una o mas areas de  \hyperlink{Especializacion}{Especializacion}}
+	\brRel{\brRelComposition}{Telefono}{Un \hyperlink{Terapista}{Terapista} tiene uno o mas \hyperlink{Telefono}{Telefono}de trabajo}		
+	\brRel{\brRelAgregation}{Comentario}{Un \hyperlink{Terapista}{Terapista} puede crear comentarios en le perfil de un paciente}	
+	\brRel{\brRelAgregation}{Calificacion}{Un \hyperlink{Terapista}{Terapista} puede dejar una calificación en le perfil de un paciente}	
+	\brRel{\brRelAgregation}{Consultorio}{Un \hyperlink{Terapista}{Terapista} puede Agregar un o más \hyperlink{Consultorio}{Consultorio} a su perfil en el cual toma consultas de pacientes}	
+	\brRel{\brRelAgregation}{Certificacion}{Un \hyperlink{Terapista}{Terapista} puede agregar una o más certificaciones a su perfil para que el paciente pueda decidir si le puede ser de ayuda generar una cita con el.}	
+	\brRel{\brRelAgregation}{Nota}{Un \hyperlink{Terapista}{Terapista} puede Agregar una o más \hyperlink{Nota}{Nota} al expediente de un paciente}	
+	\brRel{\brRelAgregation}{Consulta}{Un \hyperlink{Terapista}{Terapista} puede Agregar una o más \hyperlink{Consulta}{Consulta} al seguimiento de un paciente}	
+\end{cdtEntidad}
+
+%---------------------------------------------------------
+%- - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+\begin{cdtEntidad}{TerapeutaT}{TerapeutaT}
+	\brAttr{id}{id}{Id}{Número de registro utilizado para identificar al terapeuta}{Sí}
+	\brAttr{nombre}{Nombre}{Palabra Corta}
+	{Nombre o nombres del terapeutaa.}{Sí}
+	\brAttr{primerApellido}{Primer apellido}{Palabra Corta}
+	{Primer apellido del terapeuta.}{Sí}
+	\brAttr{segundoApellido}{Segundo apellido}{Palabra Corta}
+	{Segundo apellido del terapeuta.}{No}
+	\brAttr{nacimiento}{Nacimiento}{Fecha}
+	{Fecha de nacimiento del terapeuta.}{Sí}
+	\brAttr{genero}{Género}{Palabra Corta}
+	{Género del terapeuta.}{No}
+	\brAttr{rfc}{RFC}{Cadena corta}
+	{rfc del terapeuta.}{Si}
+	\brAttr{experiencia}{Experiencia}{Fecha}
+	{Fecha en la inicio a ejercer el terapeuta.}{Si}
+	\brAttr{correo}{Correo}{Correo}
+	{Correo del terapeuta para acceso a las funciones del sitio y de su cuenta.}{Sí}
+	\brAttr{Password}{Password}{Password}
+	{contraseña de la cuenta del terapeuta, la cuál le concede acceso a su sesión.}{Sí}
+	\cdtEntityRelSection
+	\brRel{\brRelComposition}{Telefono}{Un \hyperlink{Terapeuta}{Terapeuta} tiene uno o mas \hyperlink{Telefono}{Telefono}de trabajo}	
+	\brRel{\brRelComposition}{Especializacion}{Un \hyperlink{Terapeuta}{Terapeuta} tiene una o mas areas de  \hyperlink{Especializacion}{Especializacion}}	
+	\brRel{\brRelAgregation}{Comentario}{Un \hyperlink{Terapeuta}{Terapeuta} puede crear comentarios en le perfil de un paciente}	
+	\brRel{\brRelAgregation}{Calificacion}{Un \hyperlink{Terapeuta}{Terapeuta} puede dejar una calificación en le perfil de un paciente.}	
+	\brRel{\brRelAgregation}{Consultorio}{Un \hyperlink{Terapeuta}{Terapeuta} puede Agregar un o más \hyperlink{Consultorio}{Consultorio} a su perfil en el cual toma consultas de pacientes}	
+	\brRel{\brRelAgregation}{Certificacion}{Un \hyperlink{Terapeuta}{Terapeuta} puede agregar una o más certificaciones a su perfil para que el paciente pueda decidir si le puede ser de ayuda generar una cita con el.}	
+	\brRel{\brRelAgregation}{Titulo}{Un \hyperlink{Terapeuta}{Terapeuta} puede agregar uno o más titulos, doctorados, etc a su perfil para que el paciente pueda decidir si le puede ser de ayuda generar una cita con el.}	
+	\brRel{\brRelAgregation}{Nota}{Un \hyperlink{Terapeuta}{Terapeuta} puede Agregar una o más \hyperlink{Nota}{Nota} al expediente de un paciente}	
+	\brRel{\brRelAgregation}{Consulta}{Un \hyperlink{Terapeuta}{Terapeuta} puede Agregar una o más \hyperlink{Consulta}{Consulta} al seguimiento de un paciente}	
+\end{cdtEntidad}
+
+%---------------------------------------------------------
+%- - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+\begin{cdtEntidad}{Domicilio}{Domicilio}
+	\brAttr{id}{id}{Id}{Número de registro del domicilio de un paciente}{Sí}
+	\brAttr{idCodigoPostal}{idCodigoPostal}{Id foraneo}{Codigo postal del domicilio del paciente}{Sí}
+	\brAttr{calle}{calle}{Palabra}
+	{Calle del domicilio del paciente.}{Sí}
+	\brAttr{latitud}{latitud}{Coordenada}
+	{latitud de la ubicacion del domicilio del paciente.}{sí}
+	\brAttr{longitud}{longitud}{Coordenada}{longitud de la ubicacion del domicilio del paciente}{Sí}
+	\brAttr{exterior}{exterior}{numero}{numero exterior del domicilio del paciente.}{sí}	
+	\cdtEntityRelSection
+	\brRel{\brRelComposition}{CodigoPostal}{Un \hyperlink{Domicilio}{Domicilio} tiene un \hyperlink{CodigoPostal}{CodigoPostal}}
+\end{cdtEntidad}
+
+\begin{cdtEntidad}{Consultorio}{Consultorio}
+	\brAttr{id}{id}{Id}{Número de registro del consultorio de un paciente}{Sí}
+	\brAttr{id}{id}{Id foraneo}{Código postal del consultorio}{Sí}
+	\brAttr{nombre}{Nombre}{Palabra}{Nombre del consultorio}{Sí}
+	\brAttr{calle}{calle}{Palabra}{Calle del consultorio}{Sí}
+	\brAttr{latitud}{latitud}{Coordenada}{Latitud de la ubicación del consultorio}{Sí}
+	\brAttr{longitud}{longitud}{Coordenada}{Longitud de la ubicación del consultorio}{Sí}
+	\brAttr{exterior}{exterior}{Número}{Número exterior del consultorio}{Sí}
+	
+
+	\brRel{\brRelComposition}{CodigoPostal}{Un \hyperlink{Domicilio}{Domicilio} tiene un \hyperlink{CodigoPostal}{CodigoPostal}}
+\end{cdtEntidad}
+%---------------------------------------------------------
+\begin{cdtEntidad}{CodigoPostal}{CodigoPostal}
+	\brAttr{id}{id}{Id}{Número de identificacion del codigo postal}{Sí}
+	\brAttr{idDelegacion}{idDelegacion}{Id foraneo}{Delegacion del codigo postal}{Sí}
+	\brAttr{idColonia}{idColonia}{Id foraneo}{Colonia del codigo postal}{Sí}
+	\brAttr{idMunicipio}{idMunicipio}{Id foraneo}{Municipio del codigo postal}{Sí}
+	\cdtEntityRelSection
+	\brRel{\brRelComposition}{Delegacion}{Un \hyperlink{CodigoPostal}{CodigoPostal} tiene una \hyperlink{Delegacion}{Delegacion}}
+	
+	\brRel{\brRelComposition}{Colonia}{Un \hyperlink{CodigoPostal}{CodigoPostal} tiene una \hyperlink{Colonia}{Colonia}}
+	\brRel{\brRelComposition}{Municipio}{Un \hyperlink{CodigoPostal}{CodigoPostal} tiene un \hyperlink{Municipio}{Municipio}}
+	
+	
+\end{cdtEntidad}
+%---------------------------------------------------------
+\begin{cdtEntidad}{Delegacion}{Delegacion}
+	\brAttr{id}{id}{Id}{Número de identificacion de la Delegacion}{Sí}
+	\brAttr{nombre}{nombre}{Palabra Corta}{nombre de la Delegacion}{Sí}
+	
+	\brRel{\brRelComposition}{CodigoPostal}{Una \hyperlink{Delegacion}{Delegacion} tiene un \hyperlink{Codigopostal}{CodigoPostal}}
+	
+\end{cdtEntidad}
+%---------------------------------------------------------
+\begin{cdtEntidad}{Colonia}{Colonia}
+	\brAttr{id}{id}{Id}{Número de identificacion de la Colonia}{Sí}
+	\brAttr{nombre}{nombre}{Palabra Corta}{nombre de la Colonia}{Sí}
+	
+	\brRel{\brRelComposition}{CodigoPostal}{Una \hyperlink{Colonia}{Colonia} tiene un \hyperlink{Codigopostal}{CodigoPostal}}
+	
+\end{cdtEntidad}
+
+\begin{cdtEntidad}{Telfono}{Telefono}
+	\brAttr{id}{Id}{Id}{Número de identificacion del telefono}{Sí}
+	\brAttr{numero}{Numero}{int}{numero de telefono}{Sí}
+	
+	\brRel{\brRelComposition}{Terapista}{muchos \hyperlink{Telefono}{Telefonos} tiene un \hyperlink{Terapista}{Terapista}}
+	
+	\brRel{\brRelComposition}{Terapeuta}{muchos \hyperlink{Telefono}{Telefonos} tiene un \hyperlink{Terapeuta}{Terapeuta}}
+	
+\end{cdtEntidad}
+
+\begin{cdtEntidad}{Certificacion}{Certificacion}
+	\brAttr{id}{Id}{Id}{Número de identificacion de la Certificacion}{Sí}
+	
+	\brAttr{nombre}{nombre}{Palabra Corta}{nombre de la certificacion}{Sí}
+	
+	\brAttr{documento}{documento}{archivo pdf}{documento pdf con la certificación}{Sí}
+	\brRel{\brRelComposition}{Terapista}{muchas \hyperlink{Certificacion}{Certificaciones} tienen un \hyperlink{Terapista}{Terapista}}
+	
+	\brRel{\brRelComposition}{Terapeuta}{muchss \hyperlink{Certificacion}{Certificacion} tiene un \hyperlink{Terapeuta}{Terapeuta}}
+	
+\end{cdtEntidad}
+
+\begin{cdtEntidad}{Titulo}{Titulo}
+	\brAttr{id}{Id}{Id}{Número de identificacion del titulo}{Sí}
+	
+	\brAttr{nombre}{nombre}{Palabra Corta}{nombre del titulo}{Sí}
+	
+	\brAttr{documento}{documento}{archivo pdf}{documento pdf con el titulo}{Sí}
+	\brRel{\brRelComposition}{Terapista}{muchos \hyperlink{Titulo}{Titulos} tienen un \hyperlink{Titulo}{Titulo}}
+	
+	\brRel{\brRelComposition}{Terapeuta}{muchos \hyperlink{Titulo}{Titulos} tiene un \hyperlink{Terapeuta}{Terapeuta}}
+	
+\end{cdtEntidad}
+
+\begin{cdtEntidad}{Calificacion}{Calificacion}
+	\brAttr{id}{Id}{Id}{Número de identificacion de la calificacion}{Sí}
+	
+	\brAttr{estrellas}{estrellas}{numerp}{numero del 1 al 5 indicando la calidad del servicio dado por un profesionista}{Sí}
+	
+
+	
+	\brRel{\brRelComposition}{Terapeuta}{muchas \hyperlink{Calificaciones}{Calificaciones} tienen un \hyperlink{Terapeuta}{Terapeuta}}
+	
+	\brRel{\brRelComposition}{Terapista}{muchas \hyperlink{Calificaciones}{Calificaciones} tienen un \hyperlink{Terapista}{Terapista}}
+	
+	\brRel{\brRelComposition}{Paciente}{muchas \hyperlink{Calificaciones}{Calificaciones} tienen un \hyperlink{Paciente}{Paciente}}
+	
+\end{cdtEntidad}
+
+\begin{cdtEntidad}{Seguimiento}{Seguimiento}
+	\brAttr{id}{Id}{Id}{Número de identificacion del Seguimiento}{Sí}
+	
+	\brAttr{fecha}{Fecha}{Date}{Fecha en la que se llevo la cita}{Sí}
+	\brAttr{motivo}{Motivo}{String}{Motivo de la consulta}{Sí}
+	\brAttr{problema}{problema}{String}{problema que tienen el paciente}{Sí}
+	\brAttr{antecedentes}{Antecedentes}{String}{Antecedentes del paciente}{No}
+	\brAttr{actividades}{Actividades}{String}{Actividades realizadas en la consulta}{Si}
+	\brAttr{acuerdos}{Acuerdos}{String}{Acuerdos a los que se llego en la consulta}{No}
+	\brAttr{notas}{Notas}{String}{Notas extra}{No}
+	\brAttr{firma}{firma}{imagenn}{Firma del profesionista}{Si}
+	
+	
+	
+	\brRel{\brRelComposition}{Terapeuta}{muchos \hyperlink{Seguimeitno}{Seguimientos} tienen un \hyperlink{Terapeuta}{Terapeuta}}
+	
+	\brRel{\brRelComposition}{Terapista}{muchos \hyperlink{Seguimientos}{Seguimientos} tienen un \hyperlink{Terapista}{Terapista}}
+	
+	\brRel{\brRelComposition}{Paciente}{muchos \hyperlink{Seguimientos}{Seguimientos} tienen un \hyperlink{Paciente}{Paciente}}
+	
+\end{cdtEntidad}
+%---------------------------------------------------------
+\begin{cdtEntidad}{Municipio}{Municipio}
+	\brAttr{id}{id}{Id}{Número de identificacion del Municipio}{Sí}
+	\brAttr{nombre}{nombre}{Palabra Corta}{nombre del Municipio}{Sí}
+	
+	\brRel{\brRelComposition}{CodigoPostal}{Un \hyperlink{Municipio}{Municipio} tiene un \hyperlink{Codigopostal}{CodigoPostal}}
+	
+\end{cdtEntidad}
+\section{Modelado de Reglas de negocio}
+
+
+\input{3-1-reglas}
+
+
+\section{Máquinas de estado}
+
+\input{3-2-estados.tex}
+
+%---------------------------------------------------------
+\section{Modelo de Procesos AS-IS}
+
+\cdtInstrucciones{En esta seccion describa todos los procesos tal cual son antesd e desarrollar el proyecto.}
+
+En esta sección se describen los procesos a mejorar con el sistema. En la figura~\ref{fig:mapaProc} se muestra el mapa de procesos y se indican los proceso afectados por el sistema.
+
+\begin{figure}[htbp]
+	\begin{center}
+		\includegraphics[width=.8\textwidth]{images/mapaProc}
+		\caption{Mapa de procesos actual.}
+		\label{fig:mapaProc}
+	\end{center}
+\end{figure}
+
+\input{proc/proc01.tex}
+%\input{proc/proc02.tex}
+%\input{proc/proc03.tex}
+%\input{proc/proc04.tex}
+
+%---------------------------------------------------------
+\section{Modelo de procesos TO-BE}
+
+\cdtInstrucciones{En esta seccion describa todos los procesos modificados una vez que se adopte el sistema.}
+
+Los nuevos procesos se presentan en esta sección, el mapa de procesos de la figura~\ref{fig:mapaProcNvo} se muestra el mapa de procesos actualizado.
+
+\begin{figure}[htbp]
+	\begin{center}
+		\includegraphics[width=.8\textwidth]{images/mapaProc}
+		\caption{Mapa de procesos actualizado}
+		\label{fig:mapaProcNvo}
+	\end{center}
+\end{figure}
+
+
+\input{proc/proc-m01.tex}
+%\input{proc/proc-m02.tex}
+%\input{proc/proc-m03.tex}

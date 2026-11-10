@@ -1,0 +1,37 @@
+%--------------------------------------
+\section{IU150 Interfaz Opciones de Chat}
+
+\subsection{Objetivo}
+\cdtInstrucciones{Proveer un menú de opciones al usuario activo desde la pantalla de inicio, permitiéndole acceder a diferentes funciones, incluyendo el envío de mensajes por chat.}
+
+\subsection{Diseño}
+\cdtInstrucciones{El menú se despliega al hacer clic en la opción "Chats" en el menú lateral izquierdo, mostrando una lista de contactos con los que el usuario puede comunicarse.}
+
+\IUfig[.9]{chat}{IU150}{Opciones de Chat del Menú de Inicio.}
+
+\subsection{Salidas}
+
+\cdtInstrucciones{Liste las salidas de la interfaz. Si coinciden con las del caso de uso solo indíquelo. Esta lista debe incluir los mensajes.}
+
+\begin{itemize}
+	\item Lista de contactos con los que el usuario puede comunicarse.
+	\item Confirmación de mensajes enviados.
+	\item Mensajes de error en caso de problemas al enviar mensajes.
+\end{itemize}
+
+\subsection{Entradas}
+
+\cdtInstrucciones{Liste las entradas de la interfaz. Si coinciden con las del caso de uso solo indíquelo.}
+
+\begin{itemize}
+	\item Identificación del usuario destinatario.
+	\item Contenido del mensaje.
+\end{itemize}
+
+\subsection{Comandos}
+\cdtInstrucciones{Describa cada control (botones, áreas de drag and drop, componentes interactivos, animaciones, etc.) que se puede utilizar dentro de la pantalla indicando lo que hacen y si cambia de pantalla.}
+
+\begin{itemize}
+	\item \IUbutton{Enviar}: Envía el mensaje al destinatario.
+	\item \IUbutton{Cancelar}: Cancela el envío del mensaje y vuelve a la pantalla anterior.
+\end{itemize}

@@ -1,0 +1,84 @@
+%!TEX root = ../proyecto.tex
+
+% Plantilla para caso de uso sencillo con ejemplos de comandos e instrucciones.
+%-------------------------------------- COMIENZA descripción del caso de uso.
+
+%\begin{UseCase}[archivo de imágen]{UCX}{Nombre del Caso de uso}{
+%--------------------------------------
+\begin{UseCase}{CU1.8}{Consultar Perfil}{
+		Cualquier usuario activo tenga acceso a los datos personales que está haciendo públicos en el sitio.
+	}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{Vicente David Jimenez Hernández}
+	\UCitem{Supervisa}{Pedro Daniel Ugalde Derbez}
+	\UCitem{Actor}{\hyperlink{AClienteActivo}{Cliente Activo}}
+	\UCitem{Propósito}{
+		\begin{Titemize}
+			\Titem Permitir a los usuarios activos visualizar los datos personales que están compartiendo públicamente en el sitio.
+		\end{Titemize}
+	}
+	\UCitem{Entradas}{
+		\begin{Titemize}
+			\Titem Identificación del usuario.
+		\end{Titemize}
+	}
+	
+	\UCitem{Origen}{
+		Los datos son proporcionados por el usuario activo a través de un formulario en la interfaz de usuario.
+	}
+	
+	\UCitem{Salidas}{
+		\begin{Titemize}
+			\Titem Información del perfil del usuario (nombre, correo electrónico, foto de perfil, etc.).
+			\Titem Mensajes de error en caso de problemas al consultar la información.
+		\end{Titemize}
+	}
+	
+	\UCitem{Destino}{
+		Interfaz de inicio o panel de control del cliente. \IUref{IU120}{Interfaz Consultar Perfil}
+	}
+	
+	\UCitem{Precondiciones}{
+		\begin{Titemize}
+			\Titem El usuario debe estar autenticado en el sistema.
+		\end{Titemize}
+	}
+	
+	\UCitem{Postcondiciones}{
+		\begin{Titemize}
+			\Titem La información del perfil del usuario es mostrada al usuario activo.
+		\end{Titemize}
+	}
+	
+	\UCitem{Errores}{
+		\begin{Titemize}
+			\Titem \textbf{\hypertarget{E1}{E1}}: Fallo en el sistema al consultar la información.
+			\Titem \textbf{\hypertarget{E2}{E2}}: El usuario no tiene un perfil completo en el sistema.
+		\end{Titemize}
+	}
+	
+	\UCitem{Tipo}{
+		Caso de uso primario.
+	}
+\end{UseCase}
+
+%--------------------------------------
+\begin{UCtrayectoria}
+	\UCpaso[\UCactor]{Ingresa al sistema escribiendo la URL de la aplicación.}
+	\UCpaso[\UCactor]{Se autentica introduciendo su nombre de usuario y contraseña.}
+	\UCpaso[\UCactor]{En la pantalla de inicio, hace clic en su foto de perfil en la esquina superior derecha.}
+	\UCpaso[\UCactor]{Selecciona la opción "Perfil" del menú desplegable.}
+	\UCpaso[\UCsist]{Verifica que el usuario esté autenticado y tenga permisos para consultar su perfil.}
+	\UCpaso[\UCsist]{Verifica que el perfil del usuario exista en el sistema.}
+	\UCpaso[\UCsist]{Muestra la Interfaz de inicio o panel de control del cliente. \IUref{IU120}{Interfaz Consultar Perfil}}
+	
+\end{UCtrayectoria}
+
+%--------------------------------------
+\begin{UCtrayectoriaA}{CU1.8}{A}{Fallo en el sistema al consultar la información}
+	\UCpaso[\UCactor]{El Usuario Selecciona otra opción del menú desplegable \IUref{IU130}{Interfaz Consultar Perfil}.}
+	\UCpaso{El sistema lo lleva a la opcion seleccionada}
+	\UCpaso[\UCactor]{El Usuario debe regresar a la pantalla de inicio.}
+	\UCpaso{El Caso de Uso termina.}
+\end{UCtrayectoriaA}
+

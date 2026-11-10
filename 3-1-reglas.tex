@@ -1,0 +1,117 @@
+% !TeX root = proyecto.tex
+
+
+\cdtInstrucciones{En esta sección describa todas las reglas de negocio identificadas.}
+
+
+% Tipo: \btDerivation (no aplica Clase), \btEnabler, \btTimer, \btExecutive
+% Clase: \bcCondition, \bcIntegrity, \bcAutorization.
+% Cumplimiento: \blStrict \blDeferred \blPreAutorized \blPostJustified \blOverride \blGuideline
+\begin{BussinesRule}[%
+	\brClassification{\btEnabler}{\bcCondition}{\blStrict}
+	]{BR-001}{Menores requieren de tutor}
+	
+				% Opciones para nivel: \blControlling, \blInfluencing
+	\BRitem[Descripción:] Si un menor de edad desea conseguir ayuda de un profesionista, es necesario que sea supervisado por un familiar.
+	\BRitem[Motivación:] Mantener supervision de un menor teniendo interacciones en linea y en persona con un meyor de edad.
+	\BRitem[Sentencia:] Si un paciente menor de 18 años desea crear una cuenta, debera asociar su cuenta a un familiar.
+	\BRitem[Ejemplo positivo:] 
+        \begin{itemize}
+        	\item Si un usuario al crear su cuenta indica que tiene 17 años, el sistema le pedira de manera obligatoria que llene un formulario con los datos de un familiar que valla a administrar su cuenta
+        \end{itemize}
+	
+
+	
+
+\end{BussinesRule}
+
+
+\begin{BussinesRule}[%
+	\brClassification{\btTimer}{\bcIntegrity}{\blStrict}
+	]{BR-002}{Union de un Profesionista y un Paciente}
+	
+	% Opciones para nivel: \blControlling, \blInfluencing
+	\BRitem[Descripción:] Cuando un paciente encuentre a un profesionista con el cual quiera empezar a ver de manera continua, debera meterse en contacto con el y agendar una primera cita. A partir de que se lleva a cabo una primera cita, el profesionista y el paciente van a obtener acceso a funciones de seguimiento, calificar al usuario y en el caso del profesionista, acceso al historial del paciente.
+	\BRitem[Motivación:] Hacer sencillo el seguimiento de los avances de un paciente y la recomendacion de profesionistas, evitando que usuarios que nunca han tenido ccontacto con un profesionista puedan calificarlo y que pacientes puedan conceder acceso a un historial solo si asi lo requieren
+	\BRitem[Sentencia:] Si x = Paciente , y = profesionista y f(x,y) las citas generadas entre dos fiestas
+	si f(x,y)>1 , x , y desbloquean funciones de calificar, seguimiento, historial y recomendar 
+	\BRitem[Ejemplo positivo:] 
+	\begin{itemize}
+		\item si un usuario quiere calificar a un profesionista el cual ya lleva un par de citas cumplidas, puede calificarlo llendo al perfil del profesionista
+		\item si un profesionista quiere acceder al historial de un paciente con el cual lleva mas de una cita, solo debe acceder al apartado de informacion delo paciente
+		\item A un profesionista tras cada cita se le pedira que rellene un seguimiento al cual tendra acceso el profesionista y el paciente.
+	\end{itemize}
+	\BRitem[Ejemplo negativos:] 
+	\begin{itemize}
+		\item si un usuario quiere calificar a un profesionista con el cual no tiene citas , el boton estara bloquedo
+		\item si un profesionista quiere acceder al historial de un paciente con el cual no tiene citas, no se le consedera acceso
+		\item Si un profesionista quiere llevar el seguimiento o vizualizar el seguimiento de un paciente con el cual no tiene citas, no se le consedera acceso
+	\end{itemize}
+	
+	
+\end{BussinesRule}
+
+\begin{BussinesRule}[%
+	\brClassification{\btEnabler}{ \bcIntegrity}{\blGuideline}
+	]{BR-003}{Cita completada}
+	
+	% Opciones para nivel: \blControlling, \blInfluencing
+	\BRitem[Descripción:] Lo que se el programa considera como una cita terminada es que llegue la fecha de vencimiento de la cita y que el profesionista realice el seguimiento del paciente.
+	\BRitem[Motivación:]  Tener un registro de las citas y incentivar a profesionistas a llevar un seguimiento constante de los pacientes
+	\BRitem[Sentencia:]  si x la fecha de una cita y  "y" un seguimiento 
+	si  x = a la  fecha actual y "y" =  completado -> la cita esta completada
+	\BRitem[Ejemplo negativo:] 
+	\begin{itemize}
+		\item Si se cumple la fecha de una cita y el profesionista no lleno su seguimiento, cuando quiera agendar otra cita o realizar otro seguimmiento se le pedira que acabe el seguimiento que tienen pendiente
+	\end{itemize}
+\end{BussinesRule}
+
+\begin{BussinesRule}[%
+	\brClassification{\btEnabler}{ \bcCondition}{\blStrict}
+	]{BR-004}{Cita ocupada}
+	
+	% Opciones para nivel: \blControlling, \blInfluencing
+	\BRitem[Descripción:] El profesionista solo puede agendar una cita en un horario desocupado
+	\BRitem[Motivación:] Evitar que se crucen citas en un mismo horario
+	\BRitem[Sentencia:]  Si F(x) es la fecha de una cita agendada y F(y) es otra cita agendada -> F(x) != F(y)
+	\BRitem[Ejemplo negativo:] 
+	\begin{itemize}
+		\item Si un profesionista intenta agendar una cita en un horario ya ocupado el sistema bloquea la opción de agendar la cita en esa fecha e indica al usuario que ya tiene una cita en ese momento.
+	\end{itemize}
+\end{BussinesRule}
+
+\begin{BussinesRule}[%
+	\brClassification{\btEnabler}{ \bcCondition}{\blStrict}
+	]{BR-005}{Agendar Cita}
+	
+	% Opciones para nivel: \blControlling, \blInfluencing
+	\BRitem[Descripción:] El profesionista solo puede agendar una cita en un horario desocupado
+	\BRitem[Motivación:] Evitar que se crucen citas en un mismo horario
+	\BRitem[Sentencia:]  Si F(x) es la fecha de una cita agendada y F(y) es otra cita agendada -> F(x) != F(y)
+	\BRitem[Ejemplo negativo:] 
+	\begin{itemize}
+		\item Si un profesionista intenta agendar una cita en un horario ya ocupado el sistema bloquea la opción de agendar la cita en esa fecha e indica al usuario que ya tiene una cita en ese momento.
+	\end{itemize}
+\end{BussinesRule}
+
+\begin{BussinesRule}[%
+	\brClassification{\btExecutive}{ \bcCondition}{\blStrict}
+	]{BR-005}{Confirmar Cita}
+	
+	% Opciones para nivel: \blControlling, \blInfluencing
+	\BRitem[Descripción:] Una vez acordados los detalles de una cita, antes de apartar una fecha, el profesionista y el paciente deben estar ambos de acuerdo y enterados de la fecha
+	\BRitem[Motivación:] Hacer que siempre que se agende una cita, ambas partes etsne enteradas, para evitar conflictos
+	\BRitem[Sentencia:]  Si un terapeuta x agenda una cita F(x,y) con un paciente y. 
+	Para que F(x,y) se cumpla X y Y deben aceptar los detalles de la cita.
+	
+	\BRitem[Ejemplo positivo:] 
+	\begin{itemize}
+		\item Si un profesionista genero una cita, se le manda un aviso en la aplicacion al usuario preguntando si acepta los detalles de la cita, si lo hace , entonces la cita queda marcada en el calendario de citas de ambos.
+	\end{itemize}
+	
+		\BRitem[Ejemplo negativo:] 
+	\begin{itemize}
+		\item Si un profesionista genero una cita, se le manda un aviso en la aplicacion al usuario preguntando si acepta los detalles de la cita, si no lo hace , se le manda un aviso al profesionista pidiendo que edite los detalles de la cita para volver a ser aprobada.
+	\end{itemize}
+\end{BussinesRule}
+

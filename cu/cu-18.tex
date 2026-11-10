@@ -1,0 +1,78 @@
+% Plantilla para caso de uso sencillo con ejemplos de comandos e instrucciones.
+%-------------------------------------- COMIENZA descripción del caso de uso.
+
+\begin{UseCase}{CU18}{Registrar Certificaciones}{
+		Un terapeuta puede registrar sus títulos y certificaciones en la plataforma para validar su perfil profesional.
+	}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{Vicente David Jimenez Hernández}
+	\UCitem{Supervisa}{Pedro Daniel Ugalde Derbez}
+	\UCitem{Actor}{\hyperlink{Aterapeuta}{Terapeuta}}
+	\UCitem{Propósito}{
+		\begin{Titemize}
+			\Titem Permitir a los terapeutas registrar sus títulos y certificaciones en el sistema.
+			\Titem Validar el perfil profesional de los terapeutas en la plataforma.
+		\end{Titemize}
+	}
+	\UCitem{Entradas}{
+		\begin{Titemize}
+			\Titem Archivo de título o certificación (PDF, imagen, etc.).
+		\end{Titemize}
+	}
+	\UCitem{Origen}{
+		El terapeuta accede a través de un formulario en la interfaz de usuario.
+	}
+	\UCitem{Salidas}{
+		\begin{Titemize}
+			\Titem Confirmación de registro exitoso.
+			\Titem Mensajes de error en caso de problemas al registrar el archivo.
+		\end{Titemize}
+	}
+	\UCitem{Destino}{
+		Pantalla de confirmación de registro de certificación \IUref{IU51}{Interfaz Crear Certificacion}.
+	}
+	\UCitem{Precondiciones}{
+		\begin{Titemize}
+			\Titem El terapeuta debe estar autenticado en el sistema.
+		\end{Titemize}
+	}
+	\UCitem{Postcondiciones}{
+		\begin{Titemize}
+			\Titem El título o certificación es registrado y guardado en el perfil del terapeuta.
+		\end{Titemize}
+	}
+	\UCitem{Errores}{
+		\begin{Titemize}
+			\Titem \textbf{\hypertarget{E1}{E1}}: Fallo en el sistema al registrar el archivo.
+			\Titem \textbf{\hypertarget{E2}{E2}}: El archivo no cumple con el formato requerido.
+		\end{Titemize}
+	}
+	\UCitem{Tipo}{
+		Caso de uso primario.
+	}
+\end{UseCase}
+
+%--------------------------------------
+\begin{UCtrayectoria}
+	\UCpaso[\UCactor]{Ingresa al sistema escribiendo la URL de la aplicación.}
+	\UCpaso[\UCactor]{Se autentica introduciendo su nombre de usuario y contraseña.}
+	\UCpaso[\UCactor]{En la pantalla de inicio, selecciona la opción "Registrar Certificaciones".}
+	\UCpaso[\UCactor]{Arrastra o selecciona el archivo de la certificación desde su dispositivo.}
+	\UCpaso[\UCactor]{Confirma el registro del archivo.}
+	\UCpaso[\UCsist]{Verifica que el archivo cumple con los requisitos de formato y tamaño.}
+	\UCpaso[\UCsist]{Registra y guarda el archivo en el perfil del terapeuta.}
+	\UCpaso[\UCsist]{Muestra un mensaje de confirmación de registro exitoso.}
+\end{UCtrayectoria}
+
+%--------------------------------------
+\begin{UCtrayectoriaA}{CU18}{A}{Fallo en el sistema al registrar el archivo}
+	\UCpaso[\UCsist]{Muestra un mensaje de error indicando que hubo un fallo al registrar el archivo.}
+	\UCpaso[\UCactor]{Selecciona otra opción del menú para volver a intentarlo.}
+	\UCpaso{El Caso de Uso termina.}
+\end{UCtrayectoriaA}
+
+\begin{UCtrayectoriaA}{CU18}{B}{El archivo no cumple con el formato requerido}
+	\UCpaso[\UCsist]{Muestra un mensaje de error indicando que el archivo no cumple con el formato requerido.}
+	\UCpaso[\UCactor]{Selecciona otra opción del menú para volver a intentarlo.}
+	\UCpaso{El Caso de Uso termina.}
+\end{UCtrayectoriaA}

@@ -1,0 +1,76 @@
+% Plantilla para caso de uso sencillo con ejemplos de comandos e instrucciones.
+%-------------------------------------- COMIENZA descripción del caso de uso.
+
+\begin{UseCase}{CU1.17}{Enviar Mensaje por Chat}{
+		Un usuario puede enviar un mensaje por chat a otro usuario dentro del sistema.
+	}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{Vicente David Jimenez Hernández}
+	\UCitem{Supervisa}{Pedro Daniel Ugalde Derbez}
+	\UCitem{Actor}{
+		\hyperlink{AClienteActivo}{Cliente Activo}}
+	\UCitem{Propósito}{
+		\begin{Titemize}
+			\Titem Permitir a los usuarios comunicarse de manera rápida y directa dentro del sistema.
+		\end{Titemize}
+	}
+	\UCitem{Entradas}{
+		\begin{Titemize}
+			\Titem Identificación del usuario destinatario.
+			\Titem Contenido del mensaje.
+		\end{Titemize}
+	}
+	\UCitem{Origen}{
+		El usuario accede a través de un formulario en la interfaz de usuario.
+	}
+	\UCitem{Salidas}{
+		\begin{Titemize}
+			\Titem Confirmación de mensaje enviado.
+			\Titem Mensajes de error en caso de problemas de envío.
+		\end{Titemize}
+	}
+	\UCitem{Destino}{
+		Pantalla de chat del usuario.	\IUref{IU150}{Interfaz Opciones de Chat}
+	}
+	\UCitem{Precondiciones}{
+		\begin{Titemize}
+			\Titem El usuario debe estar autenticado en el sistema.
+		\end{Titemize}
+	}
+	\UCitem{Postcondiciones}{
+		\begin{Titemize}
+			\Titem El mensaje es enviado al destinatario y se guarda en el historial de chat.
+		\end{Titemize}
+	}
+	\UCitem{Errores}{
+		\begin{Titemize}
+			\Titem \textbf{\hypertarget{E1}{E1}}: Fallo en el sistema al enviar el mensaje.
+		\end{Titemize}
+	}
+	\UCitem{Tipo}{
+		Caso de uso primario.
+	}
+\end{UseCase}
+
+%--------------------------------------
+\begin{UCtrayectoria}
+	\UCpaso[\UCactor]{Ingresa al sistema escribiendo la URL de la aplicación.}
+	\UCpaso[\UCactor]{Se autentica introduciendo su nombre de usuario y contraseña.}
+	\UCpaso[\UCactor]{En la pantalla de inicio, hace clic en el botón izquierdo negro que dice Chat\IUref{IU120}{Interfaz Consultar Perfil}.}
+	\UCpaso[\UCactor]{Selecciona la persona a la que desea enviar un mensaje de la lista de contactos.}
+	\UCpaso[\UCactor]{Introduce la identificación del usuario destinatario y el contenido del mensaje.}
+	\UCpaso[\UCactor]{Confirma el envío del mensaje.}
+	\UCpaso[\UCsist]{Verifica que todos los campos obligatorios estén llenos.}
+	\UCpaso[\UCsist]{Envía el mensaje y guarda el historial de chat.}
+	\UCpaso[\UCsist]{Muestra la pantalla de chat con el mensaje enviado.}
+\end{UCtrayectoria}
+
+%--------------------------------------
+\begin{UCtrayectoriaA}{CU1.17}{A}{Fallo en el sistema al enviar el mensaje}
+	\UCpaso[\UCsist]{Muestra un mensaje de error indicando que hubo un fallo al enviar el mensaje.}
+	\UCpaso[\UCactor]{Selecciona otra opción del menú desplegable o intenta reenviar el mensaje.}
+	\UCpaso{El Caso de Uso termina.}
+\end{UCtrayectoriaA}
+
+%--------------------------------------
+
