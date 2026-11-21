@@ -3,33 +3,39 @@
 % Plantilla para caso de uso sencillo con ejemplos de comandos e intrucciones.
 %-------------------------------------- COMIENZA descripción del caso de uso.
 
-\begin{UseCase}{CU1}{Crear cuenta de paciente}{
+\begin{UseCase}{CU1}{Crear cuenta de personal de la CATT}{
 		% La descripción debe describir el evento de inicio del caso de uso, Breve descripción de la trayectoria y estado final del caso de uso.
-		Cuando una persona quiera crear una cuenta como paciente para recibir consultas de la clínica, da de alta su cuenta insertando los datos que se le piden en el formulario de crear paciente. Tras llenar de manera correcta el formulario, el sistema crea su cuenta y podrá acceder a las funciones de la página.
+		Cuando el Admin del sistema requiera dar de alta una cuenta para el personal de la CATT,
+		utiliza la terminal para insertar los datos requeridos directamente en el sistema y supervisar la base
+		de datos. Tras procesar de manera correcta la información, el sistema crea la cuenta, permitiendo
+		que el personal de la CATT comience a ejercer sus funciones de supervisión y gestión de protocolos
 	}
 	\UCitem{Versión}{\color{Gray}
 		0.1 % Ponga un número de versión, 
 	}\UCitem{Autor}{\color{Gray}
-		. % Analista responsable de especificar el CU
+		Anayeli Bautista. % Analista responsable de especificar el CU
 	}\UCitem{Supervisa}{\color{Gray}
-		. % Analista responsable de verificar que está correcto.
+		José Alfonso Vergara. % Analista responsable de verificar que está correcto.
 		% TODO: Dar de alta al actor Usuario
 	}\UCitem{Actor}{
-		\hyperlink{Paciente}{Paciente} % No olvide dar de alta el actor.
+		\hyperlink{Admin del sistem}{Admin del sistem} % No olvide dar de alta el actor.
 	}\UCitem{Propósito}{\begin{Titemize}%Indique los fines, objetivos, propósitos o valores agregados del Caso de uso.
-			\Titem Que los pacientes puedan usar el sistema.
-			\Titem Que el sistema sepa que usuarios acceden al sistema.
+			\Titem Registrar las cuentas del personal de la CATT directamente en el
+			sistema.
+			\Titem Mantener identificados a los usuarios autorizados en las bases de datos.
 			\Titem Que el sistema sepa que información mostrarle a cada usuario.
+			\Titem Permitir que el personal de la CATT asuma posteriormente sus roles
+			y funciones.
 		\end{Titemize}
 	}\UCitem{Entradas}{\begin{Titemize}
 			% TODO: Dar de alta las entidades que se listan.
-			\Titem \hyperlink{Paciente.curp}{CURP del paciente}. % El identificador no acepta acentos, espacios ni eñes.
+			\Titem \hyperlink{Paciente.curp}{Número de personal con el cual accederá al sistema}. % El identificador no acepta acentos, espacios ni eñes.
 
-			\Titem \hyperlink{Paciente.nombre}{Nombre del paciente}. % El identificador no acepta acentos, espacios ni eñes.
+			\Titem \hyperlink{Paciente.nombre}{Correo de personal.}. % El identificador no acepta acentos, espacios ni eñes.
 			
-			\Titem \hyperlink{Paciente.primerApellido}{Primer apellido del paciente}. % Liste todos los datos de entrada
+			\Titem \hyperlink{Paciente.primerApellido}{Contraseña del personal.}. % Liste todos los datos de entrada
 			
-			\Titem \hyperlink{Paciente.segundoApellido}{Segundo apellido del paciente}. % Liste todos los datos de entrada
+			\Titem \hyperlink{Paciente.segundoApellido}{Nombre personal}. % Liste todos los datos de entrada
 			
 			\Titem \hyperlink{Paciente.genero}{Género del paciente}. % Liste todos los datos de entrada
 			
@@ -59,17 +65,19 @@
 		\end{Titemize}
 	}\UCitem{Origen}{\begin{Titemize}
 			\Titem Se introducen desde el teclado. % Indique por qué medio se introducen los datos, 
-			\Titem Seleccionando con el mouse.   
-			\Titem Selecciona la ubicación del usuario desde un mapa de Google Maps. % Si es más de uno, indique qué datos corresponden a cada medio de entrada.
+			\Titem Se introduce desde el teclado.  
+			\Titem Se introduce desde la terminal del sistema por el Administrador % Si es más de uno, indique qué datos corresponden a cada medio de entrada.
 		\end{Titemize}
 	}\UCitem{Salidas}{\begin{Titemize}
 			% TODO: Dar de alta las entidades que se listan.
-			\Titem Alerta con mensaje de éxito.
+			\Titem Mensaje de confirmación en la terminal cuando el registro en la base
+			de datos sea exitoso.
+			\Titem Mensaje de error cuando existan datos inválidos o duplicados.
 		\end{Titemize}
 	}\UCitem{Destino}{\begin{Titemize}
 			\Titem Se muestra en la pantalla \IUref{IU1}{Inicio Paciente}. % Indique por qué medio se muestran los datos, 
 			
-		\end{Titemize}
+		\end{Titemize}x
 	}\UCitem{Precondiciones}{\begin{Titemize}
 			% Incluya precondiciones lógicas, de negocio e incluso las que debe atender el usuario. 
 			% Muchas precondiciones provienen de reglas de negocios, otras estarán asociadas a manejo de errores.
