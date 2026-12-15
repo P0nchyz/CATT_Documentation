@@ -159,27 +159,293 @@
 
 
 %---------------------------------------------------------
-\section{Términos del Negocio}
-\label{sec:terminosDeNegocio}
-
-\cdtInstrucciones{En esta sección describa todos los términos del negocio que aparecen en la especificación del sistema.}
-
-\begin{description}
-
-	\item[\hypertarget{tESCOM}{ESCOM:}] Escuela Superior de Cómputo.
-	\item[\hypertarget{tCATT}{CATT:}] Comisión Académica de Trabajos Terminales.
-	\item[\hypertarget{tISC}{ISC:}] Programa académico de Ingeniería en Sistemas Computacionales.
-	\item[\hypertarget{tProtocolo}{Protocolo:}] Propuesta de trabajo que desarrollarán los alumnos.
-	\item[\hypertarget{tTT}{TT:}] Trabajo Terminal.
-	\item[\hypertarget{tTTI}{TT-I:}] ({\em es un tipo de \hyperlink{tTT}{TT}}) Trabajo Terminal uno.
-	\item[\hypertarget{tTTII}{TT-II:}] ({\em es un tipo de \hyperlink{tTT}{TT}}) Trabajo Terminal dos.
-	\item[\hypertarget{tTTR}{TTR:}] ({\em es un tipo de \hyperlink{tTT}{TT}}) Trabajo Terminal remedial.
-	\item[\hypertarget{tProfesorSeguimiento}{Profesor de Seguimiento:}] Encargado de evaluar y llevar un control de la evolución de los alumnos en cuanto al desarrollo de su \hyperlink{tTT}{TT} por \hyperlink{tPeriodoEscolar}{periodo escolar}.
-	\item[\hypertarget{tUA}{UA:}] Unidad de Aprendizaje.
-	\item[\hypertarget{tPeriodoEscolar}{Periodo escolar:}] Semestre escolar y comprende el equivalente a medio año del \hyperlink{tCicloEscolar}{ciclo escolar}.
-	\item[\hypertarget{tCicloEscolar}{Ciclo escolar:}] Año escolar o año académico y comprende todo un año de actividades académicas.
-
-\end{description}
+	\section{Términos del Negocio}
+	\label{sec:terminosDeNegocio}
+	
+	\cdtInstrucciones{En esta sección describa todos los términos del negocio que aparecen en la especificación del sistema.}
+	
+	\section{Términos del Negocio}
+	\label{sec:terminosDeNegocio}
+	
+	\cdtInstrucciones{En esta sección describa todos los términos del negocio que aparecen en la especificación del sistema.}
+	
+	\begin{description}
+		
+		% ==========================================
+		% Conceptos institucionales y académicos
+		% ==========================================
+		
+		\item[\hypertarget{tIPN}{IPN:}]
+		Instituto Politécnico Nacional.
+		
+		\item[\hypertarget{tESCOM}{ESCOM:}]
+		Escuela Superior de Cómputo del \hyperlink{tIPN}{IPN}.
+		
+		\item[\hypertarget{tCATT}{CATT:}]
+		Comisión Académica de Trabajos Terminales.
+		Cuerpo colegiado encargado de planificar y coordinar
+		las actividades relacionadas con los
+		\hyperlink{tTT}{Trabajos Terminales} de la
+		\hyperlink{tESCOM}{ESCOM}.
+		
+		\item[\hypertarget{tISC}{ISC:}]
+		Programa académico de Ingeniería en Sistemas
+		Computacionales.
+		
+		\item[\hypertarget{tUA}{UA:}]
+		Unidad de Aprendizaje.
+		
+		\item[\hypertarget{tPeriodoEscolar}{Periodo escolar:}]
+		Semestre escolar que comprende el equivalente a
+		medio año del \hyperlink{tCicloEscolar}{ciclo escolar}.
+		
+		\item[\hypertarget{tCicloEscolar}{Ciclo escolar:}]
+		Año escolar o año académico que comprende un año
+		de actividades académicas.
+		
+		\item[\hypertarget{tTT}{TT:}]
+		Trabajo Terminal. Proyecto desarrollado,
+		preferentemente en equipo, por los alumnos de la
+		\hyperlink{tESCOM}{ESCOM}, con la finalidad de
+		demostrar la integración de las competencias
+		adquiridas durante su formación académica.
+		
+		\item[\hypertarget{tTTI}{TT-I:}]
+		({\em es una \hyperlink{tUA}{UA}})
+		Trabajo Terminal I.
+		
+		\item[\hypertarget{tTTII}{TT-II:}]
+		({\em es una \hyperlink{tUA}{UA}})
+		Trabajo Terminal II.
+		
+		\item[\hypertarget{tTTR}{TTR:}]
+		({\em es un tipo de \hyperlink{tTT}{TT}})
+		Trabajo Terminal remedial. Proyecto desarrollado
+		por los alumnos que no hayan aprobado
+		\hyperlink{tTTII}{TT-II}, con la finalidad de
+		acreditar dicha Unidad de Aprendizaje.
+		
+		
+		% ==========================================
+		% Participantes y organización académica
+		% ==========================================
+		
+		\item[\hypertarget{tAlumno}{Alumno:}]
+		Estudiante de la \hyperlink{tESCOM}{ESCOM} que
+		participa en el proceso de elaboración, registro
+		o desarrollo de un \hyperlink{tTT}{TT}.
+		
+		\item[\hypertarget{tProfesor}{Profesor:}]
+		Docente de la \hyperlink{tESCOM}{ESCOM} que
+		puede desempeñar funciones académicas relacionadas
+		con los \hyperlink{tTT}{Trabajos Terminales}.
+		
+		\item[\hypertarget{tDepartamentoAcademico}{Departamento Académico:}]
+		Unidad de la estructura académica de la
+		\hyperlink{tESCOM}{ESCOM}.
+		
+		\item[\hypertarget{tAcademia}{Academia:}]
+		Agrupación académica de la \hyperlink{tESCOM}{ESCOM}
+		que participa en la asignación y evaluación de
+		protocolos de acuerdo con su área de conocimiento.
+		
+		\item[\hypertarget{tAcademiaTT}{Academia de Trabajo Terminal:}]
+		({\em es un tipo de \hyperlink{tAcademia}{Academia}})
+		Academia que participa en la planeación de las
+		actividades inherentes a los
+		\hyperlink{tTT}{Trabajos Terminales}, en coordinación
+		con la \hyperlink{tCATT}{CATT}.
+		
+		\item[\hypertarget{tPresidenteAcademia}{Presidente de Academia:}]
+		Profesor encargado de coordinar con los miembros
+		de su \hyperlink{tAcademia}{Academia} la asignación
+		y evaluación de los protocolos que les correspondan.
+		
+		\item[\hypertarget{tSecretarioEjecutivo}{Secretario Ejecutivo de la CATT:}]
+		Integrante de la \hyperlink{tCATT}{CATT} encargado,
+		entre otras funciones, de recibir, registrar y
+		turnar las propuestas y asuntos relacionados con
+		los \hyperlink{tTT}{Trabajos Terminales}.
+		
+		\item[\hypertarget{tSecretarioTecnico}{Secretario Técnico de la CATT:}]
+		Integrante de la \hyperlink{tCATT}{CATT} encargado
+		de coordinar las actividades académicas orientadas
+		a que los alumnos acrediten las Unidades de
+		Aprendizaje \hyperlink{tTTI}{TT-I} y
+		\hyperlink{tTTII}{TT-II}.
+		
+		\item[\hypertarget{tPersonalCATT}{Personal de la CATT:}]
+		Personal que participa en las actividades
+		administrativas relacionadas con los
+		\hyperlink{tTT}{Trabajos Terminales} de la
+		\hyperlink{tCATT}{CATT}.
+		
+		\item[\hypertarget{tDirectorTT}{Director de TT:}]
+		Persona responsable de dirigir y dar seguimiento
+		al alumno durante el desarrollo de su
+		\hyperlink{tTT}{TT}.
+		
+		\item[\hypertarget{tDirectorExterno}{Director externo:}]
+		({\em es un tipo de
+			\hyperlink{tDirectorTT}{Director de TT}})
+		Director de Trabajo Terminal que no se encuentra
+		adscrito como profesor a la
+		\hyperlink{tESCOM}{ESCOM}.
+		
+		\item[\hypertarget{tSinodal}{Sinodal:}]
+		({\em es un \hyperlink{tProfesor}{Profesor}})
+		Miembro de una \hyperlink{tAcademia}{Academia}
+		de la \hyperlink{tESCOM}{ESCOM} encargado de
+		evaluar el \hyperlink{tProtocolo}{Protocolo},
+		dar seguimiento al desarrollo del
+		\hyperlink{tTT}{TT} y participar en su jurado
+		evaluador.
+		
+		\item[\hypertarget{tProfesorSeguimiento}{Profesor de Seguimiento:}]
+		({\em es un \hyperlink{tProfesor}{Profesor}})
+		Encargado de evaluar y llevar un control de la
+		evolución de los alumnos en cuanto al desarrollo
+		de su \hyperlink{tTT}{TT} por
+		\hyperlink{tPeriodoEscolar}{periodo escolar}.
+		
+		\item[\hypertarget{tEquipoTT}{Equipo de TT:}]
+		Conjunto de alumnos que participan en la
+		elaboración y desarrollo de un mismo
+		\hyperlink{tTT}{TT}.
+		
+		\item[\hypertarget{tAlumnoResponsable}{Alumno responsable:}]
+		({\em es un \hyperlink{tAlumno}{Alumno}})
+		Integrante del \hyperlink{tEquipoTT}{Equipo de TT}
+		encargado de mantener la comunicación con la
+		\hyperlink{tCATT}{CATT} durante el proceso de
+		registro del protocolo.
+		
+		
+		% ==========================================
+		% Registro y evaluación de protocolos
+		% ==========================================
+		
+		\item[\hypertarget{tPropuestaProtocolo}{Propuesta de protocolo:}]
+		Propuesta de Trabajo Terminal presentada por un
+		\hyperlink{tProfesor}{Profesor} para que los
+		alumnos puedan conocerla y considerar su
+		participación en ella.
+		
+		\item[\hypertarget{tProtocolo}{Protocolo:}]
+		Propuesta de trabajo que desarrollarán los alumnos,
+		en la cual se describen el objetivo, la
+		justificación, los alcances y las características
+		del \hyperlink{tTT}{Trabajo Terminal}.
+		
+		\item[\hypertarget{tNumeroTT}{Número de Trabajo Terminal:}]
+		Identificador asignado por la
+		\hyperlink{tCATT}{CATT} al protocolo para su
+		identificación y registro.
+		
+		\item[\hypertarget{tRegistroProtocolo}{Registro de protocolo:}]
+		Proceso mediante el cual los alumnos presentan
+		formalmente su \hyperlink{tProtocolo}{Protocolo}
+		ante la \hyperlink{tCATT}{CATT}.
+		
+		\item[\hypertarget{tRevisionProtocolo}{Revisión de protocolo:}]
+		Actividad mediante la cual la
+		\hyperlink{tCATT}{CATT} verifica que el protocolo
+		presentado cumpla con los requisitos establecidos.
+		
+		\item[\hypertarget{tEvaluacionProtocolo}{Evaluación de protocolo:}]
+		Valoración académica realizada por los
+		\hyperlink{tSinodal}{sinodales} para determinar
+		si un \hyperlink{tProtocolo}{Protocolo}
+		es aprobado o no aprobado.
+		
+		\item[\hypertarget{tFormatoEvaluacion}{Formato de evaluación:}]
+		Documento establecido por la
+		\hyperlink{tCATT}{CATT} mediante el cual el
+		\hyperlink{tSinodal}{Sinodal} registra su
+		evaluación, observaciones y recomendaciones
+		respecto a un protocolo.
+		
+		\item[\hypertarget{tDictamen}{Dictamen:}]
+		Resultado formal del proceso de
+		\hyperlink{tEvaluacionProtocolo}{evaluación del protocolo},
+		mediante el cual se comunica si este ha sido
+		aprobado o no aprobado.
+		
+		\item[\hypertarget{tObservaciones}{Observaciones:}]
+		Indicaciones realizadas por los
+		\hyperlink{tSinodal}{sinodales} respecto al
+		contenido de un \hyperlink{tProtocolo}{Protocolo}.
+		
+		\item[\hypertarget{tReestructuracionProtocolo}{Reestructuración de protocolo:}]
+		Modificación del \hyperlink{tProtocolo}{Protocolo}
+		realizada por los alumnos para atender las
+		\hyperlink{tObservaciones}{observaciones}
+		emitidas por los sinodales.
+		
+		\item[\hypertarget{tVistoBueno}{Visto bueno:}]
+		Manifestación de conformidad de los participantes
+		correspondientes respecto a un documento
+		relacionado con un \hyperlink{tTT}{TT}.
+		
+		\item[\hypertarget{tCalendarioCATT}{Calendario de Actividades de la CATT:}]
+		Documento en el que se establecen las fechas
+		correspondientes a las actividades relacionadas
+		con los \hyperlink{tTT}{Trabajos Terminales}.
+		
+		
+		% ==========================================
+		% Modificaciones de Trabajo Terminal
+		% ==========================================
+		
+		\item[\hypertarget{tSolicitudModificacion}{Solicitud de modificación:}]
+		Documento mediante el cual los alumnos solicitan
+		a la \hyperlink{tCATT}{CATT} la actualización de
+		los datos de su \hyperlink{tProtocolo}{Protocolo}
+		o \hyperlink{tTT}{TT}.
+		
+		\item[\hypertarget{tCambioTitulo}{Cambio de título:}]
+		Modificación del título registrado de un
+		\hyperlink{tTT}{Trabajo Terminal}.
+		
+		\item[\hypertarget{tAltaAlumno}{Alta de alumno:}]
+		Incorporación de un \hyperlink{tAlumno}{Alumno}
+		a un Trabajo Terminal.
+		
+		\item[\hypertarget{tBajaAlumno}{Baja de alumno:}]
+		Retiro de un \hyperlink{tAlumno}{Alumno}
+		de un Trabajo Terminal.
+		
+		\item[\hypertarget{tSustitucionAlumno}{Sustitución de alumno:}]
+		Reemplazo de un alumno participante en un
+		\hyperlink{tTT}{TT} por otro alumno.
+		
+		\item[\hypertarget{tAltaDirector}{Alta de director:}]
+		Incorporación de un
+		\hyperlink{tDirectorTT}{Director de TT}
+		a un Trabajo Terminal.
+		
+		\item[\hypertarget{tBajaDirector}{Baja de director:}]
+		Retiro de un
+		\hyperlink{tDirectorTT}{Director de TT}
+		de un Trabajo Terminal.
+		
+		\item[\hypertarget{tSustitucionDirector}{Sustitución de director:}]
+		Reemplazo de un director de Trabajo Terminal
+		por otro director.
+		
+		\item[\hypertarget{tAplazamientoTT}{Aplazamiento de TT:}]
+		Postergación de la realización de un
+		\hyperlink{tTT}{Trabajo Terminal}.
+		
+		\item[\hypertarget{tReactivacionTT}{Reactivación de TT:}]
+		Reanudación de un \hyperlink{tTT}{Trabajo Terminal}
+		previamente aplazado.
+		
+		\item[\hypertarget{tBajaTT}{Baja de TT:}]
+		Retiro de un \hyperlink{tTT}{Trabajo Terminal}
+		del proceso académico correspondiente.
+		
+	\end{description}
 
 %----------------------------------------------------------
 \section{Modelo del dominio del problema}
@@ -197,267 +463,7 @@ El modelo del dominio del problema se muestra en la figura~\ref{fig:modeloDeDomi
 	\end{center}
 \end{figure}
 
-\begin{cdtEntidad}{Paciente}{Paciente}
-	\brAttr{id}{id}{Id}{Número de registro utilizado para identificar al paciente}{Sí}
-	\brAttr{nombre}{nombre}{Palabra Corta}
-	{Nombre o nombres del paciente.}{Sí}
-	\brAttr{primerApellido}{Primer apellido}{Palabra Corta}
-	{Primer apellido del paciente.}{Sí}
-	\brAttr{segundoApellido}{Segundo apellido}{Palabra Corta}
-	{Segundo apellido del paciente.}{No}
-	\brAttr{nacimiento}{Nacimiento}{Fecha}
-	{Fecha de nacimiento del paciente.}{Sí}
-	\brAttr{genero}{Género}{Domicilio}
-	{Género del paciente.}{No}
-	\brAttr{telefono}{Teléfono}{Telefono}
-	{Teléfono para contactar al paciente.}{Sí}
-	\brAttr{correo}{Correo}{Correo}
-	{Correo del paciente para acceso a las funciones del sitio y de su cuenta.}{Sí}
-	\brAttr{Password}{Password}{Password}
-	{contraseña de la cuenta del paciente, la cuál le concede acceso a su sesión.}{Sí}
-	\brAttr{promedioEstrellas}{prommedioEstrellas}{numerp}{Promedio de las calificaciones de varios usuarios}{Sí}
-	\brAttr{Familiar.id}{Familiar.id}{llave foranea}
-	{En caso de ser menor una cuenta debe estar asociada a otra cuenta de un familiar.}{No}
-	\brAttr{Domicilio.id}{Domicilio.id}{llave foranea}
-	{El paciente debe tener un Domicilio al que esta asociado la cuenta.}{No}
-	\brAttr{Expediente.id}{Expediente.id}{llave foranea}
-	{El paciente debe tener un expediente con notas de los distintos profesionistas con los que ah tenido consulta.}{No}
-	\cdtEntityRelSection
-	\brRel{\brRelComposition}{Domicilio}{Un \hyperlink{Paciente}{Paciente} reside en un \hyperlink{Domicilio}{Domicilio}}	
-	\brRel{\brRelComposition}{Familiar}{Un \hyperlink{Paciente}{Paciente} puede tener un \hyperlink{Familiar}{Familiar} que administre su cuenta.}
-	\brRel{\brRelComposition}{Expediente}{Un \hyperlink{Paciente}{Paciente} tiene un  \hyperlink{Expediente}{Expediente} medico generado por un profesionista}
-	\brRel{\brRelComposition}{Seguimiento}{Un \hyperlink{Paciente}{Paciente} tiene un  \hyperlink{Seguimiento}{Seguimiento}con las consultas medicas de un profesionista}
-	\brRel{\brRelAgregation}{Comentario}{Un \hyperlink{Paciente}{Paciente} puede crear comentarios en le perfil de un profesionista}	
-	\brRel{\brRelAgregation}{Calificacion}{Un \hyperlink{Paciente}{Paciente} puede dejar una calificación en le perfil de un profesionista}	
-\end{cdtEntidad}
-
-\begin{cdtEntidad}{Familiar}{Familiar}
-	\brAttr{id}{id}{Id}{Número de registro utilizado para identificar al familiar}{Sí}
-	\brAttr{nombre}{\hypertarget{Familiar.nombre}{Nombre}}{Palabra Corta}
-	{Nombre o nombres del familiar.}{Sí}
-	\brAttr{primerApellido}{\hypertarget{Familiar.primerApellido}{Primer apellido}}{Palabra Corta}
-	{Primer apellido del familiar.}{Sí}
-	\brAttr{segundoApellido}{\hypertarget{Familiar.segundoApellido}{Segundo apellido}}{Palabra Corta}
-	{Segundo apellido del familiar.}{No}
-	\brAttr{nacimiento}{\hypertarget{Familiar.nacimiento}{Nacimiento}}{Fecha}
-	{Fecha de nacimiento del familiar.}{Sí}
-	\brAttr{genero}{\hypertarget{Familiar.genero}{Género}}{Palabra Corta}
-	{Género del familiar.}{No}
-	\brAttr{telefono}{\hypertarget{Familiar.telefono}{Teléfono}}{Telefono}
-	{Teléfono para contactar al familiar.}{Sí}
-	\brAttr{correo}{\hypertarget{Familiar.correo}{Correo}}{Correo}
-	{Correo del familiar para acceso a las funciones del sitio y de su cuenta.}{Sí}
-	\brAttr{password}{\hypertarget{Familiar.password}{Password}}{Password}
-	{Contraseña de la cuenta del familiar, la cuál le concede acceso a su sesión.}{Sí}
-	\brAttr{Paciente.id}{Paciente.id}{Llave foránea}
-	{El familiar debe estar asociado a una cuenta de un paciente.}{No}
-	\cdtEntityRelSection
-	\brRel{\brRelComposition}{Paciente}{Un \hyperlink{Familiar}{Familiar} está asociado a un \hyperlink{Paciente}{Paciente}}	
-\end{cdtEntidad}
-
-%- - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-\begin{cdtEntidad}{TerapistaT}{TerapistaT}
-	\brAttr{id}{id}{Id}{Número de registro utilizado para identificar al terapista}{Sí}
-	\brAttr{nombre}{Nombre}{Palabra Corta}
-	{Nombre o nombres del terapista.}{Sí}
-	\brAttr{primerApellido}{Primer apellido}{Palabra Corta}
-	{Primer apellido del terapista.}{Sí}
-	\brAttr{segundoApellido}{Segundo apellido}{Palabra Corta}
-	{Segundo apellido del terapista.}{No}
-	\brAttr{nacimiento}{Nacimiento}{Fecha}
-	{Fecha de nacimiento del terapista.}{Sí}
-	\brAttr{genero}{Género}{Palabra Corta}
-	{Género del terapista.}{No}
-	\brAttr{rfc}{RFC}{Cadena corta}
-	{rfc del terapista.}{Si}
-	\brAttr{experiencia}{Experiencia}{Fecha}
-	{Fecha en la inicio a ejercer el terapista.}{Si}
-	\brAttr{correo}{Correo}{Correo}
-	{Correo del terapista para acceso a las funciones del sitio y de su cuenta.}{Sí}
-	\brAttr{Password}{Password}{Password}
-	{contraseña de la cuenta del terapista, la cuál le concede acceso a su sesión.}{Sí}
-	\brAttr{promedioEstrellas}{prommedioEstrellas}{numerp}{Promedio de las calificaciones de varios usuarios}{Sí}
-	\cdtEntityRelSection
-	\brRel{\brRelComposition}{Especializacion}{Un \hyperlink{Terapista}{Terapista} tiene una o mas areas de  \hyperlink{Especializacion}{Especializacion}}
-	\brRel{\brRelComposition}{Telefono}{Un \hyperlink{Terapista}{Terapista} tiene uno o mas \hyperlink{Telefono}{Telefono}de trabajo}		
-	\brRel{\brRelAgregation}{Comentario}{Un \hyperlink{Terapista}{Terapista} puede crear comentarios en le perfil de un paciente}	
-	\brRel{\brRelAgregation}{Calificacion}{Un \hyperlink{Terapista}{Terapista} puede dejar una calificación en le perfil de un paciente}	
-	\brRel{\brRelAgregation}{Consultorio}{Un \hyperlink{Terapista}{Terapista} puede Agregar un o más \hyperlink{Consultorio}{Consultorio} a su perfil en el cual toma consultas de pacientes}	
-	\brRel{\brRelAgregation}{Certificacion}{Un \hyperlink{Terapista}{Terapista} puede agregar una o más certificaciones a su perfil para que el paciente pueda decidir si le puede ser de ayuda generar una cita con el.}	
-	\brRel{\brRelAgregation}{Nota}{Un \hyperlink{Terapista}{Terapista} puede Agregar una o más \hyperlink{Nota}{Nota} al expediente de un paciente}	
-	\brRel{\brRelAgregation}{Consulta}{Un \hyperlink{Terapista}{Terapista} puede Agregar una o más \hyperlink{Consulta}{Consulta} al seguimiento de un paciente}	
-\end{cdtEntidad}
-
-%---------------------------------------------------------
-%- - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-\begin{cdtEntidad}{TerapeutaT}{TerapeutaT}
-	\brAttr{id}{id}{Id}{Número de registro utilizado para identificar al terapeuta}{Sí}
-	\brAttr{nombre}{Nombre}{Palabra Corta}
-	{Nombre o nombres del terapeutaa.}{Sí}
-	\brAttr{primerApellido}{Primer apellido}{Palabra Corta}
-	{Primer apellido del terapeuta.}{Sí}
-	\brAttr{segundoApellido}{Segundo apellido}{Palabra Corta}
-	{Segundo apellido del terapeuta.}{No}
-	\brAttr{nacimiento}{Nacimiento}{Fecha}
-	{Fecha de nacimiento del terapeuta.}{Sí}
-	\brAttr{genero}{Género}{Palabra Corta}
-	{Género del terapeuta.}{No}
-	\brAttr{rfc}{RFC}{Cadena corta}
-	{rfc del terapeuta.}{Si}
-	\brAttr{experiencia}{Experiencia}{Fecha}
-	{Fecha en la inicio a ejercer el terapeuta.}{Si}
-	\brAttr{correo}{Correo}{Correo}
-	{Correo del terapeuta para acceso a las funciones del sitio y de su cuenta.}{Sí}
-	\brAttr{Password}{Password}{Password}
-	{contraseña de la cuenta del terapeuta, la cuál le concede acceso a su sesión.}{Sí}
-	\cdtEntityRelSection
-	\brRel{\brRelComposition}{Telefono}{Un \hyperlink{Terapeuta}{Terapeuta} tiene uno o mas \hyperlink{Telefono}{Telefono}de trabajo}	
-	\brRel{\brRelComposition}{Especializacion}{Un \hyperlink{Terapeuta}{Terapeuta} tiene una o mas areas de  \hyperlink{Especializacion}{Especializacion}}	
-	\brRel{\brRelAgregation}{Comentario}{Un \hyperlink{Terapeuta}{Terapeuta} puede crear comentarios en le perfil de un paciente}	
-	\brRel{\brRelAgregation}{Calificacion}{Un \hyperlink{Terapeuta}{Terapeuta} puede dejar una calificación en le perfil de un paciente.}	
-	\brRel{\brRelAgregation}{Consultorio}{Un \hyperlink{Terapeuta}{Terapeuta} puede Agregar un o más \hyperlink{Consultorio}{Consultorio} a su perfil en el cual toma consultas de pacientes}	
-	\brRel{\brRelAgregation}{Certificacion}{Un \hyperlink{Terapeuta}{Terapeuta} puede agregar una o más certificaciones a su perfil para que el paciente pueda decidir si le puede ser de ayuda generar una cita con el.}	
-	\brRel{\brRelAgregation}{Titulo}{Un \hyperlink{Terapeuta}{Terapeuta} puede agregar uno o más titulos, doctorados, etc a su perfil para que el paciente pueda decidir si le puede ser de ayuda generar una cita con el.}	
-	\brRel{\brRelAgregation}{Nota}{Un \hyperlink{Terapeuta}{Terapeuta} puede Agregar una o más \hyperlink{Nota}{Nota} al expediente de un paciente}	
-	\brRel{\brRelAgregation}{Consulta}{Un \hyperlink{Terapeuta}{Terapeuta} puede Agregar una o más \hyperlink{Consulta}{Consulta} al seguimiento de un paciente}	
-\end{cdtEntidad}
-
-%---------------------------------------------------------
-%- - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-\begin{cdtEntidad}{Domicilio}{Domicilio}
-	\brAttr{id}{id}{Id}{Número de registro del domicilio de un paciente}{Sí}
-	\brAttr{idCodigoPostal}{idCodigoPostal}{Id foraneo}{Codigo postal del domicilio del paciente}{Sí}
-	\brAttr{calle}{calle}{Palabra}
-	{Calle del domicilio del paciente.}{Sí}
-	\brAttr{latitud}{latitud}{Coordenada}
-	{latitud de la ubicacion del domicilio del paciente.}{sí}
-	\brAttr{longitud}{longitud}{Coordenada}{longitud de la ubicacion del domicilio del paciente}{Sí}
-	\brAttr{exterior}{exterior}{numero}{numero exterior del domicilio del paciente.}{sí}	
-	\cdtEntityRelSection
-	\brRel{\brRelComposition}{CodigoPostal}{Un \hyperlink{Domicilio}{Domicilio} tiene un \hyperlink{CodigoPostal}{CodigoPostal}}
-\end{cdtEntidad}
-
-\begin{cdtEntidad}{Consultorio}{Consultorio}
-	\brAttr{id}{id}{Id}{Número de registro del consultorio de un paciente}{Sí}
-	\brAttr{id}{id}{Id foraneo}{Código postal del consultorio}{Sí}
-	\brAttr{nombre}{Nombre}{Palabra}{Nombre del consultorio}{Sí}
-	\brAttr{calle}{calle}{Palabra}{Calle del consultorio}{Sí}
-	\brAttr{latitud}{latitud}{Coordenada}{Latitud de la ubicación del consultorio}{Sí}
-	\brAttr{longitud}{longitud}{Coordenada}{Longitud de la ubicación del consultorio}{Sí}
-	\brAttr{exterior}{exterior}{Número}{Número exterior del consultorio}{Sí}
-	
-
-	\brRel{\brRelComposition}{CodigoPostal}{Un \hyperlink{Domicilio}{Domicilio} tiene un \hyperlink{CodigoPostal}{CodigoPostal}}
-\end{cdtEntidad}
-%---------------------------------------------------------
-\begin{cdtEntidad}{CodigoPostal}{CodigoPostal}
-	\brAttr{id}{id}{Id}{Número de identificacion del codigo postal}{Sí}
-	\brAttr{idDelegacion}{idDelegacion}{Id foraneo}{Delegacion del codigo postal}{Sí}
-	\brAttr{idColonia}{idColonia}{Id foraneo}{Colonia del codigo postal}{Sí}
-	\brAttr{idMunicipio}{idMunicipio}{Id foraneo}{Municipio del codigo postal}{Sí}
-	\cdtEntityRelSection
-	\brRel{\brRelComposition}{Delegacion}{Un \hyperlink{CodigoPostal}{CodigoPostal} tiene una \hyperlink{Delegacion}{Delegacion}}
-	
-	\brRel{\brRelComposition}{Colonia}{Un \hyperlink{CodigoPostal}{CodigoPostal} tiene una \hyperlink{Colonia}{Colonia}}
-	\brRel{\brRelComposition}{Municipio}{Un \hyperlink{CodigoPostal}{CodigoPostal} tiene un \hyperlink{Municipio}{Municipio}}
-	
-	
-\end{cdtEntidad}
-%---------------------------------------------------------
-\begin{cdtEntidad}{Delegacion}{Delegacion}
-	\brAttr{id}{id}{Id}{Número de identificacion de la Delegacion}{Sí}
-	\brAttr{nombre}{nombre}{Palabra Corta}{nombre de la Delegacion}{Sí}
-	
-	\brRel{\brRelComposition}{CodigoPostal}{Una \hyperlink{Delegacion}{Delegacion} tiene un \hyperlink{Codigopostal}{CodigoPostal}}
-	
-\end{cdtEntidad}
-%---------------------------------------------------------
-\begin{cdtEntidad}{Colonia}{Colonia}
-	\brAttr{id}{id}{Id}{Número de identificacion de la Colonia}{Sí}
-	\brAttr{nombre}{nombre}{Palabra Corta}{nombre de la Colonia}{Sí}
-	
-	\brRel{\brRelComposition}{CodigoPostal}{Una \hyperlink{Colonia}{Colonia} tiene un \hyperlink{Codigopostal}{CodigoPostal}}
-	
-\end{cdtEntidad}
-
-\begin{cdtEntidad}{Telfono}{Telefono}
-	\brAttr{id}{Id}{Id}{Número de identificacion del telefono}{Sí}
-	\brAttr{numero}{Numero}{int}{numero de telefono}{Sí}
-	
-	\brRel{\brRelComposition}{Terapista}{muchos \hyperlink{Telefono}{Telefonos} tiene un \hyperlink{Terapista}{Terapista}}
-	
-	\brRel{\brRelComposition}{Terapeuta}{muchos \hyperlink{Telefono}{Telefonos} tiene un \hyperlink{Terapeuta}{Terapeuta}}
-	
-\end{cdtEntidad}
-
-\begin{cdtEntidad}{Certificacion}{Certificacion}
-	\brAttr{id}{Id}{Id}{Número de identificacion de la Certificacion}{Sí}
-	
-	\brAttr{nombre}{nombre}{Palabra Corta}{nombre de la certificacion}{Sí}
-	
-	\brAttr{documento}{documento}{archivo pdf}{documento pdf con la certificación}{Sí}
-	\brRel{\brRelComposition}{Terapista}{muchas \hyperlink{Certificacion}{Certificaciones} tienen un \hyperlink{Terapista}{Terapista}}
-	
-	\brRel{\brRelComposition}{Terapeuta}{muchss \hyperlink{Certificacion}{Certificacion} tiene un \hyperlink{Terapeuta}{Terapeuta}}
-	
-\end{cdtEntidad}
-
-\begin{cdtEntidad}{Titulo}{Titulo}
-	\brAttr{id}{Id}{Id}{Número de identificacion del titulo}{Sí}
-	
-	\brAttr{nombre}{nombre}{Palabra Corta}{nombre del titulo}{Sí}
-	
-	\brAttr{documento}{documento}{archivo pdf}{documento pdf con el titulo}{Sí}
-	\brRel{\brRelComposition}{Terapista}{muchos \hyperlink{Titulo}{Titulos} tienen un \hyperlink{Titulo}{Titulo}}
-	
-	\brRel{\brRelComposition}{Terapeuta}{muchos \hyperlink{Titulo}{Titulos} tiene un \hyperlink{Terapeuta}{Terapeuta}}
-	
-\end{cdtEntidad}
-
-\begin{cdtEntidad}{Calificacion}{Calificacion}
-	\brAttr{id}{Id}{Id}{Número de identificacion de la calificacion}{Sí}
-	
-	\brAttr{estrellas}{estrellas}{numerp}{numero del 1 al 5 indicando la calidad del servicio dado por un profesionista}{Sí}
-	
-
-	
-	\brRel{\brRelComposition}{Terapeuta}{muchas \hyperlink{Calificaciones}{Calificaciones} tienen un \hyperlink{Terapeuta}{Terapeuta}}
-	
-	\brRel{\brRelComposition}{Terapista}{muchas \hyperlink{Calificaciones}{Calificaciones} tienen un \hyperlink{Terapista}{Terapista}}
-	
-	\brRel{\brRelComposition}{Paciente}{muchas \hyperlink{Calificaciones}{Calificaciones} tienen un \hyperlink{Paciente}{Paciente}}
-	
-\end{cdtEntidad}
-
-\begin{cdtEntidad}{Seguimiento}{Seguimiento}
-	\brAttr{id}{Id}{Id}{Número de identificacion del Seguimiento}{Sí}
-	
-	\brAttr{fecha}{Fecha}{Date}{Fecha en la que se llevo la cita}{Sí}
-	\brAttr{motivo}{Motivo}{String}{Motivo de la consulta}{Sí}
-	\brAttr{problema}{problema}{String}{problema que tienen el paciente}{Sí}
-	\brAttr{antecedentes}{Antecedentes}{String}{Antecedentes del paciente}{No}
-	\brAttr{actividades}{Actividades}{String}{Actividades realizadas en la consulta}{Si}
-	\brAttr{acuerdos}{Acuerdos}{String}{Acuerdos a los que se llego en la consulta}{No}
-	\brAttr{notas}{Notas}{String}{Notas extra}{No}
-	\brAttr{firma}{firma}{imagenn}{Firma del profesionista}{Si}
-	
-	
-	
-	\brRel{\brRelComposition}{Terapeuta}{muchos \hyperlink{Seguimeitno}{Seguimientos} tienen un \hyperlink{Terapeuta}{Terapeuta}}
-	
-	\brRel{\brRelComposition}{Terapista}{muchos \hyperlink{Seguimientos}{Seguimientos} tienen un \hyperlink{Terapista}{Terapista}}
-	
-	\brRel{\brRelComposition}{Paciente}{muchos \hyperlink{Seguimientos}{Seguimientos} tienen un \hyperlink{Paciente}{Paciente}}
-	
-\end{cdtEntidad}
-%---------------------------------------------------------
-\begin{cdtEntidad}{Municipio}{Municipio}
-	\brAttr{id}{id}{Id}{Número de identificacion del Municipio}{Sí}
-	\brAttr{nombre}{nombre}{Palabra Corta}{nombre del Municipio}{Sí}
-	
-	\brRel{\brRelComposition}{CodigoPostal}{Un \hyperlink{Municipio}{Municipio} tiene un \hyperlink{Codigopostal}{CodigoPostal}}
-	
-\end{cdtEntidad}
+\input{diccionario_datos_CATT_formato_CDT}
 \section{Modelado de Reglas de negocio}
 
 

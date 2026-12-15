@@ -1,0 +1,296 @@
+% Borrador para revisión: diccionario lógico de datos del negocio CATT.
+% Referencia técnica: P0nchyz/CATT_System, dev, f5fcf75.
+% Se usa la firma conocida de \brAttr{id}{nombre}{tipo}{descripcion}{requerido}.
+% Formato confirmado por el ejemplo Paciente: cdtEntidad con dos argumentos;
+% brAttr con cinco argumentos y obligatoriedad Sí/No.
+% Las descripciones generales de las entidades se conservan como comentarios.
+% Pendiente comprobar el cierre del entorno y la compilación con la plantilla real.
+% Los identificadores dd... son provisionales; armonizarlos con el modelo de entidades.
+% No se incluyen \brRel hasta conocer la firma y el diagrama del equipo.
+% Se omiten campos exclusivamente internos (hashes, almacenamiento, auditoría genérica).
+% La columna requerido se refiere a la existencia del dato en el esquema;
+% no equivale a que el usuario deba capturarlo al crear un borrador.
+% Los límites de contratos/migraciones se toman de la extracción de Claude;
+% esos archivos no se han adjuntado para una verificación independiente.
+
+\section{Diccionario de datos}
+\label{sec:diccionarioDatos}
+
+El diccionario describe los datos relacionados con el registro de usuarios, la organización académica, las propuestas, los protocolos y su evaluación. Los datos requeridos pueden generarse por el sistema o depender de la etapa del proceso. Los límites de formato y longitud corresponden a las validaciones de la implementación.
+
+% Fuente: schema.prisma, líneas 128-168; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Persona registrada en el sistema, identificada por su información personal y tipo de usuario.
+\begin{cdtEntidad}{ddUser}{Usuario}
+    \brAttr{ddUserId}{Identificador}{Id}{Identifica de manera única al usuario.}{Sí} % id
+    \brAttr{ddUserName}{Nombre(s)}{Cadena}{Nombre de la persona; de 1 a 100 caracteres.}{Sí} % name
+    \brAttr{ddUserLastName}{Primer apellido}{Cadena}{Primer apellido; de 1 a 100 caracteres.}{Sí} % lastName
+    \brAttr{ddUserSecondLastName}{Segundo apellido}{Cadena}{Segundo apellido, cuando exista; de 1 a 100 caracteres.}{No} % secondLastName
+    \brAttr{ddUserType}{Tipo de usuario}{Enumeración}{Alumno, profesor, personal de la CATT o director externo. No cambia después del registro.}{Sí} % type
+    \brAttr{ddUserCurp}{CURP}{Cadena}{Clave Única de Registro de Población. Campo opcional; su formato y uso no están definidos en la implementación.}{No} % curp
+    \brAttr{ddUserAvatarId}{Imagen de perfil}{Referencia}{Archivo asociado a la imagen de perfil, cuando exista; asociación única.}{No} % avatarId
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 174-195; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Datos de acceso y resolución de las solicitudes de registro de usuarios.
+\begin{cdtEntidad}{ddAccount}{Cuenta de usuario}
+    \brAttr{ddAccountId}{Identificador}{Id}{Identifica de manera única a la cuenta.}{Sí} % id
+    \brAttr{ddAccountUserId}{Usuario}{Referencia}{Usuario titular; una sola cuenta por usuario.}{Sí} % userId
+    \brAttr{ddAccountUsername}{Nombre de usuario}{Cadena}{Identificador de acceso único sin distinguir mayúsculas. Para alumnos es la boleta de 10 dígitos; para los demás, de 3 a 32 caracteres, sujeto a formato y nombres reservados.}{Sí} % username
+    \brAttr{ddAccountStatus}{Estado de cuenta}{Enumeración}{Pendiente de revisión, activa, denegada o deshabilitada.}{Sí} % status
+    \brAttr{ddAccountReviewedById}{Revisor}{Referencia}{Usuario que resolvió la solicitud de registro.}{No} % reviewedById
+    \brAttr{ddAccountReviewedAt}{Fecha de revisión}{Fecha y hora}{Momento de la revisión de la solicitud.}{No} % reviewedAt
+    \brAttr{ddAccountDenialReason}{Motivo de rechazo}{Cadena}{Motivo de denegación, cuando corresponda; máximo 500 caracteres.}{No} % denialReason
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 303-316; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Perfil académico de un usuario que puede participar en un Trabajo Terminal.
+\begin{cdtEntidad}{ddAlumno}{Alumno}
+    \brAttr{ddAlumnoUserId}{Usuario}{Referencia}{Identificador del usuario al que pertenece el perfil; único.}{Sí} % userId
+    \brAttr{ddAlumnoNumeroBoleta}{Número de boleta}{Cadena}{Identificador escolar único de exactamente 10 dígitos.}{Sí} % numeroBoleta
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 245-261; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Perfil del usuario que desempeña funciones docentes, de dirección, evaluación o seguimiento.
+\begin{cdtEntidad}{ddProfesor}{Profesor}
+    \brAttr{ddProfesorUserId}{Usuario}{Referencia}{Identificador único del usuario que posee el perfil de profesor.}{Sí} % userId
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 263-278; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Perfil de un director que no es profesor adscrito a la ESCOM.
+\begin{cdtEntidad}{ddDirectorExterno}{Director externo}
+    \brAttr{ddDirectorExternoUserId}{Usuario}{Referencia}{Identificador único del usuario que posee el perfil.}{Sí} % userId
+    \brAttr{ddDirectorExternoCedula}{Cédula profesional}{Cadena}{Número de cédula profesional único; de 7 a 8 dígitos según la validación implementada.}{Sí} % cedula
+    \brAttr{ddDirectorExternoCvId}{Currículum}{Referencia}{Archivo del currículum del director.}{Sí} % cvId
+    \brAttr{ddDirectorExternoCedulaFileId}{Comprobante de cédula}{Referencia}{Archivo que contiene la copia de la cédula profesional.}{Sí} % cedulaFileId
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 282-301; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Datos de un director externo que aún no cuenta con un usuario registrado.
+\begin{cdtEntidad}{ddSolicitudDirectorExterno}{Solicitud de director externo}
+    \brAttr{ddSolicitudDirectorExternoProtocoloId}{Protocolo}{Referencia}{Protocolo al que corresponde la solicitud.}{Sí} % protocoloId
+    \brAttr{ddSolicitudDirectorExternoPosition}{Posición de director}{Entero}{Posición 1 o 2 dentro del protocolo; junto con el protocolo identifica la solicitud.}{Sí} % position
+    \brAttr{ddSolicitudDirectorExternoName}{Nombre(s)}{Cadena}{Nombre del solicitante; de 1 a 100 caracteres.}{Sí} % name
+    \brAttr{ddSolicitudDirectorExternoLastName}{Primer apellido}{Cadena}{Primer apellido; de 1 a 100 caracteres.}{Sí} % lastName
+    \brAttr{ddSolicitudDirectorExternoSecondLastName}{Segundo apellido}{Cadena}{Segundo apellido, cuando exista; máximo 100 caracteres.}{No} % secondLastName
+    \brAttr{ddSolicitudDirectorExternoEmail}{Correo electrónico}{Cadena}{Dirección de correo electrónico válida. No es única en esta entidad.}{Sí} % email
+    \brAttr{ddSolicitudDirectorExternoPhone}{Teléfono}{Cadena}{Número de contacto; de 7 a 20 caracteres, admite dígitos, espacios, paréntesis, guiones y signo inicial +.}{Sí} % phone
+    \brAttr{ddSolicitudDirectorExternoCedula}{Cédula profesional}{Cadena}{Número de cédula de 7 a 8 dígitos.}{Sí} % cedula
+    \brAttr{ddSolicitudDirectorExternoCvId}{Currículum}{Referencia}{Archivo del currículum del director propuesto.}{Sí} % cvId
+    \brAttr{ddSolicitudDirectorExternoCedulaFileId}{Comprobante de cédula}{Referencia}{Archivo de la cédula profesional.}{Sí} % cedulaFileId
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 197-212; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Direcciones de correo electrónico asociadas a un usuario.
+\begin{cdtEntidad}{ddUserEmail}{Correo de contacto}
+    \brAttr{ddUserEmailId}{Identificador}{Id}{Identifica de manera única el registro de contacto.}{Sí} % id
+    \brAttr{ddUserEmailUserId}{Usuario}{Referencia}{Usuario propietario del correo; máximo 10 correos por usuario según contratos.}{Sí} % userId
+    \brAttr{ddUserEmailEmail}{Correo electrónico}{Cadena}{Dirección válida y única en el sistema, sin distinguir mayúsculas.}{Sí} % email
+    \brAttr{ddUserEmailIsPrimary}{Correo principal}{Booleano}{Indica si es el correo principal; como máximo uno por usuario. Inicialmente falso.}{Sí} % isPrimary
+    \brAttr{ddUserEmailIsPublic}{Visibilidad}{Booleano}{Indica si el correo se muestra a quienes pueden consultar el perfil. Inicialmente falso.}{Sí} % isPublic
+    \brAttr{ddUserEmailLabel}{Etiqueta}{Cadena}{Descripción del contacto; de 1 a 40 caracteres.}{Sí} % label
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 214-228; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Números telefónicos asociados a un usuario.
+\begin{cdtEntidad}{ddUserPhone}{Teléfono de contacto}
+    \brAttr{ddUserPhoneId}{Identificador}{Id}{Identifica de manera única el registro de contacto.}{Sí} % id
+    \brAttr{ddUserPhoneUserId}{Usuario}{Referencia}{Usuario propietario del teléfono; máximo 10 teléfonos por usuario según contratos.}{Sí} % userId
+    \brAttr{ddUserPhonePhone}{Teléfono}{Cadena}{De 7 a 20 caracteres; admite dígitos, espacios, paréntesis, guiones y signo inicial +.}{Sí} % phone
+    \brAttr{ddUserPhoneIsPrimary}{Teléfono principal}{Booleano}{Indica si es el teléfono principal; como máximo uno por usuario. Inicialmente falso.}{Sí} % isPrimary
+    \brAttr{ddUserPhoneIsPublic}{Visibilidad}{Booleano}{Indica si se muestra a quienes pueden consultar el perfil. Inicialmente falso.}{Sí} % isPublic
+    \brAttr{ddUserPhoneLabel}{Etiqueta}{Cadena}{Descripción del contacto; de 1 a 40 caracteres.}{Sí} % label
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 321-336; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Agrupación académica que reúne profesores y participa en el proceso de evaluación de protocolos.
+\begin{cdtEntidad}{ddAcademia}{Academia}
+    \brAttr{ddAcademiaId}{Identificador}{Id}{Identifica de manera única a la academia.}{Sí} % id
+    \brAttr{ddAcademiaNombre}{Nombre}{Cadena}{Nombre de la academia; de 1 a 150 caracteres. El código permite nombres repetidos.}{Sí} % nombre
+    \brAttr{ddAcademiaJefeId}{Presidente de academia}{Referencia}{Profesor que encabeza la academia; debe ser miembro de ella y solo puede encabezar una academia.}{No} % jefeId
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 338-349; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Asociación entre una academia y uno de sus profesores.
+\begin{cdtEntidad}{ddAcademiaMiembro}{Integrante de academia}
+    \brAttr{ddAcademiaMiembroAcademiaId}{Academia}{Referencia}{Academia a la que pertenece el profesor.}{Sí} % academiaId
+    \brAttr{ddAcademiaMiembroProfesorId}{Profesor}{Referencia}{Profesor integrante; no se repite la combinación academia y profesor.}{Sí} % profesorId
+    \brAttr{ddAcademiaMiembroCreatedAt}{Fecha de incorporación}{Fecha y hora}{Momento de registro de la pertenencia.}{Sí} % createdAt
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 354-373; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Intervalo académico en el que se organizan las actividades de Trabajo Terminal.
+\begin{cdtEntidad}{ddPeriodo}{Periodo escolar}
+    \brAttr{ddPeriodoId}{Identificador}{Id}{Identifica de manera única al periodo.}{Sí} % id
+    \brAttr{ddPeriodoYear}{Año}{Entero}{Año del periodo, de 2000 a 2200 según el contrato de datos.}{Sí} % year
+    \brAttr{ddPeriodoTerm}{Semestre}{Entero}{Valor 1 o 2. La combinación año y semestre es única.}{Sí} % term
+    \brAttr{ddPeriodoStartsOn}{Fecha de inicio}{Fecha}{Primer día del periodo.}{Sí} % startsOn
+    \brAttr{ddPeriodoEndsOn}{Fecha de término}{Fecha}{Último día; no puede preceder al inicio. Los periodos no se traslapan.}{Sí} % endsOn
+    \brAttr{ddPeriodoMaxDirectoresPorProfesor}{Límite de dirección}{Entero}{Máximo de TT que puede dirigir un profesor en el periodo; de 0 a 100 según el contrato.}{Sí} % maxDirectoresPorProfesor
+    \brAttr{ddPeriodoMaxSinodalesPorProfesor}{Límite de sinodales}{Entero}{Máximo de lugares de sinodal asignables a un profesor en el periodo; de 0 a 100 según el contrato.}{Sí} % maxSinodalesPorProfesor
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 376-391; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Actividad informativa, de registro o día inhábil de un periodo escolar.
+\begin{cdtEntidad}{ddCalendarEvent}{Actividad del calendario}
+    \brAttr{ddCalendarEventId}{Identificador}{Id}{Identifica la actividad del calendario.}{Sí} % id
+    \brAttr{ddCalendarEventPeriodoId}{Periodo escolar}{Referencia}{Periodo al que corresponde la actividad.}{Sí} % periodoId
+    \brAttr{ddCalendarEventTitle}{Título}{Cadena}{Nombre de la actividad; de 1 a 150 caracteres.}{Sí} % title
+    \brAttr{ddCalendarEventDescription}{Descripción}{Cadena}{Información adicional; máximo 1000 caracteres.}{No} % description
+    \brAttr{ddCalendarEventStartsOn}{Fecha de inicio}{Fecha}{Primer día de la actividad.}{Sí} % startsOn
+    \brAttr{ddCalendarEventEndsOn}{Fecha de término}{Fecha}{Último día; igual o posterior al inicio.}{Sí} % endsOn
+    \brAttr{ddCalendarEventKind}{Tipo de actividad}{Enumeración}{Informativa, registro o día inhábil. Como máximo una actividad de tipo registro por periodo.}{Sí} % kind
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 395-423; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Documento o archivo digital asociado con un proceso del sistema.
+\begin{cdtEntidad}{ddArchivo}{Archivo adjunto}
+    \brAttr{ddArchivoId}{Identificador}{Id}{Identifica el archivo de manera única.}{Sí} % id
+    \brAttr{ddArchivoFilename}{Nombre del archivo}{Cadena}{Nombre del archivo; el servicio lo normaliza y limita a 200 caracteres.}{Sí} % filename
+    \brAttr{ddArchivoSize}{Tamaño}{Entero}{Tamaño en bytes; máximo de 10 MiB según el contrato de carga.}{Sí} % size
+    \brAttr{ddArchivoContentType}{Tipo de contenido}{Cadena}{Tipo MIME detectado por el servicio. Los tipos permitidos dependen del uso del archivo.}{Sí} % contentType
+    \brAttr{ddArchivoUploadedById}{Usuario que adjunta}{Referencia}{Usuario responsable de la carga.}{Sí} % uploadedById
+    \brAttr{ddArchivoCreatedAt}{Fecha de carga}{Fecha y hora}{Momento en el que se incorporó el archivo.}{Sí} % createdAt
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 427-465; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Propuesta de Trabajo Terminal registrada por los alumnos y sometida a revisión y evaluación.
+\begin{cdtEntidad}{ddProtocolo}{Protocolo}
+    \brAttr{ddProtocoloId}{Identificador}{Id}{Identifica el protocolo antes y después de su registro.}{Sí} % id
+    \brAttr{ddProtocoloTitle}{Título}{Cadena}{Nombre del Trabajo Terminal; de 1 a 200 caracteres.}{Sí} % title
+    \brAttr{ddProtocoloDescription}{Descripción}{Cadena}{Descripción general; máximo 4000 caracteres. Puede estar vacía.}{Sí} % description
+    \brAttr{ddProtocoloState}{Estado}{Enumeración}{Borrador, revisión de formato, academia aprobada, selección de sinodales, en evaluación, en espera de dictamen, reestructuración, en espera de inicio, grupo asignado, TT-I, TT-II, TTR, cerrado o cancelado. Inicialmente borrador.}{Sí} % state
+    \brAttr{ddProtocoloRound}{Ronda}{Entero}{Ronda de evaluación 1 o 2; comienza en 1.}{Sí} % round
+    \brAttr{ddProtocoloPublicId}{Número de TT}{Cadena}{Identificador público único, asignado al aprobar la revisión del formato. Patrón de cuatro dígitos, guion, una letra mayúscula y tres dígitos.}{No} % publicId
+    \brAttr{ddProtocoloPeriodoId}{Periodo escolar}{Referencia}{Periodo en que se presenta el protocolo; se asigna al enviarlo.}{No} % periodoId
+    \brAttr{ddProtocoloFormatoId}{Formato de protocolo}{Referencia}{Archivo del formato presentado; opcional durante el borrador.}{No} % formatoId
+    \brAttr{ddProtocoloPropuestaId}{Propuesta de profesor}{Referencia}{Propuesta de origen, si corresponde. Solo puede estar vinculada a un protocolo a la vez según la unicidad de la relación.}{No} % propuestaId
+    \brAttr{ddProtocoloAuthorId}{Autor del borrador}{Id}{Identificador del usuario que creó el borrador; no implica derechos distintos a los de los demás integrantes.}{Sí} % authorId
+    \brAttr{ddProtocoloSubmittedAt}{Fecha de envío}{Fecha y hora}{Momento en que se presentó el protocolo para revisión.}{No} % submittedAt
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 470-482; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Participación de un alumno dentro de un protocolo.
+\begin{cdtEntidad}{ddProtocoloMiembro}{Integrante de protocolo}
+    \brAttr{ddProtocoloMiembroProtocoloId}{Protocolo}{Referencia}{Protocolo al que se incorpora el alumno.}{Sí} % protocoloId
+    \brAttr{ddProtocoloMiembroAlumnoId}{Alumno}{Referencia}{Alumno integrante. No se repite la combinación protocolo y alumno; un alumno puede pertenecer como máximo a un protocolo activo. El máximo de integrantes no está confirmado.}{Sí} % alumnoId
+    \brAttr{ddProtocoloMiembroJoinedAt}{Fecha de incorporación}{Fecha y hora}{Momento en que el alumno se incorpora.}{Sí} % joinedAt
+    \brAttr{ddProtocoloMiembroEndedAt}{Fecha de término de participación}{Fecha y hora}{Momento registrado al concluir su participación en los casos contemplados por el sistema.}{No} % endedAt
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 485-497; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Invitación pendiente enviada a un alumno para incorporarse a un protocolo en borrador.
+\begin{cdtEntidad}{ddProtocoloInvitacion}{Invitación a protocolo}
+    \brAttr{ddProtocoloInvitacionProtocoloId}{Protocolo}{Referencia}{Protocolo al que se invita al alumno.}{Sí} % protocoloId
+    \brAttr{ddProtocoloInvitacionAlumnoId}{Alumno invitado}{Referencia}{Alumno destinatario; no se repite una invitación pendiente para el mismo protocolo y alumno.}{Sí} % alumnoId
+    \brAttr{ddProtocoloInvitacionInvitedById}{Remitente}{Id}{Identificador del usuario que envió la invitación.}{Sí} % invitedById
+    \brAttr{ddProtocoloInvitacionCreatedAt}{Fecha de invitación}{Fecha y hora}{Momento en que se registró la invitación.}{Sí} % createdAt
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 501-518; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Asignación de un director a una de las posiciones disponibles en un protocolo.
+\begin{cdtEntidad}{ddProtocoloDirector}{Dirección de protocolo}
+    \brAttr{ddProtocoloDirectorProtocoloId}{Protocolo}{Referencia}{Protocolo al que corresponde la dirección.}{Sí} % protocoloId
+    \brAttr{ddProtocoloDirectorPosition}{Posición de director}{Entero}{Valor 1 o 2; identifica la posición dentro del protocolo.}{Sí} % position
+    \brAttr{ddProtocoloDirectorProfesorId}{Director adscrito}{Referencia}{Profesor que dirige el protocolo, si corresponde.}{No} % profesorId
+    \brAttr{ddProtocoloDirectorExternoId}{Director externo}{Referencia}{Director externo registrado, si corresponde. No puede coexistir con director adscrito en la misma posición. Ambos campos pueden estar vacíos mientras se tramita una solicitud de director externo.}{No} % externoId
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 521-536; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Registro histórico de cambios o actividades del protocolo.
+\begin{cdtEntidad}{ddProtocoloEvento}{Evento del protocolo}
+    \brAttr{ddProtocoloEventoId}{Identificador}{Id}{Identifica el evento.}{Sí} % id
+    \brAttr{ddProtocoloEventoProtocoloId}{Protocolo}{Referencia}{Protocolo al que corresponde el evento.}{Sí} % protocoloId
+    \brAttr{ddProtocoloEventoAt}{Fecha del evento}{Fecha y hora}{Momento en que se registra el evento.}{Sí} % at
+    \brAttr{ddProtocoloEventoActorId}{Responsable}{Id}{Identificador del usuario que originó el evento.}{Sí} % actorId
+    \brAttr{ddProtocoloEventoKind}{Tipo de evento}{Cadena}{Categoría del evento; no tiene enumeración cerrada en Prisma.}{Sí} % kind
+    \brAttr{ddProtocoloEventoFromState}{Estado anterior}{Enumeración}{Estado previo del protocolo, cuando exista.}{No} % fromState
+    \brAttr{ddProtocoloEventoToState}{Estado posterior}{Enumeración}{Estado resultante del protocolo, cuando exista.}{No} % toState
+    \brAttr{ddProtocoloEventoReason}{Motivo}{Cadena}{Explicación del evento, cuando corresponda.}{No} % reason
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 612-636; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Posición de evaluación de un protocolo que puede asignarse a un profesor.
+\begin{cdtEntidad}{ddSinodalSlot}{Lugar de sinodal}
+    \brAttr{ddSinodalSlotProtocoloId}{Protocolo}{Referencia}{Protocolo sujeto a evaluación.}{Sí} % protocoloId
+    \brAttr{ddSinodalSlotSlot}{Lugar de sinodal}{Entero}{Posición 1, 2 o 3 dentro del protocolo.}{Sí} % slot
+    \brAttr{ddSinodalSlotAcademiaId}{Academia}{Referencia}{Academia asociada a la posición.}{No} % academiaId
+    \brAttr{ddSinodalSlotPublished}{Publicado}{Booleano}{Indica si se publicó para recibir postulaciones. No puede estar publicado y asignado a la vez.}{Sí} % published
+    \brAttr{ddSinodalSlotSinodalId}{Sinodal}{Referencia}{Profesor asignado. Un profesor no puede ocupar dos lugares en el mismo protocolo.}{No} % sinodalId
+    \brAttr{ddSinodalSlotAssignedAt}{Fecha de asignación}{Fecha y hora}{Momento en que se asignó al sinodal.}{No} % assignedAt
+    \brAttr{ddSinodalSlotAssignedById}{Responsable de asignación}{Id}{Identificador del usuario que realizó la asignación.}{No} % assignedById
+    \brAttr{ddSinodalSlotDueDate}{Fecha límite}{Fecha}{Último día hábil para entregar la evaluación, cuando se haya establecido.}{No} % dueDate
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 638-650; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Registro de un profesor interesado en ocupar un lugar publicado de sinodal.
+\begin{cdtEntidad}{ddSinodalVoluntario}{Postulación de sinodal}
+    \brAttr{ddSinodalVoluntarioProtocoloId}{Protocolo}{Referencia}{Protocolo al que corresponde el lugar.}{Sí} % protocoloId
+    \brAttr{ddSinodalVoluntarioSlot}{Lugar de sinodal}{Entero}{Posición de sinodal a la que se postula.}{Sí} % slot
+    \brAttr{ddSinodalVoluntarioProfesorId}{Profesor}{Referencia}{Profesor interesado; no se repite la combinación de protocolo, lugar y profesor.}{Sí} % profesorId
+    \brAttr{ddSinodalVoluntarioCreatedAt}{Fecha de postulación}{Fecha y hora}{Momento en que se registró la postulación.}{Sí} % createdAt
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 660-676; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Valoración individual de un protocolo realizada por un sinodal en una ronda.
+\begin{cdtEntidad}{ddSinodalEvaluacion}{Evaluación de protocolo}
+    \brAttr{ddSinodalEvaluacionProtocoloId}{Protocolo}{Referencia}{Protocolo evaluado.}{Sí} % protocoloId
+    \brAttr{ddSinodalEvaluacionSlot}{Lugar de sinodal}{Entero}{Posición del sinodal que evalúa.}{Sí} % slot
+    \brAttr{ddSinodalEvaluacionRound}{Ronda}{Entero}{Ronda 1 o 2. Una evaluación por protocolo, lugar y ronda.}{Sí} % round
+    \brAttr{ddSinodalEvaluacionSinodalId}{Sinodal}{Referencia}{Profesor responsable de la evaluación.}{Sí} % sinodalId
+    \brAttr{ddSinodalEvaluacionVerdict}{Resultado individual}{Enumeración}{Aprobado o no aprobado.}{Sí} % verdict
+    \brAttr{ddSinodalEvaluacionArchivoId}{Formato de evaluación}{Referencia}{Archivo que contiene la evaluación individual del sinodal.}{Sí} % archivoId
+    \brAttr{ddSinodalEvaluacionCreatedAt}{Fecha de evaluación}{Fecha y hora}{Momento en que se registró la evaluación.}{Sí} % createdAt
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 679-696; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Resultado formal del proceso de evaluación registrado por el personal de la CATT.
+\begin{cdtEntidad}{ddProtocoloDictamen}{Dictamen de protocolo}
+    \brAttr{ddProtocoloDictamenProtocoloId}{Protocolo}{Referencia}{Protocolo al que corresponde el dictamen.}{Sí} % protocoloId
+    \brAttr{ddProtocoloDictamenRound}{Ronda}{Entero}{Ronda 1 o 2; un dictamen por protocolo y ronda.}{Sí} % round
+    \brAttr{ddProtocoloDictamenApproved}{Aprobación}{Booleano}{Indica si el protocolo fue aprobado.}{Sí} % approved
+    \brAttr{ddProtocoloDictamenReason}{Motivo}{Cadena}{Motivo del resultado, obligatorio y no vacío si no se aprueba; máximo 2000 caracteres.}{No} % reason: obligatorio si el dictamen no se aprueba
+    \brAttr{ddProtocoloDictamenArchivoId}{Documento de dictamen}{Referencia}{Archivo del dictamen emitido.}{Sí} % archivoId
+    \brAttr{ddProtocoloDictamenUploadedById}{Responsable del registro}{Id}{Identificador del usuario que registró el dictamen.}{Sí} % uploadedById
+    \brAttr{ddProtocoloDictamenCreatedAt}{Fecha de dictamen}{Fecha y hora}{Momento de registro del dictamen.}{Sí} % createdAt
+    \brAttr{ddProtocoloDictamenAcademiaId}{Academia asociada}{Referencia}{Referencia opcional a una academia; su finalidad específica no está documentada en el código revisado.}{No} % academiaId
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 699-712; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Versión del formato que se conserva cuando un protocolo se reestructura.
+\begin{cdtEntidad}{ddProtocoloFormatoAnterior}{Formato anterior de protocolo}
+    \brAttr{ddProtocoloFormatoAnteriorProtocoloId}{Protocolo}{Referencia}{Protocolo al que pertenece la versión anterior.}{Sí} % protocoloId
+    \brAttr{ddProtocoloFormatoAnteriorRound}{Ronda}{Entero}{Ronda a la que correspondía el formato; no se identificó una validación propia de este campo.}{Sí} % round
+    \brAttr{ddProtocoloFormatoAnteriorArchivoId}{Formato anterior}{Referencia}{Archivo conservado; único en esta entidad.}{Sí} % archivoId
+    \brAttr{ddProtocoloFormatoAnteriorCreatedAt}{Fecha de registro}{Fecha y hora}{Momento en que se conservó la versión.}{Sí} % createdAt
+    \brAttr{ddProtocoloFormatoAnteriorAcademiaId}{Academia asociada}{Referencia}{Referencia opcional; su finalidad específica no está documentada.}{No} % academiaId
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 735-752; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Tema de Trabajo Terminal publicado por un profesor para conocimiento de los alumnos.
+\begin{cdtEntidad}{ddPropuestaProfesor}{Propuesta de protocolo}
+    \brAttr{ddPropuestaProfesorId}{Identificador}{Id}{Identifica de manera única la propuesta.}{Sí} % id
+    \brAttr{ddPropuestaProfesorProfesorId}{Profesor proponente}{Referencia}{Profesor que publica la propuesta.}{Sí} % profesorId
+    \brAttr{ddPropuestaProfesorTitle}{Título}{Cadena}{Título de la propuesta; de 1 a 200 caracteres.}{Sí} % title
+    \brAttr{ddPropuestaProfesorDescription}{Descripción}{Cadena}{Descripción del tema; máximo 4000 caracteres, puede estar vacía.}{Sí} % description
+    \brAttr{ddPropuestaProfesorState}{Estado}{Enumeración}{Abierta, en desarrollo, cerrada o archivada. Inicialmente abierta.}{Sí} % state
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 755-765; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Documento de referencia asociado con una propuesta de protocolo.
+\begin{cdtEntidad}{ddPropuestaArchivo}{Archivo de propuesta}
+    \brAttr{ddPropuestaArchivoPropuestaId}{Propuesta}{Referencia}{Propuesta a la que pertenece el documento; máximo cinco archivos según el contrato.}{Sí} % propuestaId
+    \brAttr{ddPropuestaArchivoArchivoId}{Archivo de referencia}{Referencia}{Archivo asociado; único dentro de esta entidad.}{Sí} % archivoId
+    \brAttr{ddPropuestaArchivoCreatedAt}{Fecha de registro}{Fecha y hora}{Momento en que se asoció el archivo.}{Sí} % createdAt
+\end{cdtEntidad}
+
+% Fuente: schema.prisma, líneas 768-785; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
+% Descripción: Petición de un alumno respecto a una propuesta publicada por un profesor.
+\begin{cdtEntidad}{ddConsulta}{Solicitud de uso de propuesta}
+    \brAttr{ddConsultaId}{Identificador}{Id}{Identifica de manera única la solicitud.}{Sí} % id
+    \brAttr{ddConsultaPropuestaId}{Propuesta}{Referencia}{Propuesta de protocolo objeto de la petición.}{Sí} % propuestaId
+    \brAttr{ddConsultaAlumnoId}{Alumno}{Referencia}{Alumno solicitante; no se repite la combinación propuesta y alumno.}{Sí} % alumnoId
+    \brAttr{ddConsultaMessage}{Mensaje de solicitud}{Cadena}{Texto de la petición; de 1 a 2000 caracteres.}{Sí} % message
+    \brAttr{ddConsultaState}{Estado}{Enumeración}{Pendiente, aceptada, denegada, retirada, seleccionada o cerrada. Inicialmente pendiente. Máximo 10 consultas pendientes por alumno según la extracción técnica.}{Sí} % state
+    \brAttr{ddConsultaResponse}{Respuesta}{Cadena}{Respuesta a la solicitud, cuando exista; de 1 a 1000 caracteres.}{No} % response
+    \brAttr{ddConsultaCreatedAt}{Fecha de solicitud}{Fecha y hora}{Momento en que se registró la solicitud.}{Sí} % createdAt
+\end{cdtEntidad}

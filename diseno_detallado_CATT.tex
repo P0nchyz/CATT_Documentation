@@ -1,0 +1,1143 @@
+% Apartado 3.7.4: insertar bajo el encabezado existente de Diseño detallado.
+% Requiere graphicx (habitual en la plantilla CDT). No incluye preámbulo.
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\begingroup
+\ifdefined\shorthandoff\shorthandoff{"}\fi
+\setlength{\emergencystretch}{3em}
+\sloppy
+Este apartado documenta la implementación disponible del sistema CATT a partir de las extracciones técnicas del commit \texttt{f5fcf75} (rama \texttt{dev}). El análisis es estático: no se ejecutaron pruebas ni se modificó el código. Se distingue entre clases TypeScript, componentes funcionales Vue, contratos Zod, funciones y modelos Prisma. Los nombres de páginas usados en los diagramas son alias descriptivos de sus archivos, no declaraciones de clase. Las firmas inferidas se indican como tales.
+
+En las figuras, el signo + denota visibilidad pública y el signo - denota visibilidad privada de las clases; en Vue se representan enlaces y funciones locales sin atribuirles visibilidad de clase. Las líneas discontinuas indican dependencias, las continuas asociaciones y los rombos negros composición. Las figuras muestran dos vistas complementarias de cada diagrama: implementación y persistencia. Las asociaciones entre objetos inyectados, dependencias de uso, generalización y composición se interpretan según UML. Las composiciones de persistencia se proponen donde el ciclo de vida de la parte depende del protocolo, no solo por la existencia de una FK. Las colecciones de Prisma admiten \texttt{0..*}; el servicio crea un borrador con un integrante y limita los directores a dos, reglas que no equivalen a multiplicidades impuestas por el esquema.
+
+En el inciso c, la cohesión se evalúa por la relación entre responsabilidades, no por el número de métodos. El acoplamiento se evalúa por los datos intercambiados, la dependencia de tipos o estructuras, el proveedor de persistencia y el orden de operaciones. La calificación alta, media o baja es cualitativa y distingue la interacción del CU de la clase completa.
+
+\subsection{CU13 --- Ver propuesta de protocolo}
+
+\textbf{Actor principal:} Alumno.
+
+Consultar las propuestas no archivadas y sus detalles, incluidos los archivos asociados. El alumno requiere una cuenta activa; no hay búsqueda por título ni por profesor implementada.
+
+\par\bigskip\noindent\textbf{a) Diagrama de clases}\par\nobreak
+
+El componente de listado obtiene los datos con \texttt{GET /\allowbreak{}api/\allowbreak{}propuestas}; la página de detalle solicita \texttt{GET /\allowbreak{}api/\allowbreak{}propuestas/:\allowbreak{}id}. El controlador delega en \texttt{PropuestaService}. El servicio consulta Prisma, proyecta las filas a los contratos de respuesta y calcula permisos relacionados con las consultas. Los archivos se descargan por \texttt{GET /\allowbreak{}api/\allowbreak{}archivos/:\allowbreak{}id}. Las propuestas archivadas no están disponibles para el alumno.
+
+La vista de implementación representa los componentes principales y sus dependencias. La vista de persistencia muestra los modelos y sus relaciones. Se abrevian las firmas en las figuras; las firmas completas y los componentes auxiliares se encuentran en el inciso b y en el archivo PlantUML editable.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{images/diseno-detallado/CU13-app.png}
+\caption{CU13: vista de implementación (clases y componentes principales).}
+\label{fig:dd-cu13-app}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{images/diseno-detallado/CU13-modelo.png}
+\caption{CU13: vista de persistencia (modelos Prisma).}
+\label{fig:dd-cu13-modelo}
+\end{figure}
+\clearpage
+
+\par\bigskip\noindent\textbf{b) Explicación de clases, atributos, métodos y componentes}\par\nobreak
+
+\par\medskip\noindent\textbf{Componentes principales y responsabilidades}\par\nobreak
+
+\begin{itemize}
+\item
+  \texttt{PropuestasIndexPage} (archivo \texttt{index.\allowbreak{}vue}; el nombre lo asigna Nuxt por ruta) --- Componente Vue SFC (\texttt{\textless{}\allowbreak{}script setup\textgreater{}\allowbreak{}}), página Nuxt. Listar propuestas. Fuente: \texttt{apps/\allowbreak{}web/\allowbreak{}app/\allowbreak{}pages/\allowbreak{}propuestas/\allowbreak{}index.\allowbreak{}vue:\allowbreak{}1-41}.
+\item
+  \texttt{PropuestaDetailPage} (archivo \texttt{{[}id{]}.\allowbreak{}vue}) --- Componente Vue SFC, página Nuxt. Mostrar el detalle y las acciones de otros CU. Fuente: \texttt{apps/\allowbreak{}web/\allowbreak{}app/\allowbreak{}pages/\allowbreak{}propuestas/{[}id{]}.\allowbreak{}vue:\allowbreak{}1-188}.
+\item
+  \texttt{useApi} --- Composable (función). Cliente HTTP tipado hacia el backend. Fuente: \texttt{apps/\allowbreak{}web/\allowbreak{}app/\allowbreak{}composables/\allowbreak{}useApi.\allowbreak{}ts:\allowbreak{}19-44}.
+\item
+  \texttt{PropuestasController} --- \textbf{Clase TS} (\texttt{@Controller}). Endpoints HTTP de propuestas y consultas. Fuente: \texttt{apps/\allowbreak{}backend/\allowbreak{}src/\allowbreak{}domain/\allowbreak{}propuesta/\allowbreak{}propuestas.\allowbreak{}controller.\allowbreak{}ts:\allowbreak{}32-223}.
+\item
+  \texttt{PropuestaService} --- \textbf{Clase TS} (\texttt{@Injectable}). Lógica de propuestas, consultas, selección, integración con protocolo y notificaciones. Fuente: \texttt{apps/\allowbreak{}backend/\allowbreak{}src/\allowbreak{}domain/\allowbreak{}propuesta/\allowbreak{}propuesta.\allowbreak{}service.\allowbreak{}ts:\allowbreak{}85-701}.
+\item
+  \texttt{PrismaService} --- \textbf{Clase TS} (\texttt{extends PrismaClient}). Acceso a la base de datos (PostgreSQL mediante \texttt{PrismaPg}). Fuente: \texttt{apps/\allowbreak{}backend/\allowbreak{}src/\allowbreak{}prisma/\allowbreak{}prisma.\allowbreak{}service.\allowbreak{}ts:\allowbreak{}7-21}.
+\item
+  \texttt{PropuestaProfesor} --- Modelo de Prisma. Propuesta de un profesor. Fuente: \texttt{apps/\allowbreak{}backend/\allowbreak{}prisma/\allowbreak{}schema.\allowbreak{}prisma:\allowbreak{}734-752}.
+\item
+  \texttt{propuestaListSchema} / \texttt{PropuestaList} --- Esquema Zod / tipo inferido. Contrato de respuesta del listado. Fuente: \texttt{packages/\allowbreak{}contracts/\allowbreak{}src/\allowbreak{}propuestas.\allowbreak{}ts:\allowbreak{}80-81}.
+\item
+  \texttt{propuestaSummarySchema} --- Esquema Zod. Elemento del listado. Fuente: \texttt{propuestas.\allowbreak{}ts:\allowbreak{}71-79}.
+\item
+  \texttt{propuestaDetailSchema} / \texttt{PropuestaDetail} --- Esquema Zod / tipo. Contrato de respuesta del detalle. Fuente: \texttt{propuestas.\allowbreak{}ts:\allowbreak{}83-103}.
+\end{itemize}
+
+\par\medskip\noindent\textbf{Atributos y operaciones}\par\nobreak
+
+\par\medskip\noindent\textbf{\texorpdfstring{\texttt{PropuestasController} (clase)}{PropuestasController (clase)}}\par\nobreak
+
+\textbf{Atributos}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{propuestas} --- \textbf{Visibilidad:} \texttt{private readonly} (propiedad de parámetro del constructor); \textbf{Tipo:} \texttt{PropuestaService}; Delegar la lógica; Fuente: \texttt{propuestas.\allowbreak{}controller.\allowbreak{}ts:\allowbreak{}35}.
+\end{itemize}
+
+\textbf{Métodos del CU13}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{list} --- \textbf{Visibilidad:} public (implícita); \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}PropuestaList\textgreater{}\allowbreak{}}; \texttt{GET /\allowbreak{}propuestas}; \textbf{Validaciones:} Ninguna propia. No tiene \texttt{@Roles}.; \textbf{Errores:} 401 o 403 de \texttt{AuthGuard}; Fuente: \texttt{:\allowbreak{}37-42}.
+\item
+  \texttt{detail} --- \textbf{Visibilidad:} public (implícita); \textbf{Parámetros:} \texttt{id: string} (\texttt{@Param("id", ParseUUIDPipe)}), \texttt{me: AuthContext} (\texttt{@CurrentUser()}); \textbf{Retorno:} Sin anotar; se infiere \texttt{Promise\textless{}\allowbreak{}PropuestaDetail\textgreater{}\allowbreak{}}; \texttt{GET /\allowbreak{}propuestas/:\allowbreak{}id}; \textbf{Validaciones:} \texttt{ParseUUIDPipe} (UUID). No tiene \texttt{@Roles}.; \textbf{Errores:} 400 (UUID inválido), 401/403 (guard), 404 \texttt{not\_\allowbreak{}found}; Fuente: \texttt{:\allowbreak{}69-74}.
+\end{itemize}
+
+Decoradores Swagger: \texttt{@ApiOperation} y \texttt{@ApiOkResponse(\{ schema: zodSchema(...) \})}, en \texttt{:\allowbreak{}37-38} y \texttt{:\allowbreak{}69-70}.
+
+Otros métodos de la clase que \textbf{no} pertenecen al CU13: \texttt{mine}, \texttt{myConsultas}, \texttt{create}, \texttt{update}, \texttt{archive}, \texttt{unarchive}, \texttt{addFile}, \texttt{removeFile}, \texttt{inquire}, \texttt{withdraw}, \texttt{accept}, \texttt{deny}, \texttt{select}, \texttt{unselect}, \texttt{close} (\texttt{:\allowbreak{}44-222}). La clase tiene \textbf{17 métodos-endpoint} en total.
+
+\par\medskip\noindent\textbf{\texorpdfstring{\texttt{PropuestaService} (clase)}{PropuestaService (clase)}}\par\nobreak
+
+\textbf{Atributos} (constructor \texttt{:\allowbreak{}87-95})
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{prisma} --- \textbf{Visibilidad:} \texttt{private readonly}; \textbf{Tipo:} \texttt{PrismaService}; \textbf{Uso en CU13:} Sí; Fuente: \texttt{:\allowbreak{}88}.
+\item
+  \texttt{audit} --- \textbf{Visibilidad:} \texttt{private readonly}; \textbf{Tipo:} \texttt{AuditService}; \textbf{Uso en CU13:} No; Fuente: \texttt{:\allowbreak{}89}.
+\item
+  \texttt{archivos} --- \textbf{Visibilidad:} \texttt{private readonly}; \textbf{Tipo:} \texttt{ArchivoService}; \textbf{Uso en CU13:} Indirecto: en el constructor se llama a \texttt{registerReader}, que permite descargar los PDF; Fuente: \texttt{:\allowbreak{}90}, \texttt{:\allowbreak{}112-119}.
+\item
+  \texttt{messaging} --- \textbf{Visibilidad:} \texttt{private readonly}; \textbf{Tipo:} \texttt{MessagingService}; \textbf{Uso en CU13:} Sí (\texttt{idsByOrigin}); Fuente: \texttt{:\allowbreak{}91}.
+\item
+  \texttt{events} --- \textbf{Visibilidad:} \texttt{private readonly}; \textbf{Tipo:} \texttt{DomainEvents}; \textbf{Uso en CU13:} No; Fuente: \texttt{:\allowbreak{}92}.
+\item
+  \texttt{profiles} --- \textbf{Visibilidad:} parámetro del constructor (\textbf{no} es atributo); \textbf{Tipo:} \texttt{ProfileService}; \textbf{Uso en CU13:} No; Fuente: \texttt{:\allowbreak{}93}.
+\item
+  \texttt{notifications} --- \textbf{Visibilidad:} parámetro del constructor (\textbf{no} es atributo); \textbf{Tipo:} \texttt{NotificationRegistry}; \textbf{Uso en CU13:} No; Fuente: \texttt{:\allowbreak{}94}.
+\end{itemize}
+
+Constantes de módulo relevantes: \texttt{ORIGIN = "consulta"} (\texttt{:\allowbreak{}27}), \texttt{userSelect} (\texttt{:\allowbreak{}28}), \texttt{fileSelect} (\texttt{:\allowbreak{}29}).
+
+\textbf{Métodos del CU13}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{list} --- \textbf{Visibilidad:} public; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}PropuestaList\textgreater{}\allowbreak{}}; Propuestas no archivadas, de la más reciente a la más antigua; \textbf{Validaciones / reglas:} Filtro \texttt{state: \{ not: "ARCHIVED" \}}; \textbf{Errores:} Errores de BD (no se manejan); Fuente: \texttt{:\allowbreak{}134-142}.
+\item
+  \texttt{get} --- \textbf{Visibilidad:} public; \textbf{Parámetros:} \texttt{id: string}, \texttt{viewer: Viewer}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}PropuestaDetail\textgreater{}\allowbreak{}}; Detalle según quién consulta; \textbf{Validaciones / reglas:} Existe; archivada solo para el dueño o \texttt{PERSONAL\_\allowbreak{}CATT}; \texttt{myConsulta} es \texttt{null} si es \texttt{WITHDRAWN}; \texttt{canInquire} solo si \texttt{ALUMNO} y \texttt{OPEN}; \texttt{canStartDraft} solo si \texttt{ALUMNO}, \texttt{IN\_\allowbreak{}DEVELOPMENT}, \texttt{SELECTED}, sin protocolo vinculado y sin participación en otro protocolo; \texttt{protocoloId} solo para dueño o personal; \textbf{Errores:} \texttt{PropuestaError("not\_\allowbreak{}found")}; Fuente: \texttt{:\allowbreak{}157-213}.
+\item
+  \texttt{summary} --- \textbf{Visibilidad:} private; \textbf{Parámetros:} \texttt{p: PropuestaRow}, \texttt{pending: number}; \textbf{Retorno:} Objeto \texttt{\{ id, title, state, profesor, createdAt, pendingConsultas \}} (sin anotación explícita); Proyectar una fila a resumen; Fuente: \texttt{:\allowbreak{}675-684}.
+\item
+  \texttt{canInquire} --- \textbf{Visibilidad:} private; \textbf{Parámetros:} \texttt{alumnoId: string}, \texttt{mine: \{ state: ConsultaState \} \textbar{}\allowbreak{} null}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}boolean\textgreater{}\allowbreak{}} (inferido); Saber si el alumno puede enviar una consulta (dato que consume otro CU); \textbf{Validaciones / reglas:} Sin consulta vigente, fuera de protocolo, sin consulta \texttt{SELECTED}, menos de 10 pendientes; Fuente: \texttt{:\allowbreak{}655-663}.
+\item
+  \texttt{inAProtocolo} --- \textbf{Visibilidad:} private; \textbf{Parámetros:} \texttt{alumnoId: string}; \textbf{Retorno:} Promesa de \texttt{ProtocoloMiembro \textbar{}\allowbreak{} null} (inferido); Saber si el alumno es miembro activo de un protocolo; Fuente: \texttt{:\allowbreak{}651-653}.
+\end{itemize}
+
+Constructor (\texttt{:\allowbreak{}87-120}): además de inyectar las dependencias, registra notificaciones, una relación de perfil, un uso de archivo y un lector de archivo. Solo el \textbf{lector de archivo} (\texttt{:\allowbreak{}111-119}) interviene en el CU13.
+
+Otros métodos que \textbf{no} pertenecen al CU13: - públicos: \texttt{create}, \texttt{mine}, \texttt{update}, \texttt{archive}, \texttt{unarchive}, \texttt{addFile}, \texttt{removeFile}, \texttt{myConsultas}, \texttt{inquire}, \texttt{withdraw}, \texttt{accept}, \texttt{deny}, \texttt{close}, \texttt{select}, \texttt{unselect}, \texttt{claim}, \texttt{releaseDraft}, \texttt{closeImplemented}, \texttt{announceClosed}; - privados: \texttt{decide}, \texttt{registerNotifications}, \texttt{lockOwned}, \texttt{record}.
+
+La clase tiene en total \textbf{21 métodos públicos} (contando \texttt{list} y \texttt{get}) y \textbf{7 privados}, además del constructor.
+
+\textbf{Campos de \texttt{PropuestaDetail} producidos por \texttt{get()} cuando consulta un alumno} (\texttt{:\allowbreak{}190-212}):
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{id}, \texttt{title}, \texttt{description} --- \textbf{Tipo (contrato):} string; \textbf{Valor para el alumno:} De \texttt{PropuestaProfesor}.
+\item
+  \texttt{state} --- \textbf{Tipo (contrato):} \texttt{"open" \textbar{}\allowbreak{} "in\_\allowbreak{}development" \textbar{}\allowbreak{} "closed" \textbar{}\allowbreak{} "archived"}; \textbf{Valor para el alumno:} \texttt{lower(p.\allowbreak{}state)}.
+\item
+  \texttt{profesor} --- \textbf{Tipo (contrato):} \texttt{\{ userId, name, lastName, secondLastName \}}; \textbf{Valor para el alumno:} \texttt{person(p.\allowbreak{}profesor)}.
+\item
+  \texttt{archivos} --- \textbf{Tipo (contrato):} \texttt{\{ id, filename, size, contentType \}{[}{]}}; \textbf{Valor para el alumno:} \texttt{p.\allowbreak{}archivos.\allowbreak{}map(a =\textgreater{}\allowbreak{} a.\allowbreak{}archivo)}.
+\item
+  \texttt{createdAt} --- \textbf{Tipo (contrato):} string ISO; \textbf{Valor para el alumno:} \texttt{toISOString()}.
+\item
+  \texttt{isOwner} --- \textbf{Tipo (contrato):} boolean; \textbf{Valor para el alumno:} \texttt{false}.
+\item
+  \texttt{myConsulta} --- \textbf{Tipo (contrato):} \texttt{Consulta \textbar{}\allowbreak{} null}; \textbf{Valor para el alumno:} Su consulta, si no está retirada.
+\item
+  \texttt{consultas} --- \textbf{Tipo (contrato):} \texttt{Consulta{[}{]}}; \textbf{Valor para el alumno:} \texttt{{[}{]}}.
+\item
+  \texttt{canInquire}, \texttt{canStartDraft} --- \textbf{Tipo (contrato):} boolean; \textbf{Valor para el alumno:} Calculados.
+\item
+  \texttt{protocoloId} --- \textbf{Tipo (contrato):} string \textbar{} null; \textbf{Valor para el alumno:} \texttt{null}.
+\end{itemize}
+
+\par\medskip\noindent\textbf{\texorpdfstring{\texttt{PrismaService} (clase)}{PrismaService (clase)}}\par\nobreak
+
+\begin{itemize}
+\tightlist
+\item
+  constructor --- \textbf{Visibilidad:} public; \textbf{Firma:} \texttt{(config: ConfigService\textless{}\allowbreak{}EnvConfig, true\textgreater{}\allowbreak{})}; Fuente: \texttt{prisma.\allowbreak{}service.\allowbreak{}ts:\allowbreak{}9-12}.
+\item
+  \texttt{onModuleInit} --- \textbf{Visibilidad:} public; \textbf{Firma:} \texttt{(): Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}} (inferido); llama a \texttt{\$connect()}; Fuente: \texttt{:\allowbreak{}14-16}.
+\item
+  \texttt{onModuleDestroy} --- \textbf{Visibilidad:} public; \textbf{Firma:} \texttt{(): Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}} (inferido); llama a \texttt{\$disconnect()}; Fuente: \texttt{:\allowbreak{}18-20}.
+\item
+  Delegados \texttt{propuestaProfesor}, \texttt{consulta}, \texttt{protocolo}, \texttt{protocoloMiembro} --- \textbf{Visibilidad:} public (heredados de \texttt{PrismaClient}, generados); \textbf{Firma:} \texttt{findMany}, \texttt{findUnique}, \texttt{findFirst}, \texttt{count}; Fuente: Código generado; no declarado en el archivo.
+\end{itemize}
+
+\par\medskip\noindent\textbf{\texorpdfstring{\texttt{MessagingService} (clase, solo lo usado)}{MessagingService (clase, solo lo usado)}}\par\nobreak
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{idsByOrigin} --- \textbf{Visibilidad:} public; \textbf{Parámetros:} \texttt{originType: string}, \texttt{originIds: string{[}{]}}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}Map\textless{}\allowbreak{}string, string\textgreater{}\allowbreak{}\textgreater{}\allowbreak{}}; Busca conversaciones por origen y devuelve \texttt{originId \ensuremath{\rightarrow} conversationId}; Fuente: \texttt{messaging.\allowbreak{}service.\allowbreak{}ts:\allowbreak{}222-228}.
+\end{itemize}
+
+Atributo usado: \texttt{prisma} (\texttt{private readonly PrismaService}, \texttt{:\allowbreak{}85}). La clase declara 5 atributos más 1 parámetro de constructor (\texttt{:\allowbreak{}84-91}).
+
+\par\medskip\noindent\textbf{\texorpdfstring{\texttt{PropuestaError} (clase)}{PropuestaError (clase)}}\par\nobreak
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{code} --- \textbf{Visibilidad:} \texttt{readonly} (public); \textbf{Tipo:} \texttt{PropuestaErrorCode}; Fuente: \texttt{propuesta.\allowbreak{}errors.\allowbreak{}ts:\allowbreak{}40}.
+\item
+  \texttt{name} --- \textbf{Visibilidad:} public (heredado, se asigna \texttt{"PropuestaError"}); \textbf{Tipo:} string; Fuente: \texttt{:\allowbreak{}44}.
+\item
+  constructor --- \textbf{Visibilidad:} public; \textbf{Tipo:} \texttt{(code: PropuestaErrorCode, message: string)}; Fuente: \texttt{:\allowbreak{}39-45}.
+\end{itemize}
+
+\par\medskip\noindent\textbf{\texorpdfstring{\texttt{AuthGuard} (clase, auxiliar)}{AuthGuard (clase, auxiliar)}}\par\nobreak
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{reflector}, \texttt{prisma} --- \textbf{Visibilidad:} \texttt{private readonly}; \textbf{Firma:} \texttt{Reflector}, \texttt{PrismaService}; Fuente: \texttt{auth.\allowbreak{}guard.\allowbreak{}ts:\allowbreak{}21-24}.
+\item
+  \texttt{canActivate} --- \textbf{Visibilidad:} public; \textbf{Firma:} \texttt{(context: ExecutionContext): Promise\textless{}\allowbreak{}boolean\textgreater{}\allowbreak{}}; Fuente: \texttt{:\allowbreak{}26-77}.
+\item
+  \texttt{destroy} --- \textbf{Visibilidad:} private; \textbf{Firma:} \texttt{(req: Request)}; Fuente: \texttt{:\allowbreak{}79-81}.
+\end{itemize}
+
+\texttt{canActivate} comprueba, en orden: si la ruta es \texttt{@Public}, si hay sesión (401), su duración máxima (401), si la cuenta existe y no está deshabilitada (401), si la cuenta está restringida (403) y los \texttt{@Roles} (403). Las rutas del CU13 no tienen \texttt{@Roles}.
+
+\par\medskip\noindent\textbf{Elementos que no son clases}\par\nobreak
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{Viewer}} (interfaz): \texttt{userId: string}; \texttt{type: "ALUMNO" \textbar{}\allowbreak{} "PROFESOR" \textbar{}\allowbreak{} "PERSONAL\_\allowbreak{}CATT" \textbar{}\allowbreak{} "DIRECTOR\_\allowbreak{}EXTERNO"} (\texttt{propuesta.\allowbreak{}service.\allowbreak{}ts:\allowbreak{}20-23}).
+\item
+  \textbf{\texttt{AuthContext}} (interfaz): \texttt{userId}, \texttt{username}, \texttt{type: UserType}, \texttt{status: AccountStatus}, \texttt{mustChangePassword}, \texttt{sessionId} (\texttt{session.\allowbreak{}types.\allowbreak{}ts:\allowbreak{}15-22}). \texttt{detail()} pasa \texttt{me: AuthContext} a \texttt{get(id, viewer: Viewer)}. La compatibilidad es estructural; no hay ningún \texttt{implements} ni \texttt{extends}.
+\item
+  \textbf{\texttt{asHttp\textless{}\allowbreak{}T\textgreater{}\allowbreak{}(fn: () =\textgreater{}\allowbreak{} Promise\textless{}\allowbreak{}T\textgreater{}\allowbreak{}): Promise\textless{}\allowbreak{}T\textgreater{}\allowbreak{}}}: si atrapa un \texttt{PropuestaError}, lanza \texttt{ApiHttpException(status, code, message, error.\allowbreak{}code)}. Cualquier otro error lo relanza sin cambios (\texttt{propuesta.\allowbreak{}errors.\allowbreak{}ts:\allowbreak{}48-56}).
+\item
+  \textbf{Funciones de módulo de \texttt{propuesta.\allowbreak{}service.\allowbreak{}ts}}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{lower\textless{}\allowbreak{}T\textgreater{}\allowbreak{}(s: T): Lowercase\textless{}\allowbreak{}T\textgreater{}\allowbreak{}} (\texttt{:\allowbreak{}30});
+  \item
+    \texttt{fail(code, message): PropuestaError} (\texttt{:\allowbreak{}31-32});
+  \item
+    \texttt{toConsulta(c: ConsultaRow, conversations: Map\textless{}\allowbreak{}string,\allowbreak{}string\textgreater{}\allowbreak{}): Consulta} (\texttt{:\allowbreak{}46-63});
+  \item
+    \texttt{person(p)} \ensuremath{\rightarrow} \texttt{\{ userId, name, lastName, secondLastName \}} (\texttt{:\allowbreak{}65-73}).
+  \end{itemize}
+\item
+  \textbf{Esquemas Zod}: no se aplica \texttt{.\allowbreak{}parse()} a las respuestas del CU13 ni en el backend ni en el frontend. Solo sirven como tipos (\texttt{z.\allowbreak{}infer}) y para documentar en Swagger.
+\item
+  \textbf{\texttt{PropuestasIndexPage}} (\texttt{index.\allowbreak{}vue}):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{api} (\texttt{:\allowbreak{}6}), \texttt{user} (\texttt{:\allowbreak{}7}), \texttt{isProfesor} (computed, \texttt{:\allowbreak{}8});
+  \item
+    \texttt{mine} (ref boolean, \texttt{:\allowbreak{}9});
+  \item
+    \texttt{data} (\texttt{useAsyncData}, \texttt{:\allowbreak{}10-14});
+  \item
+    \texttt{fullName(p)} (función local, \texttt{:\allowbreak{}15-16}).
+  \end{itemize}
+\item
+  \textbf{\texttt{PropuestaDetailPage}} (\texttt{{[}id{]}.\allowbreak{}vue}), elementos que usa el CU13:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{api}, \texttt{route}, \texttt{apiBase}, \texttt{base} (\texttt{:\allowbreak{}7-10});
+  \item
+    \texttt{data} (\texttt{:\allowbreak{}13-15});
+  \item
+    \texttt{fullName} (\texttt{:\allowbreak{}51-52}).
+  \end{itemize}
+
+  Los demás elementos son de otros CU: \texttt{edit}, \texttt{inquiry}, \texttt{notes}, \texttt{act}, \texttt{startDraft}, \texttt{save}, \texttt{decide}, \texttt{upload} y \texttt{useSubmit} (\texttt{:\allowbreak{}11}, \texttt{:\allowbreak{}16-50}).
+\item
+  \textbf{\texttt{useApi(): ApiFetch}}, donde \texttt{ApiFetch = \textless{}\allowbreak{}T\textgreater{}\allowbreak{}(url, options?) =\textgreater{}\allowbreak{} Promise\textless{}\allowbreak{}T\textgreater{}\allowbreak{}} (\texttt{api-client.\allowbreak{}ts:\allowbreak{}5}).
+\end{itemize}
+
+\par\medskip\noindent\textbf{Modelos de Prisma (atributos leídos en el CU13)}\par\nobreak
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{PropuestaProfesor} (\texttt{propuestas\_\allowbreak{}profesor}) --- \textbf{Atributos:} \texttt{id} UUID PK, \texttt{profesorId} UUID FK, \texttt{title} String, \texttt{description} String (\texttt{""} por defecto), \texttt{state} PropuestaState (\texttt{OPEN} por defecto), \texttt{createdAt}, \texttt{updatedAt}; \textbf{Relaciones:} \texttt{profesor} (1), \texttt{archivos} (0..\emph{), \texttt{consultas} (0..}), \texttt{protocolo} (0..1). Índices \texttt{profesorId} y \texttt{state}.; Fuente: \texttt{schema.\allowbreak{}prisma:\allowbreak{}734-752}.
+\item
+  \texttt{Profesor} (\texttt{profesores}) --- \textbf{Atributos:} \texttt{userId} UUID PK/FK; \textbf{Relaciones:} \texttt{user} (1), \texttt{propuestas} (0..*); Fuente: \texttt{:\allowbreak{}245-261}.
+\item
+  \texttt{User} (\texttt{users}) --- \textbf{Atributos:} \texttt{id}, \texttt{name}, \texttt{lastName}, \texttt{secondLastName?}, \texttt{type} (más campos que no se leen); Fuente: \texttt{:\allowbreak{}128-}.
+\item
+  \texttt{PropuestaArchivo} (\texttt{propuesta\_\allowbreak{}archivos}) --- \textbf{Atributos:} \texttt{propuestaId}, \texttt{archivoId} (único), \texttt{createdAt}; PK compuesta; \textbf{Relaciones:} \texttt{propuesta} (1, \texttt{onDelete: Cascade}), \texttt{archivo} (1, \texttt{Restrict}); Fuente: \texttt{:\allowbreak{}754-765}.
+\item
+  \texttt{Archivo} (\texttt{archivos}) --- \textbf{Atributos:} Se seleccionan \texttt{id}, \texttt{filename}, \texttt{size}, \texttt{contentType} (\texttt{fileSelect}); Fuente: \texttt{:\allowbreak{}395-}.
+\item
+  \texttt{Consulta} (\texttt{consultas}) --- \textbf{Atributos:} \texttt{id}, \texttt{propuestaId}, \texttt{alumnoId}, \texttt{message}, \texttt{state}, \texttt{response?}, \texttt{createdAt}, \texttt{updatedAt}; único \texttt{(propuestaId, alumnoId)}; \textbf{Relaciones:} \texttt{propuesta} (1, Cascade), \texttt{alumno} (1); Fuente: \texttt{:\allowbreak{}767-785}.
+\item
+  \texttt{Protocolo} --- \textbf{Atributos:} Solo se lee \texttt{id} buscando por \texttt{propuestaId} (único); \textbf{Relaciones:} relación 0..1 con la propuesta; Fuente: \texttt{:\allowbreak{}427-}; \texttt{:\allowbreak{}747}.
+\item
+  \texttt{ProtocoloMiembro} --- \textbf{Atributos:} \texttt{alumnoId}, \texttt{endedAt?}; Fuente: \texttt{:\allowbreak{}470-482}.
+\item
+  \texttt{PropuestaState} --- \textbf{Atributos:} \texttt{OPEN}, \texttt{IN\_\allowbreak{}DEVELOPMENT}, \texttt{CLOSED}, \texttt{ARCHIVED}; Fuente: \texttt{:\allowbreak{}714-721}.
+\item
+  \texttt{ConsultaState} --- \textbf{Atributos:} \texttt{PENDING}, \texttt{ACCEPTED}, \texttt{DENIED}, \texttt{WITHDRAWN}, \texttt{SELECTED}, \texttt{CLOSED}; Fuente: \texttt{:\allowbreak{}723-732}.
+\end{itemize}
+
+\par\medskip\noindent\textbf{Componentes auxiliares}\par\nobreak
+La descarga de archivos se realiza por \texttt{ArchivosController.download} y \texttt{ArchivoService.download}, cuya responsabilidad es recuperar el contenido autorizado. El lector de archivos registrado por \texttt{PropuestaService} permite acceder a PDF de propuestas. \texttt{AuthGuard} verifica la sesión de forma global; \texttt{asHttp} convierte errores de dominio en respuestas HTTP mediante \texttt{ApiHttpException}. Estos elementos no ejecutan la lógica de consulta del agregado.
+
+\par\bigskip\noindent\textbf{c) Nivel de cohesión y acoplamiento}\par\nobreak
+
+\textbf{\texttt{PropuestasController}.} Cohesión: Alta, funcional en el CU; lógica en la clase completa. Acoplamiento: Bajo hacia el servicio; datos y estructura. \texttt{list} y \texttt{detail} delegan operaciones de consulta; los 17 endpoints de la clase agrupan operaciones de propuestas y consultas. Entrega identificadores y \texttt{AuthContext} a través de una interfaz pública; no consulta tablas.
+
+\textbf{\texttt{PropuestaService}.} Cohesión: Alta en los métodos del CU, media (lógica y comunicacional) en la clase completa. Acoplamiento: Alto hacia Prisma; medio hacia mensajería y contratos. \texttt{list}, \texttt{get}, \texttt{summary}, \texttt{canInquire} e \texttt{inAProtocolo} producen o apoyan la lectura del mismo agregado. La clase completa combina CRUD, consultas, selección, registro de reglas y notificaciones. Hay acceso directo a \texttt{protocolo} y \texttt{protocoloMiembro} y dependencia de tipos generados; \texttt{idsByOrigin} usa valores y devuelve un mapa.
+
+\textbf{\texttt{PrismaService}.} Cohesión: Alta, funcional. Acoplamiento: Alto respecto al proveedor Prisma. Encapsula el ciclo de vida del cliente, del cual hereda. El servicio de dominio usa directamente su API.
+
+\textbf{\texttt{MessagingService}.} Cohesión: Funcional en \texttt{idsByOrigin}; clase completa no evaluada. Acoplamiento: Bajo a medio en la interacción del CU. El método usa identificadores de origen y retorna un mapa sin acceso a su estado interno desde el consumidor.
+
+\textbf{Páginas Vue.} Cohesión: Alta en listado; media, lógica en detalle. Acoplamiento: Medio, de datos/estructura. La página de detalle agrupa acciones de distintos CU, condicionadas por permisos del DTO. Ambas dependen de los contratos HTTP.
+
+\par\medskip\noindent\textbf{Limitaciones y diferencias con el caso de uso académico}\par\nobreak
+
+La estructura del código no prueba que las consultas sean rápidas. El listado no tiene paginación y \texttt{get} realiza consultas de otras funcionalidades. No se debe afirmar que existe filtrado para alumnos ni validación Zod de las respuestas.
+
+Las rutas y números de línea se refieren al análisis técnico de este caso de uso, que acompaña la entrega.
+
+\clearpage
+\subsection{CU17 --- Registrar protocolo}
+
+\textbf{Actor principal:} Alumno.
+
+Crear, completar y enviar un borrador de protocolo. Se incluyen integrantes, directores y formato PDF; la aceptación de invitaciones y la revisión administrativa corresponden a otros CU.
+
+\par\bigskip\noindent\textbf{a) Diagrama de clases}\par\nobreak
+
+El alumno crea un borrador (\texttt{DRAFT}) desde cero o desde una propuesta. Edita la descripción y el título, adjunta el PDF, invita integrantes y configura directores o solicitudes de externos. Al enviar, el servicio valida pertenencia al borrador, vía, periodo y ventana de registro, invitaciones pendientes, descripción, formato, directores y límites de dirección. La transacción actualiza el estado a \texttt{FORMAT\_\allowbreak{}CHECK}, asigna el periodo y registra el evento y auditoría. Las notificaciones se publican después de confirmar la transacción. El identificador público todavía no se asigna.
+
+La vista de implementación representa los componentes principales y sus dependencias. La vista de persistencia muestra los modelos y sus relaciones. Se abrevian las firmas en las figuras; las firmas completas y los componentes auxiliares se encuentran en el inciso b y en el archivo PlantUML editable.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{images/diseno-detallado/CU17-app.png}
+\caption{CU17: vista de implementación (clases y componentes principales).}
+\label{fig:dd-cu17-app}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{images/diseno-detallado/CU17-modelo.png}
+\caption{CU17: vista de persistencia (modelos Prisma).}
+\label{fig:dd-cu17-modelo}
+\end{figure}
+\clearpage
+
+\par\bigskip\noindent\textbf{b) Explicación de clases, atributos, métodos y componentes}\par\nobreak
+
+\par\medskip\noindent\textbf{Componentes principales y responsabilidades}\par\nobreak
+
+\begin{itemize}
+\item
+  \texttt{ProtocoloPage} (archivo \texttt{protocolo.\allowbreak{}vue}) --- Componente Vue SFC, página Nuxt. Página única del alumno para su protocolo. Fuente: \texttt{apps/\allowbreak{}web/\allowbreak{}app/\allowbreak{}pages/\allowbreak{}protocolo.\allowbreak{}vue:\allowbreak{}1-299}.
+\item
+  \texttt{DirectorSlot} --- Componente Vue SFC. Elegir un director (profesor, externo o solicitud). Fuente: \texttt{apps/\allowbreak{}web/\allowbreak{}app/\allowbreak{}components/\allowbreak{}DirectorSlot.\allowbreak{}vue:\allowbreak{}1-139}.
+\item
+  \texttt{director-slot.\allowbreak{}ts} (\texttt{DirectorSlot}, \texttt{SlotFile}, \texttt{emptySlot}, \texttt{slotFrom}, \texttt{slotToInput}) --- Interfaces y funciones TS (frontend). Convertir entre el estado del formulario y \texttt{DirectorInput}. Fuente: \texttt{apps/\allowbreak{}web/\allowbreak{}app/\allowbreak{}utils/\allowbreak{}director-slot.\allowbreak{}ts:\allowbreak{}1-92}.
+\item
+  \texttt{useSubmit} --- Composable. Estado \texttt{pending}/\texttt{error} y captura de \texttt{ApiRequestError}. Fuente: \texttt{apps/\allowbreak{}web/\allowbreak{}app/\allowbreak{}composables/\allowbreak{}useSubmit.\allowbreak{}ts:\allowbreak{}7-36}.
+\item
+  \texttt{ProtocolosController} --- \textbf{Clase TS} (\texttt{@Controller("protocolos")}). 36 endpoints del dominio protocolo. Fuente: \texttt{apps/\allowbreak{}backend/\allowbreak{}src/\allowbreak{}domain/\allowbreak{}protocolo/\allowbreak{}protocolos.\allowbreak{}controller.\allowbreak{}ts:\allowbreak{}82-510}.
+\item
+  \texttt{ProtocoloService} --- \textbf{Clase TS} (\texttt{@Injectable}). Lectura, borradores, integrantes, directores y envío; además utilidades transaccionales para otros servicios. Fuente: \texttt{apps/\allowbreak{}backend/\allowbreak{}src/\allowbreak{}domain/\allowbreak{}protocolo/\allowbreak{}protocolo.\allowbreak{}service.\allowbreak{}ts:\allowbreak{}107-947}.
+\item
+  \texttt{CalendarService} --- \textbf{Clase TS} (\texttt{@Injectable}). Periodos y calendario. Fuente: \texttt{apps/\allowbreak{}backend/\allowbreak{}src/\allowbreak{}domain/\allowbreak{}calendar/\allowbreak{}calendar.\allowbreak{}service.\allowbreak{}ts:\allowbreak{}77-}.
+\item
+  \texttt{ProtocoloError} / \texttt{asHttp} --- Clase TS (\texttt{extends Error}) / función. Errores de dominio y su conversión a HTTP. Fuente: \texttt{apps/\allowbreak{}backend/\allowbreak{}src/\allowbreak{}domain/\allowbreak{}protocolo/\allowbreak{}protocolo.\allowbreak{}errors.\allowbreak{}ts:\allowbreak{}100-108}, \texttt{111-119}.
+\item
+  \texttt{Protocolo} --- Modelo de Prisma. Protocolo de TT. Fuente: \texttt{apps/\allowbreak{}backend/\allowbreak{}prisma/\allowbreak{}schema.\allowbreak{}prisma:\allowbreak{}427-465}.
+\item
+  \texttt{createProtocoloRequestSchema}, \texttt{updateProtocoloRequestSchema}, \texttt{setFormatoRequestSchema}, \texttt{setDirectoresRequestSchema}, \texttt{inviteAlumnoRequestSchema}, \texttt{searchAlumnosQuerySchema}, \texttt{externoLookupQuerySchema} --- Esquemas Zod de petición. Validan las entradas. Fuente: \texttt{packages/\allowbreak{}contracts/\allowbreak{}src/\allowbreak{}protocolos.\allowbreak{}ts:\allowbreak{}35-46}, \texttt{48-52}, \texttt{54}, \texttt{86-88}, \texttt{92}, \texttt{94}, \texttt{267}.
+\item
+  \texttt{protocoloDetailSchema} / \texttt{ProtocoloDetail} --- Esquema Zod / tipo. Respuesta de las escrituras. Fuente: \texttt{protocolos.\allowbreak{}ts:\allowbreak{}182-219}.
+\end{itemize}
+
+\par\medskip\noindent\textbf{Atributos y operaciones}\par\nobreak
+
+\par\medskip\noindent\textbf{\texorpdfstring{\texttt{ProtocolosController} (clase)}{ProtocolosController (clase)}}\par\nobreak
+
+\textbf{Atributos} (constructor \texttt{:\allowbreak{}85-90}, todos \texttt{private readonly}, inyectados):
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{protocolos} --- \textbf{Tipo:} \texttt{ProtocoloService}; \textbf{¿Se usa en CU17?:} Sí.
+\item
+  \texttt{review} --- \textbf{Tipo:} \texttt{ProtocoloReviewService}; \textbf{¿Se usa en CU17?:} No.
+\item
+  \texttt{sinodales} --- \textbf{Tipo:} \texttt{ProtocoloSinodalService}; \textbf{¿Se usa en CU17?:} No.
+\item
+  \texttt{evaluacion} --- \textbf{Tipo:} \texttt{ProtocoloEvaluacionService}; \textbf{¿Se usa en CU17?:} No.
+\end{itemize}
+
+\textbf{Métodos del CU17} (todos públicos implícitos; \texttt{me: AuthContext} viene de \texttt{@CurrentUser()}; \texttt{id} viene de \texttt{@Param("id", ParseUUIDPipe)}):
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{mine} --- \textbf{Ruta:} \texttt{GET /\allowbreak{}protocolos/\allowbreak{}mine}; \textbf{Parámetros:} \texttt{me}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}\{ protocolo: ProtocoloDetail \textbar{}\allowbreak{} null \}\textgreater{}\allowbreak{}} (sin anotar); \textbf{Delegación:} \texttt{protocolos.\allowbreak{}mine}; Fuente: \texttt{:\allowbreak{}124-130}.
+\item
+  \texttt{alumnos} --- \textbf{Ruta:} \texttt{GET /\allowbreak{}protocolos/\allowbreak{}alumnos}; \textbf{Parámetros:} \texttt{query: unknown}, \texttt{me}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}AlumnoSearch\textgreater{}\allowbreak{}}; \textbf{Validación:} \texttt{searchAlumnosQuerySchema.\allowbreak{}parse}; \textbf{Delegación:} \texttt{searchAlumnos}; Fuente: \texttt{:\allowbreak{}148-155}.
+\item
+  \texttt{profesores} --- \textbf{Ruta:} \texttt{GET /\allowbreak{}protocolos/\allowbreak{}directores/\allowbreak{}profesores}; \textbf{Parámetros:} \texttt{me}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProfesorChoiceList\textgreater{}\allowbreak{}}; \textbf{Delegación:} \texttt{profesorChoices}; Fuente: \texttt{:\allowbreak{}157-163}.
+\item
+  \texttt{externos} --- \textbf{Ruta:} \texttt{GET /\allowbreak{}protocolos/\allowbreak{}directores/\allowbreak{}externos}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ExternoChoiceList\textgreater{}\allowbreak{}}; \textbf{Delegación:} \texttt{externoChoices}; Fuente: \texttt{:\allowbreak{}108-114}.
+\item
+  \texttt{lookupExterno} --- \textbf{Ruta:} \texttt{GET /\allowbreak{}protocolos/\allowbreak{}directores/\allowbreak{}externos/\allowbreak{}lookup}; \textbf{Parámetros:} \texttt{query: unknown}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ExternoLookup\textgreater{}\allowbreak{}}; \textbf{Validación:} \texttt{externoLookupQuerySchema.\allowbreak{}parse}; \textbf{Delegación:} \texttt{lookupExterno}; Fuente: \texttt{:\allowbreak{}116-122}.
+\item
+  \texttt{create} --- \textbf{Ruta:} \texttt{POST /\allowbreak{}protocolos}; \textbf{Parámetros:} \texttt{body: unknown}, \texttt{me}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProtocoloDetail\textgreater{}\allowbreak{}}; \textbf{Validación:} \texttt{createProtocoloRequestSchema.\allowbreak{}parse}; \textbf{Delegación:} \texttt{create} \ensuremath{\rightarrow} \texttt{get}; Fuente: \texttt{:\allowbreak{}165-173}.
+\item
+  \texttt{detail} --- \textbf{Ruta:} \texttt{GET /\allowbreak{}protocolos/:\allowbreak{}id} (sin \texttt{@Roles}); \textbf{Parámetros:} \texttt{id}, \texttt{me}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProtocoloDetail\textgreater{}\allowbreak{}}; \textbf{Validación:} \texttt{ParseUUIDPipe}; \textbf{Delegación:} \texttt{get}; Fuente: \texttt{:\allowbreak{}175-183}.
+\item
+  \texttt{update} --- \textbf{Ruta:} \texttt{PATCH /\allowbreak{}protocolos/:\allowbreak{}id}; \textbf{Parámetros:} \texttt{id}, \texttt{body}, \texttt{me}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProtocoloDetail\textgreater{}\allowbreak{}}; \textbf{Validación:} \texttt{updateProtocoloRequestSchema.\allowbreak{}parse}; \textbf{Delegación:} \texttt{update} \ensuremath{\rightarrow} \texttt{get}; Fuente: \texttt{:\allowbreak{}185-197}.
+\item
+  \texttt{setFormato} --- \textbf{Ruta:} \texttt{PUT /\allowbreak{}protocolos/:\allowbreak{}id/\allowbreak{}formato}; \textbf{Parámetros:} \texttt{id}, \texttt{body}, \texttt{me}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProtocoloDetail\textgreater{}\allowbreak{}}; \textbf{Validación:} \texttt{setFormatoRequestSchema.\allowbreak{}parse}; \textbf{Delegación:} \texttt{setFormato} \ensuremath{\rightarrow} \texttt{get}; Fuente: \texttt{:\allowbreak{}199-210}.
+\item
+  \texttt{setDirectores} --- \textbf{Ruta:} \texttt{PUT /\allowbreak{}protocolos/:\allowbreak{}id/\allowbreak{}directores}; \textbf{Parámetros:} \texttt{id}, \texttt{body}, \texttt{me}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProtocoloDetail\textgreater{}\allowbreak{}}; \textbf{Validación:} \texttt{setDirectoresRequestSchema.\allowbreak{}parse}; \textbf{Delegación:} \texttt{setDirectores} \ensuremath{\rightarrow} \texttt{get}; Fuente: \texttt{:\allowbreak{}212-223}.
+\item
+  \texttt{invite} --- \textbf{Ruta:} \texttt{POST /\allowbreak{}protocolos/:\allowbreak{}id/\allowbreak{}invitations} (204); \textbf{Parámetros:} \texttt{id}, \texttt{body}, \texttt{me}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}} (sin anotar); \textbf{Validación:} \texttt{inviteAlumnoRequestSchema.\allowbreak{}parse}; \textbf{Delegación:} \texttt{invite}; Fuente: \texttt{:\allowbreak{}225-236}.
+\item
+  \texttt{cancelInvitation} --- \textbf{Ruta:} \texttt{DELETE /\allowbreak{}protocolos/:\allowbreak{}id/\allowbreak{}invitations/:\allowbreak{}alumnoId} (204); \textbf{Parámetros:} \texttt{id}, \texttt{alumnoId} (UUID), \texttt{me}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}} (sin anotar); \textbf{Validación:} \texttt{ParseUUIDPipe} \ensuremath{\times}2; \textbf{Delegación:} \texttt{cancelInvitation}; Fuente: \texttt{:\allowbreak{}238-248}.
+\item
+  \texttt{submit} --- \textbf{Ruta:} \texttt{POST /\allowbreak{}protocolos/:\allowbreak{}id/\allowbreak{}submit}; \textbf{Parámetros:} \texttt{id}, \texttt{me}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProtocoloDetail\textgreater{}\allowbreak{}}; \textbf{Validación:} \texttt{ParseUUIDPipe}; \textbf{Delegación:} \texttt{submit} \ensuremath{\rightarrow} \texttt{get}; Fuente: \texttt{:\allowbreak{}498-509}.
+\end{itemize}
+
+Errores posibles en todos ellos: - 400 por un \texttt{ZodError} de \texttt{.\allowbreak{}parse}; - 401 o 403 de \texttt{AuthGuard} (incluido el 403 por \texttt{@Roles}); - los códigos de dominio de §4.2 convertidos por \texttt{asHttp} (\texttt{protocolo.\allowbreak{}errors.\allowbreak{}ts:\allowbreak{}111-119}).
+
+Otros 23 endpoints de la clase pertenecen a otros CU: \texttt{list}, \texttt{sinodalQueue}, \texttt{directed}, \texttt{invitations}, \texttt{accept}, \texttt{reject}, \texttt{leave}, \texttt{approveExterno}, \texttt{replaceDirector}, \texttt{approveFormat}, \texttt{rejectFormat}, \texttt{setSlotAcademia}, \texttt{confirmAcademias}, \texttt{startReview}, \texttt{publishSlot}, \texttt{unpublishSlot}, \texttt{assignSinodal}, \texttt{unassignSinodal}, \texttt{volunteer}, \texttt{withdraw}, \texttt{evaluate}, \texttt{dictamen} y \texttt{restructure}.
+
+\par\medskip\noindent\textbf{\texorpdfstring{\texttt{ProtocoloService} (clase)}{ProtocoloService (clase)}}\par\nobreak
+
+\textbf{Atributos} (constructor \texttt{:\allowbreak{}109-118}):
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{prisma} --- \textbf{Visibilidad:} \texttt{private readonly}; \textbf{Tipo:} \texttt{PrismaService}; \textbf{Uso en CU17:} Sí (lecturas fuera de transacción).
+\item
+  \texttt{audit} --- \textbf{Visibilidad:} \texttt{private readonly}; \textbf{Tipo:} \texttt{AuditService}; \textbf{Uso en CU17:} Sí (\texttt{record}).
+\item
+  \texttt{archivos} --- \textbf{Visibilidad:} \texttt{private readonly}; \textbf{Tipo:} \texttt{ArchivoService}; \textbf{Uso en CU17:} Sí (\texttt{discard}, \texttt{purge}).
+\item
+  \texttt{calendar} --- \textbf{Visibilidad:} \texttt{private readonly}; \textbf{Tipo:} \texttt{CalendarService}; \textbf{Uso en CU17:} Sí (\texttt{submissionContext}).
+\item
+  \texttt{propuestas} --- \textbf{Visibilidad:} \texttt{private readonly}; \textbf{Tipo:} \texttt{PropuestaService}; \textbf{Uso en CU17:} Sí (\texttt{claim}, en \texttt{create}).
+\item
+  \texttt{events} --- \textbf{Visibilidad:} \texttt{private readonly}; \textbf{Tipo:} \texttt{DomainEvents}; \textbf{Uso en CU17:} Sí (\texttt{transaction}, \texttt{queue}).
+\item
+  \texttt{profiles} --- \textbf{Visibilidad:} parámetro del constructor (no es atributo); \textbf{Tipo:} \texttt{ProfileService}; \textbf{Uso en CU17:} No.
+\item
+  \texttt{notifications} --- \textbf{Visibilidad:} parámetro del constructor (no es atributo); \textbf{Tipo:} \texttt{NotificationRegistry}; \textbf{Uso en CU17:} Indirecto: en el constructor recibe las reglas de notificación.
+\end{itemize}
+
+El constructor (\texttt{:\allowbreak{}119-175}) registra las notificaciones, un listener \texttt{data.\allowbreak{}changed}, el uso y el lector de archivos y una relación de perfil.
+
+\textbf{Métodos públicos del CU17}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{create} --- \textbf{Parámetros:} \texttt{actorId: string}, \texttt{input: CreateProtocoloRequest}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}string\textgreater{}\allowbreak{}}; Crear el borrador; \textbf{Validaciones \ensuremath{\rightarrow} error:} Ya está en un protocolo \ensuremath{\rightarrow} \texttt{already\_\allowbreak{}in\_\allowbreak{}protocolo}; \texttt{PropuestaError} \ensuremath{\rightarrow} \texttt{propuesta\_\allowbreak{}invalid}; P2002 \ensuremath{\rightarrow} \texttt{already\_\allowbreak{}in\_\allowbreak{}protocolo}; Fuente: \texttt{:\allowbreak{}339-369}.
+\item
+  \texttt{update} --- \textbf{Parámetros:} \texttt{actorId}, \texttt{id}, \texttt{input: \{ title?: string; description?: string \}}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}}; Editar título y descripción; \textbf{Validaciones \ensuremath{\rightarrow} error:} No es integrante \ensuremath{\rightarrow} \texttt{not\_\allowbreak{}found}; no es borrador \ensuremath{\rightarrow} \texttt{not\_\allowbreak{}draft}; Fuente: \texttt{:\allowbreak{}384-390}.
+\item
+  \texttt{setFormato} --- \textbf{Parámetros:} \texttt{actorId}, \texttt{id}, \texttt{archivoId: string}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}}; Asignar el PDF del formato; \textbf{Validaciones \ensuremath{\rightarrow} error:} Archivo inexistente, no subido por un integrante o no PDF \ensuremath{\rightarrow} \texttt{archivo\_\allowbreak{}invalid}; en uso \ensuremath{\rightarrow} \texttt{archivo\_\allowbreak{}invalid}; Fuente: \texttt{:\allowbreak{}392-422}.
+\item
+  \texttt{setDirectores} --- \textbf{Parámetros:} \texttt{actorId}, \texttt{id}, \texttt{input: DirectorInput{[}{]}}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}}; Reemplazar los directores; \textbf{Validaciones \ensuremath{\rightarrow} error:} Duplicados, más de 2 o externo sin profesor \ensuremath{\rightarrow} \texttt{directores\_\allowbreak{}invalid}; inexistente o inactivo \ensuremath{\rightarrow} \texttt{director\_\allowbreak{}not\_\allowbreak{}found}; \texttt{cedula\_\allowbreak{}registered}; \texttt{email\_\allowbreak{}taken}; \texttt{archivo\_\allowbreak{}invalid}; Fuente: \texttt{:\allowbreak{}424-488}.
+\item
+  \texttt{searchAlumnos} --- \textbf{Parámetros:} \texttt{actorId}, \texttt{q: string}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}AlumnoRef{[}{]}\textgreater{}\allowbreak{}}; Buscar compañeros que se puedan invitar; \textbf{Validaciones \ensuremath{\rightarrow} error:} Activos, sin protocolo, misma vía; máximo 20; Fuente: \texttt{:\allowbreak{}263-290}.
+\item
+  \texttt{profesorChoices} --- \textbf{Parámetros:} \texttt{alumnoId: string}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProfesorChoiceList\textgreater{}\allowbreak{}}; Catálogo de profesores con \texttt{atLimit}; Fuente: \texttt{:\allowbreak{}292-324}.
+\item
+  \texttt{externoChoices} --- \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ExternoChoiceList\textgreater{}\allowbreak{}}; Catálogo de externos; \textbf{Validaciones \ensuremath{\rightarrow} error:} \texttt{PICKABLE\_\allowbreak{}EXTERNO}; Fuente: \texttt{:\allowbreak{}550-558}.
+\item
+  \texttt{lookupExterno} --- \textbf{Parámetros:} \texttt{cedula: string}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ExternoLookup\textgreater{}\allowbreak{}}; Buscar un externo por cédula; \textbf{Validaciones \ensuremath{\rightarrow} error:} Excluye usuarios borrados; Fuente: \texttt{:\allowbreak{}560-567}.
+\item
+  \texttt{invite} --- \textbf{Parámetros:} \texttt{actorId}, \texttt{id}, \texttt{alumnoId}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}}; Invitar a un integrante; \textbf{Validaciones \ensuremath{\rightarrow} error:} \texttt{target\_\allowbreak{}not\_\allowbreak{}found}, \texttt{target\_\allowbreak{}in\_\allowbreak{}protocolo}, \texttt{track\_\allowbreak{}mismatch}, \texttt{already\_\allowbreak{}invited}; Fuente: \texttt{:\allowbreak{}571-597}.
+\item
+  \texttt{cancelInvitation} --- \textbf{Parámetros:} \texttt{actorId}, \texttt{id}, \texttt{alumnoId}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}}; Cancelar una invitación; \textbf{Validaciones \ensuremath{\rightarrow} error:} \texttt{no\_\allowbreak{}invitation}; Fuente: \texttt{:\allowbreak{}599-609}.
+\item
+  \texttt{submit} --- \textbf{Parámetros:} \texttt{actorId}, \texttt{id}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}}; Enviar a revisión; \textbf{Validaciones \ensuremath{\rightarrow} error:} \texttt{not\_\allowbreak{}found}, \texttt{not\_\allowbreak{}draft}, \texttt{track\_\allowbreak{}mismatch}, \texttt{outside\_\allowbreak{}window} \ensuremath{\times}2, \texttt{pending\_\allowbreak{}invites}, \texttt{incomplete} \ensuremath{\times}3 (descripción, formato, director), \texttt{directores\_\allowbreak{}invalid}, \texttt{director\_\allowbreak{}not\_\allowbreak{}found}, \texttt{cedula\_\allowbreak{}registered}, \texttt{email\_\allowbreak{}taken}, \texttt{profesor\_\allowbreak{}at\_\allowbreak{}limit}; Fuente: \texttt{:\allowbreak{}677-735}.
+\item
+  \texttt{mine} --- \textbf{Parámetros:} \texttt{alumnoId}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProtocoloDetail \textbar{}\allowbreak{} null\textgreater{}\allowbreak{}}; Obtener el protocolo propio; Fuente: \texttt{:\allowbreak{}205-211}.
+\item
+  \texttt{get} --- \textbf{Parámetros:} \texttt{id}, \texttt{viewer: Viewer}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProtocoloDetail\textgreater{}\allowbreak{}}; Detalle (respuesta común); \textbf{Validaciones \ensuremath{\rightarrow} error:} No lo puede ver \ensuremath{\rightarrow} \texttt{not\_\allowbreak{}found}; Fuente: \texttt{:\allowbreak{}180-191}.
+\item
+  \texttt{assertSolicitudFree} --- \textbf{Parámetros:} \texttt{tx: Prisma.\allowbreak{}TransactionClient}, \texttt{d: SolicitudInput}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}}; Cédula y correo libres; \textbf{Validaciones \ensuremath{\rightarrow} error:} \texttt{cedula\_\allowbreak{}registered}, \texttt{email\_\allowbreak{}taken}; Fuente: \texttt{:\allowbreak{}807-818} (pública sin modificador).
+\item
+  \texttt{transact\textless{}\allowbreak{}T\textgreater{}\allowbreak{}} --- \textbf{Parámetros:} \texttt{fn: (tx) =\textgreater{}\allowbreak{} Promise\textless{}\allowbreak{}T\textgreater{}\allowbreak{}}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}T\textgreater{}\allowbreak{}}; Transacción con eventos; Fuente: \texttt{:\allowbreak{}877-879} (pública; la usan otros servicios del módulo).
+\item
+  \texttt{notify} --- \textbf{Parámetros:} \texttt{tx}, \texttt{protocoloId}, \texttt{actorId}, \texttt{kind: string}, \texttt{data = \{\}}; \textbf{Retorno:} \texttt{void}; Encolar \texttt{protocolo.\textless{}\allowbreak{}kind\textgreater{}\allowbreak{}}; Fuente: \texttt{:\allowbreak{}882-895}.
+\item
+  \texttt{event} --- \textbf{Parámetros:} \texttt{tx}, \texttt{protocoloId}, \texttt{actorId}, \texttt{kind}, \texttt{from: DbState \textbar{}\allowbreak{} null = null}, \texttt{to = null}, \texttt{reason = null}, \texttt{extra = \{\}}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProtocoloEvento\textgreater{}\allowbreak{}} (inferido); Línea de tiempo y notificación; Fuente: \texttt{:\allowbreak{}901-915}.
+\item
+  \texttt{record} --- \textbf{Parámetros:} \texttt{tx}, \texttt{actorId}, \texttt{action}, \texttt{protocoloId}, \texttt{metadata}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}}; Auditoría; Fuente: \texttt{:\allowbreak{}918-932}.
+\end{itemize}
+
+\textbf{Métodos privados del CU17}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{addProposingDirector} --- \textbf{Parámetros:} \texttt{tx}, \texttt{protocoloId}, \texttt{profesorId}; Nombrar director al profesor de la propuesta, si está activo; Fuente: \texttt{:\allowbreak{}372-382}.
+\item
+  \texttt{lockDraft} --- \textbf{Parámetros:} \texttt{tx}, \texttt{id}, \texttt{actorId}, \texttt{allowRestructuring = false}; Bloquear la fila y comprobar que el actor es integrante y que es borrador; \textbf{Errores:} \texttt{not\_\allowbreak{}found}, \texttt{not\_\allowbreak{}draft}; Fuente: \texttt{:\allowbreak{}740-755}.
+\item
+  \texttt{assertSameTrack} --- \textbf{Parámetros:} \texttt{tx}, \texttt{id}, \texttt{alumnoId?}; Comprobar que todos comparten la vía; \textbf{Errores:} \texttt{track\_\allowbreak{}mismatch}; Fuente: \texttt{:\allowbreak{}761-773}.
+\item
+  \texttt{assertDirectoresShape} --- \textbf{Parámetros:} \texttt{input: DirectorInput{[}{]}}; Sin duplicados, como máximo \texttt{MAX\_\allowbreak{}DIRECTORES} y un profesor obligatorio si hay externo; \textbf{Errores:} \texttt{directores\_\allowbreak{}invalid}; Fuente: \texttt{:\allowbreak{}775-790}.
+\item
+  \texttt{assertActiveDirectores} --- \textbf{Parámetros:} \texttt{tx}, \texttt{input}; Directores con cuenta del tipo y estado correctos; \textbf{Errores:} \texttt{director\_\allowbreak{}not\_\allowbreak{}found}; Fuente: \texttt{:\allowbreak{}792-805}.
+\item
+  \texttt{assertSolicitud} --- \textbf{Parámetros:} \texttt{tx}, \texttt{protocoloId}, \texttt{d: SolicitudInput}, \texttt{reusable: string{[}{]}}; Datos libres y PDF válidos; \textbf{Errores:} \texttt{cedula\_\allowbreak{}registered}, \texttt{email\_\allowbreak{}taken}, \texttt{archivo\_\allowbreak{}invalid}; Fuente: \texttt{:\allowbreak{}824-848}.
+\item
+  \texttt{assertUnderLimit} --- \textbf{Parámetros:} \texttt{tx}, \texttt{profesorId}, \texttt{protocoloId}, \texttt{max: number}; Límite de dirección por periodo; \textbf{Errores:} \texttt{profesor\_\allowbreak{}at\_\allowbreak{}limit}; Fuente: \texttt{:\allowbreak{}854-871}.
+\item
+  \texttt{guarded\textless{}\allowbreak{}T\textgreater{}\allowbreak{}} --- \textbf{Parámetros:} \texttt{fn: () =\textgreater{}\allowbreak{} Promise\textless{}\allowbreak{}T\textgreater{}\allowbreak{}}; Convertir el P2002 de Prisma; \textbf{Errores:} \texttt{archivo\_\allowbreak{}invalid}, \texttt{already\_\allowbreak{}in\_\allowbreak{}protocolo}; Fuente: \texttt{:\allowbreak{}935-946}.
+\item
+  \texttt{tracksFor} --- \textbf{Parámetros:} \texttt{rows: ProtocoloRow{[}{]}}; Vías de los integrantes (para \texttt{get}); Fuente: \texttt{:\allowbreak{}194-198}.
+\item
+  \texttt{jefeAcademiaId} --- \textbf{Parámetros:} \texttt{userId}; Academia que encabeza el usuario (para \texttt{get}); Fuente: \texttt{:\allowbreak{}201-203}.
+\end{itemize}
+
+Totales de la clase: \textbf{26 métodos públicos y 10 privados}, más el constructor.
+
+Métodos públicos ajenos al CU17: \texttt{list}, \texttt{directed}, \texttt{invitationsFor} (CU18), \texttt{suggestPublicId} (CU20), \texttt{replaceDirector}, \texttt{acceptInvitation}/\texttt{rejectInvitation} (CU18) y \texttt{leave}.
+
+\par\medskip\noindent\textbf{\texorpdfstring{\texttt{CalendarService} (clase, solo lo usado)}{CalendarService (clase, solo lo usado)}}\par\nobreak
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{prisma}, \texttt{audit}, \texttt{clock} --- \textbf{Visibilidad:} \texttt{private readonly}; \textbf{Firma:} \texttt{PrismaService}, \texttt{AuditService}, \texttt{ClockService}; Fuente: \texttt{calendar.\allowbreak{}service.\allowbreak{}ts:\allowbreak{}78-82}.
+\item
+  \texttt{submissionContext} --- \textbf{Visibilidad:} public; \textbf{Firma:} \texttt{(): Promise\textless{}\allowbreak{}\{ today: string; periodo: \{id, label, maxDirectoresPorProfesor, maxSinodalesPorProfesor\} \textbar{}\allowbreak{} null; windowOpen: boolean \}\textgreater{}\allowbreak{}} (inferido); Fuente: \texttt{:\allowbreak{}112-131}.
+\end{itemize}
+
+Regla: hay periodo si \texttt{startsOn \ensuremath{\leq} hoy \ensuremath{\leq} endsOn}; la ventana está abierta si existe un \texttt{CalendarEvent} \texttt{REGISTRATION} de ese periodo que cubra el día de hoy.
+
+\par\medskip\noindent\textbf{\texorpdfstring{\texttt{DomainEvents} (clase, solo lo usado)}{DomainEvents (clase, solo lo usado)}}\par\nobreak
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{handlers}, \texttt{queued}, \texttt{running}, \texttt{logger} --- \textbf{Visibilidad:} \texttt{private readonly}; \textbf{Firma:} \texttt{DomainEventHandler{[}{]}}, \texttt{WeakMap\textless{}\allowbreak{}object, DomainEvent{[}{]}\textgreater{}\allowbreak{}}, \texttt{Set\textless{}\allowbreak{}Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}\textgreater{}\allowbreak{}}, \texttt{Logger}; Fuente: \texttt{domain-events.\allowbreak{}ts:\allowbreak{}21-24}.
+\item
+  \texttt{on} --- \textbf{Visibilidad:} public; \textbf{Firma:} \texttt{(handler: DomainEventHandler): void}; Fuente: \texttt{:\allowbreak{}26-28}.
+\item
+  \texttt{emit} --- \textbf{Visibilidad:} public; \textbf{Firma:} \texttt{(event: DomainEvent): void}; Fuente: \texttt{:\allowbreak{}30-38}.
+\item
+  \texttt{transaction\textless{}\allowbreak{}T\textgreater{}\allowbreak{}} --- \textbf{Visibilidad:} public; \textbf{Firma:} \texttt{(prisma: PrismaService, fn: (tx) =\textgreater{}\allowbreak{} Promise\textless{}\allowbreak{}T\textgreater{}\allowbreak{}): Promise\textless{}\allowbreak{}T\textgreater{}\allowbreak{}}; Fuente: \texttt{:\allowbreak{}44-55}.
+\item
+  \texttt{queue} --- \textbf{Visibilidad:} public; \textbf{Firma:} \texttt{(tx: object, event: DomainEvent): void} (lanza \texttt{Error} si se usa fuera de \texttt{transaction}); Fuente: \texttt{:\allowbreak{}58-62}.
+\end{itemize}
+
+\par\medskip\noindent\textbf{\texorpdfstring{\texttt{ProtocoloError} (clase)}{ProtocoloError (clase)}}\par\nobreak
+
+\begin{itemize}
+\item
+  \texttt{code: ProtocoloErrorCode} (\texttt{readonly}); constructor \texttt{(code, message)}; \texttt{name = "ProtocoloError"} (\texttt{protocolo.\allowbreak{}errors.\allowbreak{}ts:\allowbreak{}100-108}).
+\item
+  \texttt{PROTOCOLO\_\allowbreak{}ERROR\_\allowbreak{}CODES} tiene 44 códigos (\texttt{:\allowbreak{}3-48}).
+\item
+  Códigos usados por el CU17, con su estado HTTP según \texttt{STATUS} (\texttt{:\allowbreak{}52-97}):
+
+  \begin{itemize}
+  \item HTTP 409: \texttt{already\_\allowbreak{}in\_\allowbreak{}protocolo}, \texttt{not\_\allowbreak{}draft}, \texttt{target\_\allowbreak{}in\_\allowbreak{}protocolo}, \texttt{already\_\allowbreak{}invited}, \texttt{cedula\_\allowbreak{}registered}, \texttt{email\_\allowbreak{}taken}, \texttt{profesor\_\allowbreak{}at\_\allowbreak{}limit}, \texttt{outside\_\allowbreak{}window}, \texttt{pending\_\allowbreak{}invites}, \texttt{propuesta\_\allowbreak{}invalid}, \texttt{track\_\allowbreak{}mismatch}.
+  \item HTTP 404: \texttt{not\_\allowbreak{}found}, \texttt{target\_\allowbreak{}not\_\allowbreak{}found}, \texttt{no\_\allowbreak{}invitation}, \texttt{director\_\allowbreak{}not\_\allowbreak{}found}.
+  \item HTTP 400: \texttt{archivo\_\allowbreak{}invalid}, \texttt{directores\_\allowbreak{}invalid}, \texttt{incomplete}.
+  \end{itemize}
+\end{itemize}
+
+\par\medskip\noindent\textbf{Elementos que no son clases}\par\nobreak
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Esquemas Zod de petición} (sí se validan en tiempo de ejecución con \texttt{.\allowbreak{}parse}):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{createProtocoloRequestSchema}: \texttt{title?} (1-200, recortado), \texttt{description?} (\ensuremath{\leq}4000), \texttt{propuestaId?} (UUID); \texttt{refine}: título o propuesta (\texttt{:\allowbreak{}35-46}).
+  \item
+    \texttt{updateProtocoloRequestSchema}: al menos un campo (\texttt{:\allowbreak{}48-52}).
+  \item
+    \texttt{setFormatoRequestSchema}: \texttt{archivoId} UUID (\texttt{:\allowbreak{}54}).
+  \item
+    \texttt{setDirectoresRequestSchema}: \texttt{directores: DirectorInput{[}{]}}, con un máximo de 2 (\texttt{:\allowbreak{}86-88}).
+  \item
+    \texttt{directorInputSchema}: unión de \texttt{accountDirectorSchema} (\texttt{type} profesor o externo, \texttt{userId}) y \texttt{solicitudInputSchema} (\texttt{name}, \texttt{lastName}, \texttt{secondLastName?}, \texttt{email}, \texttt{phone}, \texttt{cedula} de 7 u 8 dígitos, \texttt{cvArchivoId}, \texttt{cedulaArchivoId}) (\texttt{:\allowbreak{}69-85}).
+  \item
+    \texttt{inviteAlumnoRequestSchema} (\texttt{:\allowbreak{}92}), \texttt{searchAlumnosQuerySchema} (\texttt{:\allowbreak{}94}), \texttt{externoLookupQuerySchema} (\texttt{:\allowbreak{}267}).
+  \end{itemize}
+\item
+  \textbf{Esquemas de respuesta}: \texttt{protocoloDetailSchema} (\texttt{:\allowbreak{}182-218}, 23 campos, entre ellos \texttt{canEdit}, \texttt{invitaciones}, \texttt{directores}, \texttt{formato}, \texttt{timeline}), \texttt{myProtocoloSchema} y \texttt{profesorChoiceListSchema}. Solo tipan y documentan; no se aplica \texttt{.\allowbreak{}parse} a las respuestas.
+\item
+  \textbf{\texttt{ProtocoloPage}} (\texttt{protocolo.\allowbreak{}vue}):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    estado: \texttt{mine}, \texttt{protocolo} (computed), \texttt{createForm}, \texttt{edit}, \texttt{query}, \texttt{found}, \texttt{choices}, \texttt{externos}, \texttt{slots: {[}DirectorSlot, DirectorSlot{]}};
+  \item
+    funciones del CU17: \texttt{create}, \texttt{saveText}, \texttt{uploadFormato}, \texttt{search}, \texttt{invite}, \texttt{cancelInvite}, \texttt{uploadPdf}, \texttt{saveDirectores}, \texttt{submit}, \texttt{reload};
+  \item
+    funciones ajenas: \texttt{accept}, \texttt{reject} (CU18), \texttt{leave} y \texttt{restructure}.
+  \end{itemize}
+\item
+  \textbf{\texttt{DirectorSlot}} (componente):
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{defineModel\textless{}\allowbreak{}DirectorSlot\textgreater{}\allowbreak{}};
+  \item
+    props \texttt{label}, \texttt{profesores}, \texttt{externos}, \texttt{otherUserId};
+  \item
+    estado \texttt{found}, \texttt{searched};
+  \item
+    funciones \texttt{setKind}, \texttt{pickFile}, \texttt{lookup}, \texttt{useFound}, \texttt{fullName} (\texttt{DirectorSlot.\allowbreak{}vue:\allowbreak{}4-42}).
+  \end{itemize}
+\item
+  \textbf{\texttt{director-slot.\allowbreak{}ts}}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{interface SlotFile \{ id; filename; file: File \textbar{}\allowbreak{} null \}};
+  \item
+    \texttt{interface DirectorSlot \{ kind; userId; req\{…\} \}};
+  \item
+    \texttt{emptySlot()}, \texttt{slotFrom(d?: Director)};
+  \item
+    \texttt{slotToInput(slot, upload): Promise\textless{}\allowbreak{}DirectorInput \textbar{}\allowbreak{} null \textbar{}\allowbreak{} undefined\textgreater{}\allowbreak{}} (\texttt{:\allowbreak{}4-92}).
+  \end{itemize}
+\item
+  \textbf{Funciones de dominio}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{tracksOf(db, alumnoIds): Promise\textless{}\allowbreak{}Map\textless{}\allowbreak{}string, Track\textgreater{}\allowbreak{}\textgreater{}\allowbreak{}} (\texttt{protocolo.\allowbreak{}track.\allowbreak{}ts:\allowbreak{}12-36});
+  \item
+    \texttt{lockProtocolo(tx, id)} y \texttt{lockProfesor(tx, profesorId)}, ambas con \texttt{SELECT … FOR UPDATE} (\texttt{protocolo.\allowbreak{}service.\allowbreak{}ts:\allowbreak{}953-962});
+  \item
+    \texttt{fileInUse(tx, archivoId): Promise\textless{}\allowbreak{}boolean\textgreater{}\allowbreak{}}, que consulta 6 tablas (\texttt{:\allowbreak{}1172-1184});
+  \item
+    \texttt{toDetail(...)}: \texttt{ProtocoloDetail} (\texttt{:\allowbreak{}984-1068});
+  \item
+    \texttt{registerProtocoloNotifications(registry, prisma)} (\texttt{protocolo.\allowbreak{}notifications.\allowbreak{}ts:\allowbreak{}80-}).
+  \end{itemize}
+\end{itemize}
+
+\par\medskip\noindent\textbf{Modelos de Prisma (atributos relevantes)}\par\nobreak
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{Protocolo} --- \textbf{Atributos usados:} \texttt{id}, \texttt{title}, \texttt{description} (\texttt{""} por defecto), \texttt{state} (\texttt{DRAFT} por defecto), \texttt{periodoId?}, \texttt{formatoId?} (único), \texttt{propuestaId?} (único), \texttt{authorId}, \texttt{submittedAt?}, \texttt{createdAt}, \texttt{updatedAt}; \textbf{Relaciones / restricciones:} \texttt{periodo} 0..1, \texttt{formato} (Archivo) 0..1, \texttt{miembros}, \texttt{invitaciones}, \texttt{directores}, \texttt{eventos} 0..*, \texttt{propuesta} 0..1; Fuente: \texttt{schema.\allowbreak{}prisma:\allowbreak{}427-465}.
+\item
+  \texttt{ProtocoloMiembro} --- \textbf{Atributos usados:} \texttt{protocoloId}, \texttt{alumnoId}, \texttt{joinedAt}, \texttt{endedAt?}; \textbf{Relaciones / restricciones:} PK compuesta; índice único parcial \texttt{alumno\_\allowbreak{}id WHERE ended\_\allowbreak{}at IS NULL} (en la migración); Cascade desde el protocolo; Fuente: \texttt{:\allowbreak{}467-482}.
+\item
+  \texttt{ProtocoloInvitacion} --- \textbf{Atributos usados:} \texttt{protocoloId}, \texttt{alumnoId}, \texttt{invitedById}, \texttt{createdAt}; \textbf{Relaciones / restricciones:} PK compuesta; Cascade; Fuente: \texttt{:\allowbreak{}484-497}.
+\item
+  \texttt{ProtocoloDirector} --- \textbf{Atributos usados:} \texttt{protocoloId}, \texttt{position}, \texttt{profesorId?}, \texttt{externoId?}; \textbf{Relaciones / restricciones:} PK \texttt{(protocoloId, position)}; exactamente uno de los dos ids (CHECK en la migración); únicos por protocolo; \texttt{solicitud} 0..1; Fuente: \texttt{:\allowbreak{}499-518}.
+\item
+  \texttt{SolicitudDirectorExterno} --- \textbf{Atributos usados:} \texttt{name}, \texttt{lastName}, \texttt{secondLastName?}, \texttt{email} (citext), \texttt{phone}, \texttt{cedula}, \texttt{cvId} (único), \texttt{cedulaFileId} (único); \textbf{Relaciones / restricciones:} PK/FK \texttt{(protocoloId, position)} \ensuremath{\rightarrow} \texttt{ProtocoloDirector}, Cascade; \texttt{cv} y \texttt{cedulaFile} \ensuremath{\rightarrow} Archivo; Fuente: \texttt{:\allowbreak{}280-301}.
+\item
+  \texttt{DirectorExterno} --- \textbf{Atributos usados:} \texttt{userId}, \texttt{cedula} (único), \texttt{cvId}, \texttt{cedulaFileId}; \textbf{Relaciones / restricciones:} Se lee en \texttt{externoChoices}, \texttt{lookupExterno} y \texttt{assertSolicitudFree}; Fuente: \texttt{:\allowbreak{}263-278}.
+\item
+  \texttt{ProtocoloEvento} --- \textbf{Atributos usados:} \texttt{id}, \texttt{protocoloId}, \texttt{at}, \texttt{actorId} (sin FK), \texttt{kind}, \texttt{fromState?}, \texttt{toState?}, \texttt{reason?}; \textbf{Relaciones / restricciones:} Cascade; Fuente: \texttt{:\allowbreak{}520-536}.
+\item
+  \texttt{Periodo} --- \textbf{Atributos usados:} \texttt{id}, \texttt{year}, \texttt{term}, \texttt{startsOn}, \texttt{endsOn}, \texttt{maxDirectoresPorProfesor}; \textbf{Relaciones / restricciones:} \texttt{events}; Fuente: \texttt{:\allowbreak{}354-373}.
+\item
+  \texttt{CalendarEvent} --- \textbf{Atributos usados:} \texttt{periodoId}, \texttt{startsOn}, \texttt{endsOn}, \texttt{kind}; \textbf{Relaciones / restricciones:} \texttt{kind = REGISTRATION} define la ventana; Fuente: \texttt{:\allowbreak{}375-391}.
+\item
+  \texttt{ProtocoloState} --- \textbf{Atributos usados:} 14 valores; el CU17 usa \texttt{DRAFT} y \texttt{FORMAT\_\allowbreak{}CHECK}; Fuente: \texttt{:\allowbreak{}98-119}.
+\end{itemize}
+
+\par\medskip\noindent\textbf{Componentes auxiliares}\par\nobreak
+\begin{itemize}
+\item \texttt{ArchivosController.upload(file, query, me)} devuelve una promesa de \texttt{Archivo}; delega en \texttt{ArchivoService.upload(userId, file, kind)}. Los métodos \texttt{discard(tx, id)} y \texttt{purge(keys)} permiten reemplazar archivos y eliminar los anteriores. Fuentes: \texttt{archivos.controller.ts:31-48}; \texttt{archivo.service.ts:98-, 176, 184}.
+\item \texttt{PropuestaService.claim(tx, alumnoId, propuestaId)} obtiene los datos del profesor y el tema, y vincula la propuesta con el borrador dentro de la transacción. Fuente: \texttt{propuesta.service.ts:468-481}.
+\item \texttt{AuditService.record(tx, entry)} registra auditoría; \texttt{NotificationRegistry.register} registra reglas de notificación. \texttt{DomainEvents} difiere su emisión hasta después de confirmar la transacción. Los demás métodos de esas clases no se evalúan en este CU.
+\item \texttt{PrismaService}, descrito en CU13, proporciona el acceso a la base de datos; se utiliza también desde los servicios de calendario y de protocolo.
+\end{itemize}
+
+\par\bigskip\noindent\textbf{c) Nivel de cohesión y acoplamiento}\par\nobreak
+
+\textbf{\texttt{ProtocolosController}.} Cohesión: Alta funcional en el CU; lógica en la clase completa. Acoplamiento: Bajo a medio, de datos/estructura. Delega 13 endpoints de este CU en \texttt{ProtocoloService}; los 36 endpoints completos usan cuatro servicios del mismo dominio. Las entradas se validan donde corresponde y las respuestas se proyectan al DTO.
+
+\textbf{\texttt{ProtocoloService}.} Cohesión: Alta secuencial/funcional en el flujo; media, lógica y comunicacional en la clase completa. Acoplamiento: Alto con Prisma y entre dominios. Las escrituras de borrador comparten validaciones, persistencia y auditoría. Sin embargo, 36 métodos cubren catálogos, invitaciones, envío y utilidades para otros CU. Usa tipos Prisma, \texttt{FOR UPDATE}, \texttt{P2002} y comparte \texttt{TransactionClient} con propuestas y archivos. Conoce estructuras de otros dominios.
+
+\textbf{\texttt{CalendarService}.} Cohesión: Alta, funcional para \texttt{submissionContext}. Acoplamiento: Medio, de estructura. Calcula la ventana de registro y devuelve un contexto; el consumidor requiere solo parte de esa estructura.
+
+\textbf{\texttt{DomainEvents} y auditoría.} Cohesión: Alta en las operaciones observadas. Acoplamiento: Medio, temporal y de datos. Los eventos se encolan dentro de una transacción y se emiten después de confirmarla. El productor no llama directamente al envío de notificaciones, pero depende del orden de invocación.
+
+\textbf{\texttt{DirectorSlot} y utilidades de formulario.} Cohesión: Alta, funcional. Acoplamiento: Bajo a medio. Separan la selección de directores de la conversión de datos; \texttt{slotToInput} recibe una función de subida en vez de depender directamente del cliente HTTP.
+
+\textbf{\texttt{ProtocoloPage}.} Cohesión: Media, lógica. Acoplamiento: Medio, de estructura. Una página comparte estado, consultas y acciones del registro, invitaciones y otros CU.
+
+\par\medskip\noindent\textbf{Limitaciones y diferencias con el caso de uso académico}\par\nobreak
+
+No se valida el contenido académico del PDF. La regla de la misma vía y el máximo de dirección se describen como reglas implementadas, sin atribuirles carácter normativo no verificado. La migración del índice parcial y los periodos reales no se han inspeccionado; no se ejecutó el sistema.
+
+Las rutas y números de línea se refieren al análisis técnico de este caso de uso, que acompaña la entrega.
+
+\clearpage
+\subsection{CU18 --- Confirmar participación en protocolo}
+
+\textbf{Actor principal:} Alumno.
+
+Consultar invitaciones pendientes y aceptar o rechazar la participación. El detalle disponible para el invitado se limita al título y al nombre de quien invita.
+
+\par\bigskip\noindent\textbf{a) Diagrama de clases}\par\nobreak
+
+La página del alumno solicita \texttt{GET /\allowbreak{}api/\allowbreak{}protocolos/\allowbreak{}invitations}. Con \texttt{accept} o \texttt{reject} llama a las respectivas rutas POST. Al aceptar, el servicio comprueba la existencia de la invitación, bloquea el protocolo, valida que el alumno no sea integrante activo de otro y comprueba la vía. Crea el miembro, elimina las invitaciones pendientes del alumno y registra evento y auditoría. Al rechazar elimina la invitación correspondiente y registra la respuesta. La notificación se resuelve mediante las reglas del dominio.
+
+La vista de implementación representa los componentes principales y sus dependencias. La vista de persistencia muestra los modelos y sus relaciones. Se abrevian las firmas en las figuras; las firmas completas y los componentes auxiliares se encuentran en el inciso b y en el archivo PlantUML editable.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{images/diseno-detallado/CU18-app.png}
+\caption{CU18: vista de implementación (clases y componentes principales).}
+\label{fig:dd-cu18-app}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{images/diseno-detallado/CU18-modelo.png}
+\caption{CU18: vista de persistencia (modelos Prisma).}
+\label{fig:dd-cu18-modelo}
+\end{figure}
+\clearpage
+
+\par\bigskip\noindent\textbf{b) Explicación de clases, atributos, métodos y componentes}\par\nobreak
+
+\par\medskip\noindent\textbf{Componentes principales y responsabilidades}\par\nobreak
+
+\begin{itemize}
+\item
+  \texttt{ProtocoloPage} (archivo \texttt{protocolo.\allowbreak{}vue}) --- Componente Vue SFC, página Nuxt. Página única del alumno para su protocolo. Fuente: \texttt{apps/\allowbreak{}web/\allowbreak{}app/\allowbreak{}pages/\allowbreak{}protocolo.\allowbreak{}vue:\allowbreak{}1-299}.
+\item
+  \texttt{ProtocolosController} --- \textbf{Clase TS} (\texttt{@Controller("protocolos")}). Endpoints del dominio protocolo. Fuente: \texttt{apps/\allowbreak{}backend/\allowbreak{}src/\allowbreak{}domain/\allowbreak{}protocolo/\allowbreak{}protocolos.\allowbreak{}controller.\allowbreak{}ts:\allowbreak{}82-510}.
+\item
+  \texttt{ProtocoloService} --- \textbf{Clase TS} (\texttt{@Injectable}). Lógica de borradores e integrantes. Fuente: \texttt{apps/\allowbreak{}backend/\allowbreak{}src/\allowbreak{}domain/\allowbreak{}protocolo/\allowbreak{}protocolo.\allowbreak{}service.\allowbreak{}ts:\allowbreak{}107-947}.
+\item
+  \texttt{ProtocoloInvitacion} --- Modelo de Prisma. Invitación pendiente. Fuente: \texttt{apps/\allowbreak{}backend/\allowbreak{}prisma/\allowbreak{}schema.\allowbreak{}prisma:\allowbreak{}484-497}.
+\item
+  \texttt{ProtocoloMiembro} --- Modelo de Prisma. Pertenencia de un alumno a un protocolo. Fuente: \texttt{schema.\allowbreak{}prisma:\allowbreak{}467-482}.
+\item
+  \texttt{protocoloInvitationListSchema} / \texttt{ProtocoloInvitationList} --- Esquema Zod / tipo. Contrato de la lista de invitaciones. Fuente: \texttt{packages/\allowbreak{}contracts/\allowbreak{}src/\allowbreak{}protocolos.\allowbreak{}ts:\allowbreak{}234-243}.
+\end{itemize}
+
+\par\medskip\noindent\textbf{Atributos y operaciones}\par\nobreak
+
+\par\medskip\noindent\textbf{\texorpdfstring{\texttt{ProtocolosController} (clase)}{ProtocolosController (clase)}}\par\nobreak
+
+\textbf{Atributos} (\texttt{:\allowbreak{}85-90}, \texttt{private readonly}, inyectados): \texttt{protocolos: ProtocoloService} (el único que usa el CU18), \texttt{review: ProtocoloReviewService}, \texttt{sinodales: ProtocoloSinodalService} y \texttt{evaluacion: ProtocoloEvaluacionService}.
+
+\textbf{Métodos del CU18} (públicos implícitos):
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{invitations} --- \textbf{Ruta:} \texttt{GET /\allowbreak{}protocolos/\allowbreak{}invitations}; \textbf{Decoradores:} \texttt{@Roles("ALUMNO")}, \texttt{@ApiOkResponse(protocoloInvitationListSchema)}; \textbf{Parámetros:} \texttt{me: AuthContext} (\texttt{@CurrentUser}); \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProtocoloInvitationList\textgreater{}\allowbreak{}}; \textbf{Delegación:} \texttt{invitationsFor(me.\allowbreak{}userId)}; \textbf{Errores:} 401/403 (guard); Fuente: \texttt{:\allowbreak{}140-146}.
+\item
+  \texttt{accept} --- \textbf{Ruta:} \texttt{POST /\allowbreak{}protocolos/:\allowbreak{}id/\allowbreak{}invitations/\allowbreak{}accept}; \textbf{Decoradores:} \texttt{@Roles("ALUMNO")}, \texttt{@HttpCode(204)}; \textbf{Parámetros:} \texttt{id: string} (\texttt{ParseUUIDPipe}), \texttt{me: AuthContext}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}} (sin anotar); \textbf{Delegación:} \texttt{asHttp(acceptInvitation(me.\allowbreak{}userId, id))}; \textbf{Errores:} 400 (UUID), 401/403, 404 \texttt{no\_\allowbreak{}invitation}/\texttt{not\_\allowbreak{}found}, 409 \texttt{already\_\allowbreak{}in\_\allowbreak{}protocolo}/\texttt{track\_\allowbreak{}mismatch}; Fuente: \texttt{:\allowbreak{}250-256}.
+\item
+  \texttt{reject} --- \textbf{Ruta:} \texttt{POST /\allowbreak{}protocolos/:\allowbreak{}id/\allowbreak{}invitations/\allowbreak{}reject}; \textbf{Decoradores:} \texttt{@Roles("ALUMNO")}, \texttt{@HttpCode(204)}; \textbf{Parámetros:} \texttt{id: string} (\texttt{ParseUUIDPipe}), \texttt{me: AuthContext}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}} (sin anotar); \textbf{Delegación:} \texttt{asHttp(rejectInvitation(me.\allowbreak{}userId, id))}; \textbf{Errores:} 400, 401/403, 404 \texttt{no\_\allowbreak{}invitation}; Fuente: \texttt{:\allowbreak{}258-264}.
+\end{itemize}
+
+\texttt{invitations} no usa \texttt{asHttp} (\texttt{:\allowbreak{}144-146}). Ninguno de los tres valida un cuerpo: no hay esquema Zod de petición.
+
+La clase tiene 36 endpoints; 33 no pertenecen al CU18.
+
+\par\medskip\noindent\textbf{\texorpdfstring{\texttt{ProtocoloService} (clase)}{ProtocoloService (clase)}}\par\nobreak
+
+\textbf{Atributos usados por el CU18} (constructor \texttt{:\allowbreak{}109-118}):
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{prisma} --- \textbf{Visibilidad:} \texttt{private readonly}; \textbf{Tipo:} \texttt{PrismaService}; \textbf{Uso:} \texttt{invitationsFor} (fuera de transacción).
+\item
+  \texttt{events} --- \textbf{Visibilidad:} \texttt{private readonly}; \textbf{Tipo:} \texttt{DomainEvents}; \textbf{Uso:} \texttt{transact} \ensuremath{\rightarrow} \texttt{events.\allowbreak{}transaction}; \texttt{notify} \ensuremath{\rightarrow} \texttt{events.\allowbreak{}queue}.
+\item
+  \texttt{audit} --- \textbf{Visibilidad:} \texttt{private readonly}; \textbf{Tipo:} \texttt{AuditService}; \textbf{Uso:} \texttt{record}.
+\end{itemize}
+
+El CU18 \textbf{no usa} los demás atributos: \texttt{archivos: ArchivoService}, \texttt{calendar: CalendarService} y \texttt{propuestas: PropuestaService}. Los parámetros de constructor \texttt{profiles} y \texttt{notifications} tampoco se usan, salvo el registro inicial de reglas de notificación.
+
+\textbf{Métodos del CU18}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{invitationsFor} --- \textbf{Visibilidad:} public; \textbf{Parámetros:} \texttt{alumnoId: string}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProtocoloInvitationList\textgreater{}\allowbreak{}}; Listar las invitaciones del alumno con el título del protocolo y quién invitó; \textbf{Validaciones \ensuremath{\rightarrow} error:} --- (si no encuentra al invitador, usa \texttt{""} y \texttt{null}); Fuente: \texttt{:\allowbreak{}235-261}.
+\item
+  \texttt{acceptInvitation} --- \textbf{Visibilidad:} public; \textbf{Parámetros:} \texttt{actorId: string}, \texttt{id: string}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}}; Incorporar al alumno como integrante; \textbf{Validaciones \ensuremath{\rightarrow} error:} Sin invitación \ensuremath{\rightarrow} \texttt{no\_\allowbreak{}invitation} (404); protocolo inexistente \ensuremath{\rightarrow} \texttt{not\_\allowbreak{}found} (404); ya es integrante de otro protocolo \ensuremath{\rightarrow} \texttt{already\_\allowbreak{}in\_\allowbreak{}protocolo} (409); vía distinta \ensuremath{\rightarrow} \texttt{track\_\allowbreak{}mismatch} (409); P2002 \ensuremath{\rightarrow} \texttt{already\_\allowbreak{}in\_\allowbreak{}protocolo}; Fuente: \texttt{:\allowbreak{}611-630}.
+\item
+  \texttt{rejectInvitation} --- \textbf{Visibilidad:} public; \textbf{Parámetros:} \texttt{actorId: string}, \texttt{id: string}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}}; Eliminar la invitación; \textbf{Validaciones \ensuremath{\rightarrow} error:} Nada borrado \ensuremath{\rightarrow} \texttt{no\_\allowbreak{}invitation} (404); Fuente: \texttt{:\allowbreak{}632-641}.
+\item
+  \texttt{assertSameTrack} --- \textbf{Visibilidad:} private; \textbf{Parámetros:} \texttt{tx: Prisma.\allowbreak{}TransactionClient}, \texttt{id: string}, \texttt{alumnoId?: string}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}}; Integrantes actuales y el aspirante en la misma vía; \textbf{Validaciones \ensuremath{\rightarrow} error:} \texttt{track\_\allowbreak{}mismatch}; Fuente: \texttt{:\allowbreak{}761-773}.
+\item
+  \texttt{guarded\textless{}\allowbreak{}T\textgreater{}\allowbreak{}} --- \textbf{Visibilidad:} private; \textbf{Parámetros:} \texttt{fn: () =\textgreater{}\allowbreak{} Promise\textless{}\allowbreak{}T\textgreater{}\allowbreak{}}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}T\textgreater{}\allowbreak{}}; Convertir \texttt{P2002} en un error de dominio; \textbf{Validaciones \ensuremath{\rightarrow} error:} \texttt{already\_\allowbreak{}in\_\allowbreak{}protocolo} (o \texttt{archivo\_\allowbreak{}invalid} si el índice violado es el de \texttt{formato}); Fuente: \texttt{:\allowbreak{}935-946}.
+\item
+  \texttt{transact\textless{}\allowbreak{}T\textgreater{}\allowbreak{}} --- \textbf{Visibilidad:} public; \textbf{Parámetros:} \texttt{fn: (tx) =\textgreater{}\allowbreak{} Promise\textless{}\allowbreak{}T\textgreater{}\allowbreak{}}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}T\textgreater{}\allowbreak{}}; Transacción con eventos que se emiten tras confirmarla; Fuente: \texttt{:\allowbreak{}877-879}.
+\item
+  \texttt{event} --- \textbf{Visibilidad:} public; \textbf{Parámetros:} \texttt{tx}, \texttt{protocoloId}, \texttt{actorId}, \texttt{kind: string}, \texttt{from = null}, \texttt{to = null}, \texttt{reason = null}, \texttt{extra = \{\}}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProtocoloEvento\textgreater{}\allowbreak{}} (inferido); Línea de tiempo y notificación; Fuente: \texttt{:\allowbreak{}901-915}.
+\item
+  \texttt{notify} --- \textbf{Visibilidad:} public; \textbf{Parámetros:} \texttt{tx}, \texttt{protocoloId}, \texttt{actorId}, \texttt{kind}, \texttt{data = \{\}}; \textbf{Retorno:} \texttt{void}; Encolar \texttt{protocolo.\textless{}\allowbreak{}kind\textgreater{}\allowbreak{}}; Fuente: \texttt{:\allowbreak{}882-895}.
+\item
+  \texttt{record} --- \textbf{Visibilidad:} public; \textbf{Parámetros:} \texttt{tx}, \texttt{actorId}, \texttt{action}, \texttt{protocoloId}, \texttt{metadata}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}}; Auditoría (\texttt{entityType: "protocolo"}); Fuente: \texttt{:\allowbreak{}918-932}.
+\end{itemize}
+
+Totales de la clase: 26 métodos públicos y 10 privados, más el constructor. Los demás métodos pertenecen al CU17, a la lectura general o a otros CU.
+
+\par\medskip\noindent\textbf{Funciones de módulo relevantes}\par\nobreak
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{lockProtocolo} --- \textbf{Firma:} \texttt{(tx: Prisma.\allowbreak{}TransactionClient, id: string): Promise\textless{}\allowbreak{}Protocolo\textgreater{}\allowbreak{}}; \texttt{SELECT id FROM protocolos … FOR UPDATE}; \texttt{not\_\allowbreak{}found} si no existe; devuelve la fila; Fuente: \texttt{protocolo.\allowbreak{}service.\allowbreak{}ts:\allowbreak{}957-962}.
+\item
+  \texttt{tracksOf} --- \textbf{Firma:} \texttt{(db: Db, alumnoIds: string{[}{]}): Promise\textless{}\allowbreak{}Map\textless{}\allowbreak{}string, Track\textgreater{}\allowbreak{}\textgreater{}\allowbreak{}}; Vía \texttt{NORMAL}/\texttt{RECOVERY} según el último intento finalizado (\texttt{Intento}/\texttt{Ejecucion}); Fuente: \texttt{protocolo.\allowbreak{}track.\allowbreak{}ts:\allowbreak{}12-36}.
+\item
+  \texttt{noInvitation}, \texttt{inAProtocolo}, \texttt{notFound} --- \textbf{Firma:} \texttt{() =\textgreater{}\allowbreak{} ProtocoloError}; Errores predefinidos; Fuente: \texttt{protocolo.\allowbreak{}service.\allowbreak{}ts:\allowbreak{}1186-1188}.
+\item
+  \texttt{team} --- \textbf{Firma:} \texttt{Who}; IDs de todos los \texttt{ProtocoloMiembro} del protocolo (incluidos los que ya terminaron); Fuente: \texttt{protocolo.\allowbreak{}notifications.\allowbreak{}ts:\allowbreak{}13-14}.
+\item
+  \texttt{say} --- \textbf{Firma:} \texttt{(s: Say) =\textgreater{}\allowbreak{} void}; Registra una regla \texttt{protocolo.\textless{}\allowbreak{}kind\textgreater{}\allowbreak{}} con título, destinatarios y URL; Fuente: \texttt{:\allowbreak{}94-114}.
+\end{itemize}
+
+\par\medskip\noindent\textbf{\texorpdfstring{\texttt{ProtocoloError}, \texttt{DomainEvents} y \texttt{NotificationService} (resumen)}{ProtocoloError, DomainEvents y NotificationService (resumen)}}\par\nobreak
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{ProtocoloError}}: \texttt{readonly code: ProtocoloErrorCode}; constructor \texttt{(code, message)} (\texttt{protocolo.\allowbreak{}errors.\allowbreak{}ts:\allowbreak{}100-108}). Hay 44 códigos; el CU18 usa \texttt{no\_\allowbreak{}invitation}, \texttt{already\_\allowbreak{}in\_\allowbreak{}protocolo}, \texttt{track\_\allowbreak{}mismatch} y \texttt{not\_\allowbreak{}found}.
+\item
+  \textbf{\texttt{DomainEvents}}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{transaction\textless{}\allowbreak{}T\textgreater{}\allowbreak{}(prisma, fn): Promise\textless{}\allowbreak{}T\textgreater{}\allowbreak{}} acumula eventos en un \texttt{WeakMap} por \texttt{tx} y los emite tras la confirmación;
+  \item
+    \texttt{queue(tx, event): void};
+  \item
+    \texttt{emit(event): void};
+  \item
+    \texttt{on(handler): void} (\texttt{domain-events.\allowbreak{}ts:\allowbreak{}26-62}).
+  \end{itemize}
+\item
+  \textbf{\texttt{NotificationService}} se suscribe en su constructor (\texttt{events.\allowbreak{}on}) y, por cada regla del registro, calcula los destinatarios y \textbf{excluye a \texttt{event.\allowbreak{}actorId}} (\texttt{notification.\allowbreak{}service.\allowbreak{}ts:\allowbreak{}56}, \texttt{66-73}).
+\end{itemize}
+
+\par\medskip\noindent\textbf{Elementos que no son clases}\par\nobreak
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{protocoloInvitationSchema}}: \texttt{protocoloId: string}, \texttt{title: string}, \texttt{invitedBy: \{ userId, name, lastName, secondLastName: string \textbar{}\allowbreak{} null \}}, \texttt{createdAt: string}. Lo envuelve \texttt{protocoloInvitationListSchema = \{ items: {[}...{]} \}} (\texttt{protocolos.\allowbreak{}ts:\allowbreak{}234-243}). Solo tipa y documenta; no se aplica \texttt{.\allowbreak{}parse} a la respuesta.
+\item
+  \textbf{\texttt{ProtocoloPage}}, elementos usados en el CU18:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{invitations} y \texttt{refreshInvitations} (\texttt{useAsyncData("my-invitations")}, \texttt{:\allowbreak{}22-25});
+  \item
+    \texttt{mine} y \texttt{refresh} (\texttt{:\allowbreak{}18-21});
+  \item
+    \texttt{protocolo} (computed, \texttt{:\allowbreak{}21});
+  \item
+    \texttt{reload()} (\texttt{:\allowbreak{}27-29});
+  \item
+    \texttt{accept(id: string)} (\texttt{:\allowbreak{}37-40}) y \texttt{reject(id: string)} (\texttt{:\allowbreak{}41-44});
+  \item
+    \texttt{pending} y \texttt{message} de \texttt{useSubmit} (\texttt{:\allowbreak{}16}).
+  \end{itemize}
+\item
+  \textbf{\texttt{useSubmit().\allowbreak{}run\textless{}\allowbreak{}T\textgreater{}\allowbreak{}(fn): Promise\textless{}\allowbreak{}T \textbar{}\allowbreak{} undefined\textgreater{}\allowbreak{}}}: devuelve \texttt{undefined} cuando hay un error y llena \texttt{error}/\texttt{message} (\texttt{useSubmit.\allowbreak{}ts:\allowbreak{}22-33}).
+\end{itemize}
+
+\par\medskip\noindent\textbf{Modelos de Prisma}\par\nobreak
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{ProtocoloInvitacion} (\texttt{protocolo\_\allowbreak{}invitaciones}) --- \textbf{Atributos:} \texttt{protocoloId} UUID, \texttt{alumnoId} UUID, \texttt{invitedById} UUID (\textbf{sin relación declarada} con \texttt{User}), \texttt{createdAt}; \textbf{Restricciones:} PK \texttt{(protocoloId, alumnoId)}; índice \texttt{alumnoId}; Cascade desde \texttt{Protocolo} y \texttt{Alumno}. \textbf{No hay} estado ni fecha de expiración.; Fuente: \texttt{schema.\allowbreak{}prisma:\allowbreak{}484-497}.
+\item
+  \texttt{ProtocoloMiembro} (\texttt{protocolo\_\allowbreak{}miembros}) --- \textbf{Atributos:} \texttt{protocoloId}, \texttt{alumnoId}, \texttt{joinedAt} (\texttt{now()} por defecto), \texttt{endedAt?}; \textbf{Restricciones:} PK compuesta; índice \texttt{alumnoId}; índice único parcial \texttt{alumno\_\allowbreak{}id WHERE ended\_\allowbreak{}at IS NULL} (documentado en un comentario; está en la migración); Fuente: \texttt{:\allowbreak{}467-482}.
+\item
+  \texttt{ProtocoloEvento} --- \textbf{Atributos:} \texttt{id}, \texttt{protocoloId}, \texttt{at}, \texttt{actorId} (sin FK), \texttt{kind}, \texttt{fromState?}, \texttt{toState?}, \texttt{reason?}; \textbf{Restricciones:} Cascade; Fuente: \texttt{:\allowbreak{}520-536}.
+\item
+  \texttt{Protocolo} --- \textbf{Atributos:} Se leen \texttt{title} (lista) y la fila bloqueada (aceptar); Fuente: \texttt{:\allowbreak{}427-465}.
+\item
+  \texttt{Alumno} --- \textbf{Atributos:} \texttt{userId}, \texttt{numeroBoleta}; relaciones \texttt{protocolos} e \texttt{invitaciones}; Fuente: \texttt{:\allowbreak{}303-316}.
+\end{itemize}
+
+\par\medskip\noindent\textbf{Componentes auxiliares}\par\nobreak
+\texttt{AuditService.record(tx, entry)} registra la respuesta del alumno. \texttt{NotificationService} conserva las dependencias \texttt{registry} y \texttt{events}; sus operaciones privadas \texttt{handle(event)} y \texttt{apply(rule, event)} procesan reglas y destinatarios. \texttt{NotificationRegistry.register} registra las reglas. \texttt{PrismaService} y \texttt{DomainEvents} conservan las responsabilidades descritas en CU13 y CU17. El componente \texttt{PersonLink} presenta al invitador.
+
+\par\bigskip\noindent\textbf{c) Nivel de cohesión y acoplamiento}\par\nobreak
+
+\textbf{\texttt{ProtocolosController}.} Cohesión: Alta funcional en el CU. Acoplamiento: Bajo, de datos. Tres endpoints delegan en un solo servicio; reciben identidad autenticada e identificadores. No validan un cuerpo de petición porque no lo requieren.
+
+\textbf{\texttt{ProtocoloService}.} Cohesión: Alta funcional/comunicacional en el CU; media lógica en la clase completa. Acoplamiento: Alto con persistencia; medio con eventos y auditoría. Los métodos de consulta, aceptación y rechazo operan sobre invitaciones y membresías. La clase general conserva seis atributos y múltiples responsabilidades; aquí usa tres. El bloqueo, \texttt{P2002}, la consulta de otros protocolos y la vía calculada desde seguimiento aumentan la dependencia de estructuras compartidas.
+
+\textbf{\texttt{DomainEvents} y \texttt{NotificationService}.} Cohesión: Alta funcional en las operaciones observadas. Acoplamiento: Medio temporal; bajo a medio entre productor y entrega. El productor encola eventos y el suscriptor aplica reglas; dependen de los valores de \texttt{kind} y del contexto de transacción, no de llamadas directas de entrega.
+
+\textbf{\texttt{ProtocoloPage}.} Cohesión: Media, lógica. Acoplamiento: Medio, de estructura. Comparte el estado de la página del CU17. El contrato de invitación determina los datos presentados.
+
+\par\medskip\noindent\textbf{Limitaciones y diferencias con el caso de uso académico}\par\nobreak
+
+La invitación no tiene fecha de expiración ni estado persistente. Aceptar elimina otras invitaciones sin notificar a sus equipos; rechazar no bloquea el protocolo. No se debe documentar visualización del detalle completo ni una verificación explícita de estado al aceptar que no existen en el código.
+
+Las rutas y números de línea se refieren al análisis técnico de este caso de uso, que acompaña la entrega.
+
+\clearpage
+\subsection{CU20 --- Revisar protocolo}
+
+\textbf{Actor principal:} Personal de la CATT (\texttt{PERSONAL\_\allowbreak{}CATT}).
+
+Revisar el formato administrativo del protocolo recibido. No comprende la evaluación de sinodales, el dictamen definitivo ni el reemplazo de directores.
+
+\par\bigskip\noindent\textbf{a) Diagrama de clases}\par\nobreak
+
+El personal consulta todos los protocolos y puede filtrar por estado. En \texttt{FORMAT\_\allowbreak{}CHECK}, revisa datos y archivos, aprueba solicitudes de director externo y decide aprobar o devolver el formato. \texttt{approveFormat} exige que no queden solicitudes pendientes y un identificador público válido y único; cambia a \texttt{ACADEMY\_\allowbreak{}APPROVED}. \texttt{rejectFormat} exige motivo, devuelve a \texttt{DRAFT} y limpia periodo y fecha de envío. La línea de tiempo y auditoría conservan la decisión. Al aprobar una solicitud externa se crea la cuenta en una transacción; después se emite el enlace de activación.
+
+La vista de implementación representa los componentes principales y sus dependencias. La vista de persistencia muestra los modelos y sus relaciones. Se abrevian las firmas en las figuras; las firmas completas y los componentes auxiliares se encuentran en el inciso b y en el archivo PlantUML editable.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{images/diseno-detallado/CU20-app.png}
+\caption{CU20: vista de implementación (clases y componentes principales).}
+\label{fig:dd-cu20-app}
+\end{figure}
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.98\linewidth,height=0.78\textheight,keepaspectratio]{images/diseno-detallado/CU20-modelo.png}
+\caption{CU20: vista de persistencia (modelos Prisma).}
+\label{fig:dd-cu20-modelo}
+\end{figure}
+\clearpage
+
+\par\bigskip\noindent\textbf{b) Explicación de clases, atributos, métodos y componentes}\par\nobreak
+
+\par\medskip\noindent\textbf{Componentes principales y responsabilidades}\par\nobreak
+
+\begin{itemize}
+\item
+  \texttt{ProtocolosIndexPage} (archivo \texttt{protocolos/\allowbreak{}index.\allowbreak{}vue}) --- Componente Vue SFC, página Nuxt. Lista de protocolos (todos para el personal; los dirigidos para los demás). Fuente: \texttt{apps/\allowbreak{}web/\allowbreak{}app/\allowbreak{}pages/\allowbreak{}protocolos/\allowbreak{}index.\allowbreak{}vue:\allowbreak{}1-44}.
+\item
+  \texttt{ProtocoloDetailPage} (archivo \texttt{protocolos/{[}id{]}.\allowbreak{}vue}) --- Componente Vue SFC, página Nuxt. Detalle y acciones del personal, los jefes, los sinodales y los directores. Fuente: \texttt{apps/\allowbreak{}web/\allowbreak{}app/\allowbreak{}pages/\allowbreak{}protocolos/{[}id{]}.\allowbreak{}vue:\allowbreak{}1-279}.
+\item
+  \texttt{ProtocoloInfo} --- Componente Vue SFC. Presentación del protocolo. Fuente: \texttt{apps/\allowbreak{}web/\allowbreak{}app/\allowbreak{}components/\allowbreak{}ProtocoloInfo.\allowbreak{}vue:\allowbreak{}1-126}.
+\item
+  \texttt{ProtocolosController} --- \textbf{Clase TS} (\texttt{@Controller("protocolos")}). 36 endpoints del dominio. Fuente: \texttt{apps/\allowbreak{}backend/\allowbreak{}src/\allowbreak{}domain/\allowbreak{}protocolo/\allowbreak{}protocolos.\allowbreak{}controller.\allowbreak{}ts:\allowbreak{}82-510}.
+\item
+  \texttt{ProtocoloReviewService} --- \textbf{Clase TS} (\texttt{@Injectable}). Revisión de formato. Fuente: \texttt{apps/\allowbreak{}backend/\allowbreak{}src/\allowbreak{}domain/\allowbreak{}protocolo/\allowbreak{}protocolo.\allowbreak{}review.\allowbreak{}service.\allowbreak{}ts:\allowbreak{}18-138}.
+\item
+  \texttt{ProtocoloService} --- \textbf{Clase TS} (\texttt{@Injectable}). Protocolos (ver CU17). Fuente: \texttt{protocolo.\allowbreak{}service.\allowbreak{}ts:\allowbreak{}107-947}.
+\item
+  \texttt{Protocolo} --- Modelo de Prisma. Protocolo de TT. Fuente: \texttt{apps/\allowbreak{}backend/\allowbreak{}prisma/\allowbreak{}schema.\allowbreak{}prisma:\allowbreak{}427-465}.
+\item
+  \texttt{approveFormatRequestSchema}, \texttt{rejectFormatRequestSchema}, \texttt{protocoloListQuerySchema}, \texttt{publicIdSchema} --- Esquemas Zod de petición. Validan las entradas de la revisión. Fuente: \texttt{packages/\allowbreak{}contracts/\allowbreak{}src/\allowbreak{}protocolos.\allowbreak{}ts:\allowbreak{}271}, \texttt{272}, \texttt{273}, \texttt{64-67}.
+\item
+  \texttt{protocoloDetailSchema}, \texttt{protocoloSummaryListSchema}, \texttt{invitationIssuedSchema} --- Esquemas Zod de respuesta. Contratos de salida. Fuente: \texttt{protocolos.\allowbreak{}ts:\allowbreak{}182-219}, \texttt{223-232}; \texttt{invitations.\allowbreak{}ts:\allowbreak{}17-25}.
+\end{itemize}
+
+\par\medskip\noindent\textbf{Atributos y operaciones}\par\nobreak
+
+\par\medskip\noindent\textbf{\texorpdfstring{\texttt{ProtocolosController} (clase)}{ProtocolosController (clase)}}\par\nobreak
+
+\textbf{Atributos usados por el CU20} (\texttt{:\allowbreak{}85-90}, \texttt{private readonly}, inyectados): \texttt{protocolos: ProtocoloService} y \texttt{review: ProtocoloReviewService}. Los atributos \texttt{sinodales} y \texttt{evaluacion} no se usan.
+
+\textbf{Métodos del CU20} (públicos implícitos):
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{list} --- \textbf{Ruta:} \texttt{GET /\allowbreak{}protocolos}; \textbf{Roles:} \texttt{PERSONAL\_\allowbreak{}CATT}; \textbf{Parámetros:} \texttt{query: unknown}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProtocoloSummaryList\textgreater{}\allowbreak{}}; \textbf{Validación:} \texttt{protocoloListQuerySchema.\allowbreak{}parse}; \textbf{Delegación:} \texttt{protocolos.\allowbreak{}list(state)}; Fuente: \texttt{:\allowbreak{}92-98}.
+\item
+  \texttt{detail} --- \textbf{Ruta:} \texttt{GET /\allowbreak{}protocolos/:\allowbreak{}id}; \textbf{Roles:} (sin \texttt{@Roles}; la restricción está en \texttt{canSee}); \textbf{Parámetros:} \texttt{id: string} (\texttt{ParseUUIDPipe}), \texttt{me: AuthContext}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProtocoloDetail\textgreater{}\allowbreak{}}; \textbf{Validación:} UUID; \textbf{Delegación:} \texttt{asHttp(protocolos.\allowbreak{}get)}; Fuente: \texttt{:\allowbreak{}175-183}.
+\item
+  \texttt{approveExterno} --- \textbf{Ruta:} \texttt{POST /\allowbreak{}protocolos/:\allowbreak{}id/\allowbreak{}externos/:\allowbreak{}position/\allowbreak{}approve}; \textbf{Roles:} \texttt{PERSONAL\_\allowbreak{}CATT}; \textbf{Parámetros:} \texttt{id} (UUID), \texttt{position: number} (\texttt{ParseIntPipe}), \texttt{me}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}InvitationIssued\textgreater{}\allowbreak{}}; \textbf{Validación:} UUID, entero; \textbf{Delegación:} \texttt{asHttp(identityAsHttp(review.\allowbreak{}approveExterno))}; Fuente: \texttt{:\allowbreak{}282-303}.
+\item
+  \texttt{approveFormat} --- \textbf{Ruta:} \texttt{POST /\allowbreak{}protocolos/:\allowbreak{}id/\allowbreak{}format/\allowbreak{}approve}; \textbf{Roles:} \texttt{PERSONAL\_\allowbreak{}CATT}; \textbf{Parámetros:} \texttt{id}, \texttt{body: unknown}, \texttt{me}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProtocoloDetail\textgreater{}\allowbreak{}}; \textbf{Validación:} \texttt{approveFormatRequestSchema.\allowbreak{}parse}; \textbf{Delegación:} \texttt{asHttp(review.\allowbreak{}approveFormat)} \ensuremath{\rightarrow} \texttt{get}; Fuente: \texttt{:\allowbreak{}325-336}.
+\item
+  \texttt{rejectFormat} --- \textbf{Ruta:} \texttt{POST /\allowbreak{}protocolos/:\allowbreak{}id/\allowbreak{}format/\allowbreak{}reject}; \textbf{Roles:} \texttt{PERSONAL\_\allowbreak{}CATT}; \textbf{Parámetros:} \texttt{id}, \texttt{body: unknown}, \texttt{me}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}ProtocoloDetail\textgreater{}\allowbreak{}}; \textbf{Validación:} \texttt{rejectFormatRequestSchema.\allowbreak{}parse}; \textbf{Delegación:} \texttt{asHttp(review.\allowbreak{}rejectFormat)} \ensuremath{\rightarrow} \texttt{get}; Fuente: \texttt{:\allowbreak{}338-349}.
+\end{itemize}
+
+\par\medskip\noindent\textbf{\texorpdfstring{\texttt{ProtocoloReviewService} (clase)}{ProtocoloReviewService (clase)}}\par\nobreak
+
+\textbf{Atributos} (constructor \texttt{:\allowbreak{}20-26}, todos \texttt{private readonly}, inyectados):
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{prisma} --- \textbf{Tipo:} \texttt{PrismaService}; \textbf{Uso:} \textbf{Declarado pero no usado} en el cuerpo de la clase (todas las consultas van por \texttt{tx}).
+\item
+  \texttt{protocolos} --- \textbf{Tipo:} \texttt{ProtocoloService}; \textbf{Uso:} \texttt{transact}, \texttt{event}, \texttt{record}, \texttt{assertSolicitudFree}.
+\item
+  \texttt{identity} --- \textbf{Tipo:} \texttt{IdentityService}; \textbf{Uso:} \texttt{createDirectorExternoIn}.
+\item
+  \texttt{invitations} --- \textbf{Tipo:} \texttt{InvitationService}; \textbf{Uso:} \texttt{issue}.
+\item
+  \texttt{propuestas} --- \textbf{Tipo:} \texttt{PropuestaService}; \textbf{Uso:} \texttt{closeImplemented}, \texttt{announceClosed}.
+\end{itemize}
+
+\textbf{Métodos}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{approveExterno} --- \textbf{Visibilidad:} public; \textbf{Parámetros:} \texttt{actorId: string}, \texttt{id: string}, \texttt{position: number}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}IssuedInvitation\textgreater{}\allowbreak{}}; Convertir una solicitud en director externo con usuario y emitir su enlace; \textbf{Validaciones \ensuremath{\rightarrow} error (HTTP):} \texttt{not\_\allowbreak{}found} (404), \texttt{not\_\allowbreak{}format\_\allowbreak{}check} (409), \texttt{request\_\allowbreak{}not\_\allowbreak{}found} (404), \texttt{cedula\_\allowbreak{}registered} (409), \texttt{email\_\allowbreak{}taken} (409); errores de \texttt{IdentityError} mediante \texttt{identityAsHttp}; Fuente: \texttt{:\allowbreak{}29-70}.
+\item
+  \texttt{approveFormat} --- \textbf{Visibilidad:} public; \textbf{Parámetros:} \texttt{actorId: string}, \texttt{id: string}, \texttt{publicId: string}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}}; Aprobar y pasar a \texttt{ACADEMY\_\allowbreak{}APPROVED}; \textbf{Validaciones \ensuremath{\rightarrow} error (HTTP):} \texttt{not\_\allowbreak{}found}, \texttt{not\_\allowbreak{}format\_\allowbreak{}check} (409), \texttt{requests\_\allowbreak{}pending} (409), \texttt{public\_\allowbreak{}id\_\allowbreak{}taken} (409, también por \texttt{P2002}); Fuente: \texttt{:\allowbreak{}72-108}.
+\item
+  \texttt{rejectFormat} --- \textbf{Visibilidad:} public; \textbf{Parámetros:} \texttt{actorId: string}, \texttt{id: string}, \texttt{reason: string}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}}; Devolver a \texttt{DRAFT} con el motivo; \textbf{Validaciones \ensuremath{\rightarrow} error (HTTP):} \texttt{not\_\allowbreak{}found}, \texttt{not\_\allowbreak{}format\_\allowbreak{}check}; Fuente: \texttt{:\allowbreak{}110-129}.
+\item
+  \texttt{lockInCheck} --- \textbf{Visibilidad:} private; \textbf{Parámetros:} \texttt{tx: Prisma.\allowbreak{}TransactionClient}, \texttt{id: string}; \textbf{Retorno:} \texttt{Promise\textless{}\allowbreak{}Protocolo\textgreater{}\allowbreak{}} (inferido); Bloquear la fila y exigir \texttt{FORMAT\_\allowbreak{}CHECK}; \textbf{Validaciones \ensuremath{\rightarrow} error (HTTP):} \texttt{not\_\allowbreak{}found}, \texttt{not\_\allowbreak{}format\_\allowbreak{}check}; Fuente: \texttt{:\allowbreak{}131-137}.
+\end{itemize}
+
+Función de módulo: \texttt{rethrowClash(error: unknown): never} (\texttt{:\allowbreak{}140-148}).
+
+\par\medskip\noindent\textbf{\texorpdfstring{\texttt{ProtocoloService} (métodos usados por el CU20)}{ProtocoloService (métodos usados por el CU20)}}\par\nobreak
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{list} --- \textbf{Visibilidad:} public; \textbf{Firma:} \texttt{(state?: ProtocoloState): Promise\textless{}\allowbreak{}ProtocoloSummaryList\textgreater{}\allowbreak{}}; \textbf{Uso en CU20:} Lista y filtro; Fuente: \texttt{:\allowbreak{}213-222}.
+\item
+  \texttt{get} --- \textbf{Visibilidad:} public; \textbf{Firma:} \texttt{(id: string, viewer: Viewer): Promise\textless{}\allowbreak{}ProtocoloDetail\textgreater{}\allowbreak{}}; \textbf{Uso en CU20:} Detalle; Fuente: \texttt{:\allowbreak{}180-191}.
+\item
+  \texttt{suggestPublicId} --- \textbf{Visibilidad:} public; \textbf{Firma:} \texttt{(year: number \textbar{}\allowbreak{} undefined): Promise\textless{}\allowbreak{}string \textbar{}\allowbreak{} null\textgreater{}\allowbreak{}}; \textbf{Uso en CU20:} Sugerencia de \texttt{publicId}; Fuente: \texttt{:\allowbreak{}326-335}.
+\item
+  \texttt{transact\textless{}\allowbreak{}T\textgreater{}\allowbreak{}} --- \textbf{Visibilidad:} public; \textbf{Firma:} \texttt{(fn: (tx) =\textgreater{}\allowbreak{} Promise\textless{}\allowbreak{}T\textgreater{}\allowbreak{}): Promise\textless{}\allowbreak{}T\textgreater{}\allowbreak{}}; \textbf{Uso en CU20:} Transacción de la revisión; Fuente: \texttt{:\allowbreak{}877-879}.
+\item
+  \texttt{event} --- \textbf{Visibilidad:} public; \textbf{Firma:} \texttt{(tx, protocoloId, actorId, kind, from?, to?, reason?, extra?)}; \textbf{Uso en CU20:} Línea de tiempo y notificación; Fuente: \texttt{:\allowbreak{}901-915}.
+\item
+  \texttt{record} --- \textbf{Visibilidad:} public; \textbf{Firma:} \texttt{(tx, actorId, action, protocoloId, metadata)}; \textbf{Uso en CU20:} Auditoría; Fuente: \texttt{:\allowbreak{}918-932}.
+\item
+  \texttt{assertSolicitudFree} --- \textbf{Visibilidad:} public; \textbf{Firma:} \texttt{(tx, d: SolicitudInput): Promise\textless{}\allowbreak{}void\textgreater{}\allowbreak{}}; \textbf{Uso en CU20:} Validar al aprobar un externo; Fuente: \texttt{:\allowbreak{}807-818}.
+\item
+  \texttt{tracksFor}, \texttt{jefeAcademiaId} --- \textbf{Visibilidad:} private; \textbf{Uso en CU20:} Dentro de \texttt{list} y \texttt{get}; Fuente: \texttt{:\allowbreak{}194-203}.
+\end{itemize}
+
+\par\medskip\noindent\textbf{Elementos que no son clases}\par\nobreak
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Esquemas Zod}:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{protocoloListQuerySchema = \{ state?: enum(PROTOCOLO\_\allowbreak{}STATES) \}} (\texttt{:\allowbreak{}273});
+  \item
+    \texttt{approveFormatRequestSchema = \{ publicId: publicIdSchema \}} con \texttt{publicIdSchema = /\^{}\textbackslash{}d\{4\}-{[}A-Z{]}\textbackslash{}d\{3\}\$/} (\texttt{:\allowbreak{}271}, \texttt{64-67});
+  \item
+    \texttt{rejectFormatRequestSchema = \{ reason: string.\allowbreak{}trim().\allowbreak{}min(1).\allowbreak{}max(2000) \}} (\texttt{:\allowbreak{}272});
+  \item
+    \texttt{invitationIssuedSchema = \{ userId, invitationId, token, link, expiresAt \}} (\texttt{invitations.\allowbreak{}ts:\allowbreak{}17-25}).
+  \end{itemize}
+\item
+  \textbf{\texttt{canSee(p, viewer, jefeOf)}}: devuelve \texttt{true} si \texttt{viewer.\allowbreak{}type === "PERSONAL\_\allowbreak{}CATT"}. En los demás casos comprueba si es integrante, director, sinodal, voluntario, jefe de academia, titular o seguimiento (\texttt{protocolo.\allowbreak{}service.\allowbreak{}ts:\allowbreak{}967-982}).
+\item
+  \textbf{\texttt{ProtocolosIndexPage}}: \texttt{isStaff} (computed), \texttt{state} (ref string), \texttt{data}, \texttt{refresh} y \texttt{useLive} (\texttt{index.\allowbreak{}vue:\allowbreak{}7-21}).
+\item
+  \textbf{\texttt{ProtocoloDetailPage}}, elementos del CU20:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{protocolo} y \texttt{refresh} (\texttt{:\allowbreak{}17-19});
+  \item
+    \texttt{reviewing} (computed, \texttt{:\allowbreak{}20-22});
+  \item
+    \texttt{publicId} (ref con \texttt{watchEffect}, \texttt{:\allowbreak{}79-84});
+  \item
+    \texttt{reason} (\texttt{:\allowbreak{}85}), \texttt{issued} (\texttt{:\allowbreak{}86});
+  \item
+    \texttt{approveExterno(position: number)} (\texttt{:\allowbreak{}88-98}), \texttt{approveFormat()} (\texttt{:\allowbreak{}99-107}), \texttt{rejectFormat()} (\texttt{:\allowbreak{}108-119});
+  \item
+    plantilla \texttt{:\allowbreak{}179-208}.
+  \end{itemize}
+
+  Otros elementos pertenecen a otros CU: \texttt{selecting}, \texttt{setAcademia}, \texttt{slotAction}, \texttt{evaluate}, \texttt{sendDictamen}, \texttt{replaceDirector}, \ldots.
+\item
+  \textbf{\texttt{ProtocoloInfo}}: prop \texttt{protocolo: ProtocoloDetail}; \texttt{apiBase}; \texttt{fullName} (\texttt{ProtocoloInfo.\allowbreak{}vue:\allowbreak{}4-7}).
+\end{itemize}
+
+\par\medskip\noindent\textbf{Modelos de Prisma (atributos afectados)}\par\nobreak
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{Protocolo} --- \textbf{Atributos afectados en el CU20:} \texttt{state} (\texttt{FORMAT\_\allowbreak{}CHECK} \ensuremath{\rightarrow} \texttt{ACADEMY\_\allowbreak{}APPROVED} o \texttt{DRAFT}), \texttt{publicId} (único; se asigna al aprobar), \texttt{periodoId} y \texttt{submittedAt} (se limpian al rechazar), \texttt{propuestaId} (se lee); Fuente: \texttt{schema.\allowbreak{}prisma:\allowbreak{}427-465}.
+\item
+  \texttt{ProtocoloDirector} --- \textbf{Atributos afectados en el CU20:} \texttt{externoId} (se asigna al aprobar un externo); Fuente: \texttt{:\allowbreak{}501-518}.
+\item
+  \texttt{SolicitudDirectorExterno} --- \textbf{Atributos afectados en el CU20:} Se elimina al aprobar; se cuenta en \texttt{approveFormat}; Fuente: \texttt{:\allowbreak{}282-301}.
+\item
+  \texttt{DirectorExterno}, \texttt{User} --- \textbf{Atributos afectados en el CU20:} Se crean en \texttt{createDirectorExternoIn}; Fuente: \texttt{:\allowbreak{}263-278}, \texttt{128-}.
+\item
+  \texttt{ProtocoloEvento} --- \textbf{Atributos afectados en el CU20:} \texttt{kind} (\texttt{externo\_\allowbreak{}approved}, \texttt{format\_\allowbreak{}approved}, \texttt{format\_\allowbreak{}rejected}), \texttt{fromState}, \texttt{toState}, \texttt{reason} (las observaciones); Fuente: \texttt{:\allowbreak{}520-536}.
+\item
+  \texttt{PropuestaProfesor} --- \textbf{Atributos afectados en el CU20:} \texttt{state = CLOSED} (mediante \texttt{closeImplemented}); Fuente: \texttt{:\allowbreak{}734-752}; \texttt{propuesta.\allowbreak{}service.\allowbreak{}ts:\allowbreak{}499-518}.
+\end{itemize}
+
+\par\medskip\noindent\textbf{Componentes auxiliares}\par\nobreak
+\begin{itemize}
+\item \texttt{IdentityService.createDirectorExternoIn(tx, actor, input)} devuelve una promesa de \texttt{User}; crea el usuario y perfil de director externo dentro de la transacción. Fuente: \texttt{identity.service.ts:45, 138-}.
+\item \texttt{InvitationService.issue(actor, userId, purpose)} devuelve una promesa de \texttt{IssuedInvitation}; emite el enlace de activación después de confirmar la creación de la cuenta. Fuente: \texttt{invitation.service.ts:35-60}.
+\item \texttt{PropuestaService.closeImplemented(tx, propuestaId, actorId)} devuelve una lista de identificadores de conversación; \texttt{announceClosed(conversationIds)} notifica el cierre. Fuente: \texttt{propuesta.service.ts:499-523}.
+\item \texttt{ProtocoloService} conserva los seis atributos inyectados descritos en CU17; el CU20 utiliza sus utilidades públicas de consulta, transacción, validación, eventos y auditoría. \texttt{PrismaService} se describe en CU13.
+\item La consulta de adjuntos usa \texttt{ArchivosController.download} y \texttt{ArchivoService.download}; los mecanismos de autorización y eventos se describen en los casos anteriores.
+\end{itemize}
+
+\par\bigskip\noindent\textbf{c) Nivel de cohesión y acoplamiento}\par\nobreak
+
+\textbf{\texttt{ProtocoloReviewService}.} Cohesión: Alta, funcional. Acoplamiento: Alto entre dominios y hacia Prisma; medio hacia servicio hermano. Los tres métodos públicos y \texttt{lockInCheck} cumplen una finalidad de revisión de formato. Cuatro dependencias se utilizan; \texttt{prisma} está declarado pero no se utiliza directamente. Comparte \texttt{TransactionClient} con identity y propuestas, consulta tablas mediante \texttt{tx} e interpreta errores Prisma. \texttt{InvitationService.\allowbreak{}issue} ocurre después de la transacción.
+
+\textbf{\texttt{ProtocolosController}.} Cohesión: Alta funcional en el CU; lógica en la clase completa. Acoplamiento: Bajo a medio de datos/estructura. Cinco endpoints utilizan dos servicios, con validación de UUID, parámetros y esquemas donde corresponde. Construye la respuesta de invitación al externo.
+
+\textbf{\texttt{ProtocoloService}.} Cohesión: Media en la clase completa; funcional para cada utilidad. Acoplamiento: Medio a alto, de estructura y temporal. Proporciona consulta, visibilidad, sugerencia de identificador, transacción y auditoría. El servicio de revisión depende de esas interfaces y del orden transaccional.
+
+\textbf{\texttt{IdentityService}, \texttt{InvitationService}, \texttt{PropuestaService}.} Cohesión: Funcional en los métodos usados; clases completas no evaluadas. Acoplamiento: Medio a alto en la interacción. Creación de cuenta, emisión de enlace y cierre de propuesta tienen objetivos definidos. Compartir la transacción y estructuras de identidad/propuesta eleva la dependencia entre módulos.
+
+\textbf{\texttt{ProtocoloInfo} y página de detalle.} Cohesión: Alta funcional en \texttt{ProtocoloInfo}; media lógica en la página. Acoplamiento: Medio, de estructura. La presentación reutiliza \texttt{ProtocoloDetail}. La página concentra la revisión y otros procesos, seleccionados por estado.
+
+\par\medskip\noindent\textbf{Limitaciones y diferencias con el caso de uso académico}\par\nobreak
+
+El estado \texttt{ACADEMY\_\allowbreak{}APPROVED} se asigna por el personal y no por una academia en este flujo. No existe búsqueda textual ni bandeja exclusiva de recibidos; solo filtro por estado. Las observaciones son texto libre, no una lista estructurada. No se comprobó la entrega efectiva del enlace ni de notificaciones.
+
+Las rutas y números de línea se refieren al análisis técnico de este caso de uso, que acompaña la entrega.
+
+\endgroup
