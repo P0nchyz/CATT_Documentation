@@ -1,0 +1,79 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{shapes.multipart,arrows.meta,positioning,calc}
+\begin{document}
+\begin{tikzpicture}[
+ cls/.style={rectangle split, rectangle split parts=2, draw=black, thick, fill=#1!10, align=left, inner sep=3pt, minimum width=3.9cm, text width=3.7cm, font=\scriptsize, rectangle split part fill={#1!30, #1!10}},
+ stub/.style={rectangle, draw=black!70, thick, fill=black!8, align=center, inner sep=4pt, minimum width=3.9cm, text width=3.7cm, font=\scriptsize\bfseries},
+ rel/.style={thick},
+ mult/.style={font=\scriptsize, inner sep=1.5pt},
+ lab/.style={font=\scriptsize\itshape, fill=white, inner sep=1.2pt, align=center}
+]
+\node[draw=black,thick,fill=orange!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (CalendarEvent) at (0.0,0.0) {Actividad del calendario};
+\node[draw=black,thick,fill=orange!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (Periodo) at (5.4,0.0) {Periodo escolar};
+\node[draw=black,thick,fill=orange!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (Grupo) at (10.8,0.0) {Grupo};
+\node[draw=black,thick,fill=orange!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (Ejecucion) at (16.2,0.0) {Ejecución};
+\node[draw=black,thick,fill=orange!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (Intento) at (21.6,0.0) {Intento};
+\node[draw=black,thick,fill=blue!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (ProfesorB) at (13.5,-2.28) {Profesor};
+\node[draw=black,thick,fill=blue!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (AlumnoB) at (21.6,-2.85) {Alumno};
+\node[draw=black,thick,fill=green!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (Protocolo) at (5.4,-3.8) {Protocolo};
+\node[draw=black,thick,fill=green!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (ProtocoloMiembro) at (0.0,-3.32) {Integrante de protocolo};
+\node[draw=black,thick,fill=blue!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (Alumno) at (0.0,-6.17) {Alumno};
+\node[draw=black,thick,fill=green!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (Consulta) at (0.0,-11.4) {Solicitud de uso de propuesta};
+\node[draw=black,thick,fill=green!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (PropuestaProfesor) at (3.6,-9.03) {Propuesta de protocolo};
+\node[draw=black,thick,fill=green!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (ProtocoloDictamen) at (10.8,-4.27) {Dictamen de protocolo};
+\node[draw=black,thick,fill=green!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (ProtocoloDirector) at (10.8,-6.65) {Dirección de protocolo};
+\node[draw=black,thick,fill=blue!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (DirectorExterno) at (16.2,-6.65) {Director externo};
+\node[draw=black,thick,fill=blue!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (Profesor) at (17.1,-9.97) {Profesor};
+\node[draw=black,thick,fill=green!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (SinodalSlot) at (9.0,-10.92) {Lugar de sinodal};
+\node[draw=black,thick,fill=green!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (SinodalEvaluacion) at (13.05,-13.3) {Evaluación de protocolo};
+\node[draw=black,thick,fill=orange!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (Academia) at (21.6,-9.03) {Academia};
+\node[draw=black,thick,fill=orange!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (AcademiaMiembro) at (21.6,-11.88) {Integrante de academia};
+\node[draw=black,thick,fill=yellow!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (CanalItem) at (16.2,-4.18) {Publicación del canal};
+\node[draw=black,thick,fill=yellow!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (CanalTarea) at (21.6,-5.13) {Tarea del canal};
+\node[draw=black,thick,fill=yellow!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (CanalReunion) at (21.6,-6.46) {Reunión del canal};
+\node[draw=black,thick,fill=blue!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (User) at (0.0,-14.72) {Usuario};
+\node[draw=black,thick,fill=blue!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (Account) at (0.0,-17.29) {Cuenta de usuario};
+\node[draw=black,thick,fill=yellow!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (Aviso) at (6.3,-17.1) {Aviso};
+\node[draw=black,thick,fill=yellow!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (Message) at (12.6,-17.1) {Mensaje};
+\node[draw=black,thick,fill=yellow!15,minimum width=4.3cm,text width=4.1cm,align=center,inner sep=4pt,font=\small\bfseries] (Conversation) at (18.45,-17.1) {Conversación};
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (Periodo) -- (CalendarEvent);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Periodo) -- (Protocolo);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Periodo) -- (Grupo);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Grupo) -- (Ejecucion);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Protocolo) -- (Ejecucion);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (Ejecucion) -- (Intento);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (AlumnoB) -- (Intento);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (ProfesorB) -- (Grupo);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (ProfesorB) -- (Ejecucion);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (Protocolo) -- (ProtocoloMiembro);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Alumno) -- (ProtocoloMiembro);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (Alumno) -- (Consulta);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (PropuestaProfesor) -- (Consulta);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (PropuestaProfesor) -- (Protocolo);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (Protocolo) -- (ProtocoloDictamen);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (Protocolo) -- (ProtocoloDirector);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (DirectorExterno) -- (ProtocoloDirector);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Profesor) -- (ProtocoloDirector);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (Protocolo) -- (SinodalSlot);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (SinodalSlot) -- (SinodalEvaluacion);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Profesor) -- (SinodalSlot);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Profesor) -- (SinodalEvaluacion);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Profesor) -- (PropuestaProfesor);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (Academia) -- (AcademiaMiembro);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (Profesor) -- (AcademiaMiembro);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Profesor) -- (Academia);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Ejecucion) -- (CanalItem);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (CanalItem) -- (CanalTarea);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (CanalItem) -- (CanalReunion);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (User) -- (Account);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (User) to[out=180,in=180,looseness=1.6] (Alumno);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (User) -- (Profesor);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (User) -- (Aviso);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (User) -- (Message);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (Conversation) -- (Message);
+\end{tikzpicture}
+\end{document}

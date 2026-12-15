@@ -1,0 +1,154 @@
+% Apartado 3.7.2: Diseño de la arquitectura (descripción y explicación).
+% Se inserta como sección del capítulo de Diseño del sistema, antes del Diseño detallado.
+% No incluye preámbulo. Usa longtable y los colores de la plantilla CDT.
+\begingroup
+\ifdefined\shorthandoff\shorthandoff{"}\fi
+\setlength{\emergencystretch}{3em}
+\sloppy
+Este apartado describe la arquitectura del sistema CATT: sus elementos, la responsabilidad de cada uno y la forma en que se comunican. La descripción corresponde al despliegue definido con Docker Compose.
+
+El sistema es un monolito modular con tres procesos desplegables: \texttt{web} (aplicación Nuxt), \texttt{api} (NestJS, con las reglas de negocio) y \texttt{worker} (cola de notificaciones push). Los datos, las sesiones y la cola de trabajos residen en PostgreSQL; los archivos, en un almacén compatible con S3.
+
+\subsection{Descripción de cada elemento de la arquitectura}
+\label{sec:arqElementos}
+
+Para cada elemento se indica su tipo y tecnología, lo que hace y lo que no hace, las interfaces que expone o consume y los elementos con los que se comunica (y el protocolo).
+
+\par\medskip\noindent\textbf{Cliente y punto de entrada}\par\nobreak
+
+{\footnotesize
+\begin{longtable}{|>{\raggedright\arraybackslash}p{.24\textwidth}|>{\raggedright\arraybackslash}p{.38\textwidth}|>{\raggedright\arraybackslash}p{.30\textwidth}|}
+\hline
+{\cellcolor{colorAgua}Elemento y tipo} & {\cellcolor{colorAgua}Responsabilidad} & {\cellcolor{colorAgua}Interfaces y comunicación}\\ \hline
+\endhead
+\textbf{Navegador del usuario}\newline\emph{Nodo (cliente). Navegador web.} & Ejecuta la aplicación Nuxt hidratada y el Service Worker. No contiene reglas de negocio. & Consume HTTP(S), WebSocket y Web Push. Se comunica con \texttt{proxy} (HTTP :8080, WebSocket). \\ \hline
+\textbf{proxy}\newline\emph{Nodo. Caddy 2.} & Punto de entrada único: enruta \texttt{/\allowbreak{}api/\allowbreak{}*} (y el \emph{upgrade} de WebSocket) a \texttt{api} y el resto a \texttt{web}. No autentica ni transforma datos (solo comprime con zstd y gzip). & Expone HTTP :80 (publicado en :8080). Se comunica con \texttt{api:3000} y \texttt{web:3000} (HTTP). \\ \hline
+\textbf{web}\newline\emph{Nodo (contenedor). Nuxt 4, Vue 3, Tailwind 4.} & Renderiza páginas en servidor (SSR) y sirve el cliente. No define rutas propias de servidor ni accede a la base de datos. & Expone HTTP :3000; consume \texttt{REST JSON /\allowbreak{}api}. Se comunica con \texttt{api:3000} (HTTP, \texttt{NUXT\_API\_INTERNAL\_BASE}). \\ \hline
+\textbf{pages}\newline\emph{Componente (presentación). Vue SFC, enrutamiento por archivos.} & Pantallas por ruta (alumno, profesor, administración, canal, protocolos, avisos) con el control de acceso declarado por \texttt{definePageMeta}. No llama a \texttt{\$fetch} directamente: usa \texttt{composables}. & Consume \texttt{composables} y \texttt{components} (llamadas locales). \\ \hline
+\textbf{components}\newline\emph{Componente (presentación). Vue SFC.} & Piezas de interfaz reutilizables (\texttt{ui/\allowbreak{}Ui*.\allowbreak{}vue}, \texttt{AvisoPost.\allowbreak{}vue}, \texttt{CanalMeeting.\allowbreak{}vue}). No accede a datos por sí mismo. & Expone componentes Vue. \\ \hline
+\textbf{composables}\newline\emph{Componente (acceso a la API y estado de cliente). Nuxt composables, \texttt{\$fetch}, WebSocket nativo.} & \texttt{useApi} (cliente tipado sobre \texttt{\$fetch}: token CSRF, normalización de errores y gancho ante 401), \texttt{useAuth}, \texttt{useRealtime} (un WebSocket por pestaña), \texttt{useLive} y \texttt{usePush}. No define reglas de negocio. & Consume \texttt{REST JSON /\allowbreak{}api} y \texttt{WebSocket /\allowbreak{}api/\allowbreak{}ws}. Se comunica con \texttt{api} (HTTP, WebSocket); usa tipos de \texttt{contracts} en compilación. \\ \hline
+\textbf{auth.global}\newline\emph{Componente (middleware de ruta). Nuxt route middleware.} & Redirige según la sesión, el tipo de usuario y la cuenta restringida. La autorización real la repite la API (\texttt{AuthGuard}). & Consume \texttt{useAuth}. \\ \hline
+\textbf{sw.js}\newline\emph{Componente (Service Worker). Service Worker API.} & Muestra la notificación push recibida y abre la URL indicada (solo del mismo origen). No consulta la API. & Consume \texttt{Web Push (VAPID)}; recibe la entrega de los servicios Web Push. \\ \hline
+\end{longtable}
+}
+
+\par\medskip\noindent\textbf{Aplicación API}\par\nobreak
+
+{\footnotesize
+\begin{longtable}{|>{\raggedright\arraybackslash}p{.24\textwidth}|>{\raggedright\arraybackslash}p{.38\textwidth}|>{\raggedright\arraybackslash}p{.30\textwidth}|}
+\hline
+{\cellcolor{colorAgua}Elemento y tipo} & {\cellcolor{colorAgua}Responsabilidad} & {\cellcolor{colorAgua}Interfaces y comunicación}\\ \hline
+\endhead
+\textbf{api}\newline\emph{Nodo (contenedor). NestJS 12, Node 24, Express.} & Proceso HTTP y WebSocket que concentra las reglas de negocio, la persistencia, los archivos y los escáneres programados. No renderiza HTML. & Expone \texttt{REST JSON /\allowbreak{}api} (prefijo global \texttt{api}) y \texttt{WebSocket /\allowbreak{}api/\allowbreak{}ws}. Se comunica con \texttt{postgres} (TCP) y \texttt{seaweedfs} (HTTP S3). \\ \hline
+\textbf{CsrfGuard}\newline\emph{Componente (guard global). \texttt{csrf-csrf}, \texttt{APP\_GUARD}.} & Exige el token CSRF en los métodos no seguros. No identifica al usuario. & Consume la cabecera \texttt{x-csrf-token}. \\ \hline
+\textbf{AuthGuard}\newline\emph{Componente (guard global). NestJS guard, Prisma.} & Deniega por defecto: valida sesión, expiración absoluta, estado de cuenta y rol (\texttt{@Roles}), releyendo la cuenta en cada petición. & Consume la cookie de sesión y usa \texttt{PrismaService} (hacia \texttt{postgres}). \\ \hline
+\textbf{domain}\newline\emph{Capa (15 módulos NestJS). NestJS, Zod, Prisma.} & Un módulo por capacidad: \texttt{academia}, \texttt{admin}, \texttt{archivo}, \texttt{auth}, \texttt{aviso}, \texttt{calendar}, \texttt{canal}, \texttt{identity}, \texttt{messaging}, \texttt{notification}, \texttt{profile}, \texttt{propuesta}, \texttt{protocolo}, \texttt{registration} y \texttt{seguimiento}. Cada uno tiene un controlador delgado (valida con Zod y delega) y un servicio (reglas, Prisma, eventos y auditoría). No importa la aplicación; solo se entra a un módulo por su punto de entrada público. & Expone \texttt{REST JSON /\allowbreak{}api}; consume \texttt{PrismaService}, \texttt{AuditService}, \texttt{StorageService}, \texttt{DomainEvents} y \texttt{SchedulerService}. Se comunica con \texttt{postgres}, con \texttt{seaweedfs} (vía \texttt{shared}) y con otros módulos de \texttt{domain} (inyección). \\ \hline
+\textbf{DomainEvents}\newline\emph{Componente (bus en proceso). TypeScript.} & Publicación y suscripción síncronas en memoria; \texttt{transaction} y \texttt{queue} publican los eventos solo tras confirmar la transacción. No persiste ni reintenta. & Expone \texttt{emit}, \texttt{on}, \texttt{transaction} y \texttt{queue}. Llama a \texttt{NotificationService} y \texttt{RealtimeGateway} (llamada a función). \\ \hline
+\textbf{NotificationService}\newline\emph{Componente (en \texttt{domain/\allowbreak{}notification}). NestJS, Prisma.} & Convierte eventos en filas \texttt{Notification} según las reglas que registra cada dominio, deduplica y agrupa, y anuncia por WebSocket y push. No importa otros dominios. & Consume \texttt{DomainEvents} y \texttt{BossService}; expone \texttt{NotificationRegistry}. Se comunica con \texttt{postgres}. \\ \hline
+\textbf{RealtimeGateway}\newline\emph{Componente (WebSocket). \texttt{ws}.} & Un WebSocket autenticado por pestaña; solo empuja eventos de una lista blanca y registra la presencia. No recibe comandos de negocio (el envío y el historial usan HTTP). Instancia única. & Expone \texttt{WebSocket /\allowbreak{}api/\allowbreak{}ws}. Se comunica con el navegador (WebSocket) y con \texttt{DomainEvents} (local). \\ \hline
+\textbf{SchedulerService}\newline\emph{Componente. pg-boss.} & Registra escáneres con cron (zona horaria institucional) y los ejecuta al recibir el job \texttt{scheduler.\allowbreak{}run}. & Consume \texttt{BossService}. \\ \hline
+\textbf{AuditService}\newline\emph{Componente. Prisma, \texttt{pg\_advisory\_xact\_lock}.} & Bitácora de solo adición, encadenada por hash y escrita dentro de la transacción de quien la invoca. & Expone \texttt{record} y \texttt{verify}. Se comunica con \texttt{postgres}. \\ \hline
+\textbf{StorageService}\newline\emph{Componente. AWS SDK v3.} & Cliente S3 y verificación de salud del \emph{bucket}. No decide permisos (los aplica \texttt{domain/\allowbreak{}archivo}). & Consume \texttt{S3 API}. Se comunica con \texttt{seaweedfs} (HTTP). \\ \hline
+\textbf{BossService}\newline\emph{Componente (usado por \texttt{api} y por \texttt{worker}). pg-boss 12.} & Encola (\texttt{send}) y registra los \emph{workers} de pg-boss. Con el rol \texttt{api} no ejecuta mantenimiento ni cron; con el rol \texttt{worker} los habilita. & Expone las colas \texttt{notification.\allowbreak{}push} y \texttt{scheduler.\allowbreak{}run}. Se comunica con \texttt{postgres} (esquema \texttt{pgboss}). \\ \hline
+\textbf{PrismaService}\newline\emph{Componente (acceso a datos). Prisma 7 y \texttt{@prisma/\allowbreak{}adapter-pg}.} & Único acceso ORM a PostgreSQL; modelo de unas 58 entidades. & Consume \texttt{SQL (pg)}. Se comunica con \texttt{postgres}. \\ \hline
+\end{longtable}
+}
+
+\par\medskip\noindent\textbf{Proceso worker y soporte}\par\nobreak
+
+{\footnotesize
+\begin{longtable}{|>{\raggedright\arraybackslash}p{.24\textwidth}|>{\raggedright\arraybackslash}p{.38\textwidth}|>{\raggedright\arraybackslash}p{.30\textwidth}|}
+\hline
+{\cellcolor{colorAgua}Elemento y tipo} & {\cellcolor{colorAgua}Responsabilidad} & {\cellcolor{colorAgua}Interfaces y comunicación}\\ \hline
+\endhead
+\textbf{worker}\newline\emph{Nodo (contenedor). NestJS (contexto de aplicación).} & Proceso sin HTTP que consume la cola de pushes y ejecuta el mantenimiento y el cron de pg-boss. No ejecuta reglas de dominio. & Consume \texttt{SQL (pg)} y \texttt{Web Push (VAPID)}. Se comunica con \texttt{postgres} y con los servicios Web Push. \\ \hline
+\textbf{PushWorker}\newline\emph{Componente. NestJS, pg-boss.} & Toma un job \texttt{notification.\allowbreak{}push}, carga la suscripción y la notificación y envía; borra las suscripciones caducadas y reintenta ante fallos temporales. & Consume la cola \texttt{notification.\allowbreak{}push}. Se comunica con \texttt{BossService}, \texttt{PushSender} y \texttt{postgres}. \\ \hline
+\textbf{PushSender}\newline\emph{Componente. \texttt{web-push}.} & Firma (VAPID) y envía el mensaje al servicio push del navegador. & Consume \texttt{Web Push (VAPID)}. Se comunica con los servicios Web Push (HTTPS). \\ \hline
+\textbf{migrate}\newline\emph{Nodo (contenedor de una sola ejecución). Prisma Migrate.} & Aplica las migraciones antes de iniciar \texttt{api}. & Se comunica con \texttt{postgres} (TCP 5432). \\ \hline
+\textbf{contracts}\newline\emph{Componente (paquete compartido). Zod, TypeScript.} & Esquemas Zod, tipos de cada petición y respuesta y constantes (\texttt{CSRF\_HEADER}, \texttt{SOCKET\_PATH}). Es un contrato en tiempo de compilación; no se ejecuta como servicio. & Expone módulos TypeScript a \texttt{web} y a \texttt{api} (dependencia de compilación). \\ \hline
+\end{longtable}
+}
+
+\par\medskip\noindent\textbf{Almacenes y sistemas externos}\par\nobreak
+
+{\footnotesize
+\begin{longtable}{|>{\raggedright\arraybackslash}p{.24\textwidth}|>{\raggedright\arraybackslash}p{.38\textwidth}|>{\raggedright\arraybackslash}p{.30\textwidth}|}
+\hline
+{\cellcolor{colorAgua}Elemento y tipo} & {\cellcolor{colorAgua}Responsabilidad} & {\cellcolor{colorAgua}Interfaces y comunicación}\\ \hline
+\endhead
+\textbf{postgres}\newline\emph{Nodo (almacén). PostgreSQL 18.} & Datos de negocio, sesiones (tabla \texttt{session}) y cola de trabajos (esquema \texttt{pgboss}). & Expone \texttt{SQL (pg)} a \texttt{api}, \texttt{worker} y \texttt{migrate} (TCP 5432). \\ \hline
+\textbf{seaweedfs}\newline\emph{Nodo (almacén de archivos). SeaweedFS 4.40.} & Almacena PDFs e imágenes; puede sustituirse por cualquier almacén compatible con S3. & Expone \texttt{S3 API} a \texttt{api} (HTTP :8333). \\ \hline
+\textbf{Servicios Web Push}\newline\emph{Sistema externo. Web Push (RFC 8030).} & Entregan la notificación al navegador (FCM, Mozilla, Apple, Windows); están fuera del control del sistema. & Expone \texttt{Web Push (VAPID)}; recibe del \texttt{worker} (HTTPS) y entrega a \texttt{sw.\allowbreak{}js}. \\ \hline
+\end{longtable}
+}
+
+\par\bigskip\noindent\textbf{Conectores principales}\par\nobreak
+
+\begin{enumerate}
+\item \textbf{Navegador \ensuremath{\rightarrow} \texttt{proxy} \ensuremath{\rightarrow} \texttt{web} / \texttt{api} (HTTP).} Páginas HTML (SSR) y JSON bajo \texttt{/\allowbreak{}api}, con la cookie de sesión \texttt{catt.\allowbreak{}sid} (\texttt{\_\_Host-catt.\allowbreak{}sid} si hay HTTPS), \texttt{SameSite=Strict} y la cabecera \texttt{x-csrf-token} en las escrituras.
+\item \textbf{\texttt{web} (SSR) \ensuremath{\rightarrow} \texttt{api} (HTTP interno).} \texttt{useApi} reenvía la cookie del visitante a \texttt{NUXT\_API\_INTERNAL\_BASE} y devuelve al navegador el \texttt{Set-Cookie} de la API.
+\item \textbf{Navegador \ensuremath{\leftrightarrow} \texttt{api} (WebSocket \texttt{/\allowbreak{}api/\allowbreak{}ws}).} Solo en sentido servidor-cliente, con eventos JSON (\texttt{message.\allowbreak{}*}, \texttt{notification.\allowbreak{}*}, \texttt{data.\allowbreak{}changed}); el cliente solo envía \texttt{\{type:"presence",active\}}.
+\item \textbf{\texttt{api} \ensuremath{\rightarrow} \texttt{postgres} (SQL).} Prisma (adaptador \texttt{pg}) para los datos, \texttt{pg.\allowbreak{}Pool} de \texttt{SessionRuntime} para las sesiones y \texttt{pg-boss} para las colas.
+\item \textbf{\texttt{api} \ensuremath{\rightarrow} \texttt{seaweedfs} (HTTP S3).} \texttt{PutObject}, \texttt{GetObject} y \texttt{DeleteObject} mediante el AWS SDK.
+\item \textbf{\texttt{api} \ensuremath{\rightarrow} \texttt{worker} (cola pg-boss \texttt{notification.\allowbreak{}push}).} Carga \texttt{\{subscriptionId, notificationId\}} validada con Zod; tres reintentos con \emph{backoff} y cola de mensajes muertos.
+\item \textbf{\texttt{api} \ensuremath{\leftrightarrow} \texttt{worker} (cola \texttt{scheduler.\allowbreak{}run}).} El \texttt{worker} dispara el cron; el job \texttt{\{name\}} lo ejecuta el \texttt{SchedulerService} del \texttt{api}.
+\item \textbf{\texttt{worker} \ensuremath{\rightarrow} servicios Web Push (HTTPS).} Mensaje cifrado \texttt{\{id,title,body,url\}} firmado con claves VAPID.
+\item \textbf{Servicios Web Push \ensuremath{\rightarrow} \texttt{sw.\allowbreak{}js} (push).} Entrega al navegador; \texttt{sw.\allowbreak{}js} muestra la notificación.
+\item \textbf{Dominio \ensuremath{\rightarrow} \texttt{DomainEvents} \ensuremath{\rightarrow} listeners (llamada en proceso).} Objeto \texttt{DomainEvent \{type, recipients, actorId, data\}} emitido tras confirmar la transacción.
+\item \textbf{\texttt{web} y \texttt{api} \ensuremath{\leftarrow} \texttt{contracts} (compilación).} Esquemas Zod compartidos; no hay llamada en ejecución.
+\item \textbf{\texttt{migrate} \ensuremath{\rightarrow} \texttt{postgres} (SQL).} Migraciones SQL secuenciales ejecutadas antes de \texttt{api}.
+\end{enumerate}
+
+\subsection{Explicación de la arquitectura}
+\label{sec:arqExplicacion}
+
+\par\medskip\noindent\textbf{Estilo arquitectónico}\par\nobreak
+
+El sistema es una arquitectura cliente-servidor en tres procesos desplegables sobre un \textbf{monolito modular por capas}, con un componente interno orientado a eventos. Lo sustentan los siguientes elementos:
+
+\begin{itemize}
+\item Una base de código única (monorepo pnpm) con tres paquetes: la aplicación \texttt{web}, la aplicación \texttt{backend} y el paquete compartido \texttt{contracts}.
+\item Un único \texttt{AppModule} que importa los 15 módulos de \texttt{domain} y los módulos transversales de \texttt{shared}: una sola base de código y una sola base de datos, no microservicios.
+\item La regla de ESLint \texttt{boundaries}, que impone \texttt{domain \ensuremath{\rightarrow} shared \ensuremath{\rightarrow} infraestructura}, prohíbe que \texttt{shared} importe \texttt{domain} y obliga a entrar a un módulo solo por su punto de entrada público.
+\item Dentro de cada módulo, un controlador delgado llama a un servicio y este a Prisma (por ejemplo, \texttt{ProtocolosController} y \texttt{ProtocoloService}).
+\item Un bus en proceso (\texttt{DomainEvents}) y una cola pg-boss para el trabajo asíncrono.
+\end{itemize}
+
+La presentación es una aplicación Nuxt separada que consume la API REST sobre HTTP y JSON y no tiene lógica de negocio propia.
+
+\par\medskip\noindent\textbf{Recorrido de un caso de uso: el alumno envía el protocolo a revisión de formato}\par\nobreak
+
+Este recorrido corresponde al envío del borrador descrito en el caso de uso de la sección~\ref{sec:dd-cu17}, y muestra cómo colaboran los elementos de la tabla anterior.
+
+\begin{enumerate}
+\item En el navegador, la página \texttt{protocolo} invoca \texttt{useApi()}; \texttt{auth.\allowbreak{}global} ya validó el acceso. En las peticiones \texttt{POST} el cliente de \texttt{useApi} adjunta \texttt{x-csrf-token}, que obtiene de \texttt{/\allowbreak{}api/\allowbreak{}csrf} si falta.
+\item La petición entra por \texttt{proxy} (ruta \texttt{/\allowbreak{}api/\allowbreak{}*}) hacia \texttt{api}. La configuración de la aplicación aplica el prefijo \texttt{api}, \texttt{helmet}, \texttt{cookie-parser} y el \emph{middleware} de sesión de \texttt{SessionRuntime} (tabla \texttt{session} de PostgreSQL).
+\item Los guards globales \texttt{CsrfGuard} y \texttt{AuthGuard} revisan la petición (\texttt{@Roles("ALUMNO")} en \texttt{ProtocolosController.\allowbreak{}submit}, \texttt{POST /\allowbreak{}protocolos/\allowbreak{}:id/\allowbreak{}submit}).
+\item El controlador delega con \texttt{asHttp(() =\textgreater{} this.\allowbreak{}protocolos.\allowbreak{}submit(me.\allowbreak{}userId, id))}.
+\item \texttt{ProtocoloService.\allowbreak{}submit} abre una transacción, bloquea la fila (\texttt{lockDraft}), consulta a \texttt{CalendarService.\allowbreak{}submissionContext()} si la ventana de registro está abierta, valida invitaciones, descripción, formato PDF y directores, y cambia el estado de \texttt{DRAFT} a \texttt{FORMAT\_CHECK}.
+\item En la misma transacción registra el evento de historial y la entrada de auditoría encadenada (\texttt{AuditService.\allowbreak{}record}), y encola el \texttt{DomainEvent} \texttt{protocolo.\allowbreak{}submitted} mediante \texttt{DomainEvents.\allowbreak{}queue}.
+\item Tras confirmar la transacción, \texttt{DomainEvents} entrega el evento a \texttt{NotificationService}. Su regla de notificación del dominio de protocolos crea una fila \texttt{Notification} para el personal de la CATT, emite \texttt{notification.\allowbreak{}created} y, si el destinatario no tiene una pestaña activa (\texttt{RealtimeGateway.\allowbreak{}isViewing}), \texttt{PushService.\allowbreak{}announce} encola un job en pg-boss.
+\item Un \emph{listener} del propio \texttt{ProtocoloService} reemite \texttt{data.\allowbreak{}changed} para la audiencia del protocolo; \texttt{RealtimeGateway} lo empuja por WebSocket a las pestañas abiertas, que recargan mediante \texttt{useLive}. El \texttt{worker} (\texttt{PushWorker}) toma el job y \texttt{PushSender} lo envía al servicio Web Push, que lo entrega a \texttt{sw.\allowbreak{}js}.
+\item La respuesta HTTP regresa el \texttt{ProtocoloDetail} al navegador, validado contra los esquemas de \texttt{contracts}.
+\end{enumerate}
+
+\par\medskip\noindent\textbf{Decisiones de diseño}\par\nobreak
+
+\begin{itemize}
+\item \textbf{Separación de responsabilidades:} los controladores son delgados y validan con Zod manualmente (\texttt{schema.\allowbreak{}parse}; no hay \texttt{ValidationPipe} global); los servicios contienen las reglas. Los errores de dominio los traduce a HTTP un filtro global de excepciones.
+\item \textbf{Persistencia:} un único almacén relacional con Prisma; las escrituras van en transacción, con bloqueo de fila y auditoría en la misma transacción. PostgreSQL también almacena las sesiones y la cola (pg-boss), por lo que no se despliega Redis ni un \emph{broker}. Los archivos van a un almacén S3 y la base de datos guarda sus metadatos (\texttt{domain/\allowbreak{}archivo}).
+\item \textbf{Seguridad:} cookie de sesión \texttt{httpOnly} y \texttt{SameSite=Strict}, CSRF por token, denegación por defecto (\texttt{AuthGuard} global, \texttt{@Public()} para las excepciones), contraseñas con \texttt{argon2}, captcha ALTCHA, limitador de intentos de inicio de sesión, comprobación de origen en el WebSocket y lista blanca de \emph{hosts} para los endpoints push.
+\item \textbf{Configuración:} las variables de entorno se validan al arrancar con un esquema Zod; los servicios de Compose comparten el bloque \texttt{x-backend-env}.
+\item \textbf{Tiempo:} la fecha de negocio se obtiene solo de \texttt{ClockService}, un reloj que se puede mover con \texttt{DEMO\_CLOCK}.
+\item \textbf{Extensión por registro:} los dominios registran reglas de notificación y escáneres en sus constructores, sin que \texttt{notification} o \texttt{shared} importen dominios.
+\item \textbf{Un código, tres roles:} el mismo código genera tres ejecutables (\texttt{api}, \texttt{worker} y una interfaz de línea de comandos para administración), cada uno con un grafo de módulos distinto.
+\item \textbf{Instancia única del \texttt{api}:} las sesiones se guardan en PostgreSQL, pero el WebSocket y los escáneres exigen una única instancia de \texttt{api}; por ello esta arquitectura no admite escalar \texttt{api} horizontalmente.
+\item \textbf{Dependencia entre \texttt{worker} y \texttt{api}:} el cron lo dispara el \texttt{worker}, pero los escáneres los ejecuta el \texttt{api}; sin un \texttt{worker} activo no hay ejecución programada, aunque el \texttt{api} esté en funcionamiento.
+\end{itemize}
+
+\par\medskip\noindent\textbf{Organización de la comunicación y sentido de las dependencias}\par\nobreak
+
+Las dependencias van de la presentación hacia la API (\texttt{pages \ensuremath{\rightarrow} composables \ensuremath{\rightarrow} api}). Dentro de la API van de los controladores hacia los servicios, y de estos hacia \texttt{shared} y \texttt{PrismaService}. Entre dominios hay dependencias dirigidas por importación de módulo, por ejemplo \texttt{seguimiento \ensuremath{\rightarrow} protocolo \ensuremath{\rightarrow} propuesta} y \texttt{protocolo \ensuremath{\rightarrow} calendar, archivo, notification, profile, identity}; no hay ciclos entre módulos ni uso de \texttt{forwardRef}.
+
+La comunicación hacia atrás, de la infraestructura al dominio, nunca es una importación: se hace por eventos (\texttt{DomainEvents}), por reglas registradas (\texttt{NotificationRegistry}, \texttt{SchedulerService.\allowbreak{}register}) o por colas (pg-boss). \texttt{api} y \texttt{worker} no se invocan entre sí: solo comparten PostgreSQL y las definiciones de colas. \texttt{contracts} es la única dependencia compartida entre \texttt{web} y \texttt{api}, y lo es solo en compilación.
+\endgroup

@@ -1,0 +1,42 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{shapes.multipart,arrows.meta,positioning,calc}
+\begin{document}
+\begin{tikzpicture}[
+ cls/.style={rectangle split, rectangle split parts=2, draw=black, thick, fill=#1!10, align=left, inner sep=3pt, minimum width=3.9cm, text width=3.7cm, font=\scriptsize, rectangle split part fill={#1!30, #1!10}},
+ stub/.style={rectangle, draw=black!70, thick, fill=black!8, align=center, inner sep=4pt, minimum width=3.9cm, text width=3.7cm, font=\scriptsize\bfseries},
+ rel/.style={thick},
+ mult/.style={font=\scriptsize, inner sep=1.5pt},
+ lab/.style={font=\scriptsize\itshape, fill=white, inner sep=1.2pt, align=center}
+]
+\node[cls=yellow] (CanalReunion) at (-9.2,6.24) {\centering\textbf{Reunión del canal}\nodepart{second}\textminus~Día : Fecha\\\textminus~Hora : Cadena\\\textminus~Lugar o enlace : Cadena\\\textminus~Roles invitados : Lista de enumeración};
+\node[cls=yellow] (CanalAsistencia) at (-3.04,6.24) {\centering\textbf{Asistencia a reunión}\nodepart{second}\textminus~Asistencia : Enumeración [0..1]\\\textminus~Confirmación : Booleano [0..1]\\\textminus~Fecha de registro : Fecha y hora};
+\node[cls=yellow] (CanalTarea) at (3.04,6.24) {\centering\textbf{Tarea del canal}\nodepart{second}\textminus~Fecha de entrega : Fecha [0..1]\\\textminus~Puntos máximos : Entero [0..1]};
+\node[cls=yellow] (CanalCriterio) at (9.2,6.24) {\centering\textbf{Criterio de rúbrica}\nodepart{second}\textminus~Posición : Entero\\\textminus~Título : Cadena\\\textminus~Puntos máximos : Entero};
+\node[stub] (Ejecucion) at (-9.2,0.0) {Ejecución};
+\node[cls=yellow] (CanalItem) at (-3.04,0.0) {\centering\textbf{Publicación del canal}\nodepart{second}\textminus~Tipo de publicación : Enumeración\\\textminus~Rol del autor : Enumeración\\\textminus~Título : Cadena\\\textminus~Contenido : Cadena\\\textminus~Roles con visibilidad : Lista de enumeración\\\textminus~Fecha de edición : Fecha y hora [0..1]};
+\node[cls=yellow] (CanalEntrega) at (3.04,0.0) {\centering\textbf{Entrega de tarea}\nodepart{second}\textminus~Texto : Cadena\\\textminus~Fecha de entrega : Fecha y hora\\\textminus~Día de entrega : Fecha};
+\node[cls=yellow] (CanalCalificacionCriterio) at (9.2,0.0) {\centering\textbf{Calificación por criterio}\nodepart{second}\textminus~Puntos : Entero};
+\node[cls=yellow] (CanalComentario) at (-9.2,-6.24) {\centering\textbf{Comentario del canal}\nodepart{second}\textminus~Texto : Cadena\\\textminus~Fecha de edición : Fecha y hora [0..1]};
+\node[stub] (User) at (-3.04,-6.24) {Usuario};
+\node[cls=yellow] (CanalCalificacion) at (3.04,-6.24) {\centering\textbf{Calificación de tarea}\nodepart{second}\textminus~Puntos : Entero\\\textminus~Comentario : Cadena\\\textminus~Fecha de calificación : Fecha y hora};
+\node[stub] (Alumno) at (9.2,-6.24) {Alumno};
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Ejecucion) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (CanalItem);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (CanalItem) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..1}  (CanalReunion);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (CanalItem) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (CanalAsistencia);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (CanalItem) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..1}  (CanalTarea);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (CanalTarea) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (CanalCriterio);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (CanalItem) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..1}  (CanalEntrega);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (CanalItem) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (CanalComentario);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (CanalItem) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (CanalCalificacion);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (CanalCriterio) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (CanalCalificacionCriterio);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (CanalCalificacion) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (CanalCalificacionCriterio);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Alumno) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (CanalCalificacion);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (User) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*} node[lab,midway]{autor} (CanalItem);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (User) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*} node[lab,midway]{autor} (CanalComentario);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (User) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*} node[lab,midway]{califica} (CanalCalificacion);
+\end{tikzpicture}
+\end{document}

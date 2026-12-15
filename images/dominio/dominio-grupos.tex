@@ -1,0 +1,32 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{shapes.multipart,arrows.meta,positioning,calc}
+\begin{document}
+\begin{tikzpicture}[
+ cls/.style={rectangle split, rectangle split parts=2, draw=black, thick, fill=#1!10, align=left, inner sep=3pt, minimum width=3.9cm, text width=3.7cm, font=\scriptsize, rectangle split part fill={#1!30, #1!10}},
+ stub/.style={rectangle, draw=black!70, thick, fill=black!8, align=center, inner sep=4pt, minimum width=3.9cm, text width=3.7cm, font=\scriptsize\bfseries},
+ rel/.style={thick},
+ mult/.style={font=\scriptsize, inner sep=1.5pt},
+ lab/.style={font=\scriptsize\itshape, fill=white, inner sep=1.2pt, align=center}
+]
+\node[stub] (Periodo) at (-7.36,4.68) {Periodo escolar};
+\node[cls=orange] (Grupo) at (-7.36,0.0) {\centering\textbf{Grupo}\nodepart{second}\textminus~Código : Cadena\\\textminus~Etapa : Enumeración\\\textminus~Fecha de inicio : Fecha\\\textminus~Fecha de término : Fecha\\\textminus~Estado : Enumeración};
+\node[stub] (Profesor) at (-3.68,-5.46) {Profesor};
+\node[stub] (Protocolo) at (0.0,4.68) {Protocolo};
+\node[cls=orange] (Ejecucion) at (0.0,0.0) {\centering\textbf{Ejecución}\nodepart{second}\textminus~Etapa : Enumeración\\\textminus~Estado : Enumeración\\\textminus~Fecha de asignación : Fecha y hora\\\textminus~Fecha de inicio : Fecha y hora [0..1]\\\textminus~Fecha de finalización : Fecha y hora [0..1]};
+\node[cls=orange] (Intento) at (7.36,0.0) {\centering\textbf{Intento}\nodepart{second}\textminus~Calificación de seguimiento : Entero [0..1]\\\textminus~Calificación de presentación : Entero [0..1]\\\textminus~Calificación final : Entero [0..1]\\\textminus~Aprobado : Booleano [0..1]};
+\node[stub] (Alumno) at (7.36,-5.46) {Alumno};
+\node[stub] (CanalItem) at (7.36,4.68) {Publicación del canal};
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Periodo) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (Grupo);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Profesor) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*} node[lab,midway]{titular} (Grupo);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Grupo) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (Ejecucion);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Protocolo) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (Ejecucion);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Profesor) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*} node[lab,midway]{seguimiento} (Ejecucion);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (Ejecucion) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{1..*}  (Intento);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Alumno) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (Intento);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (Ejecucion) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (CanalItem);
+\end{tikzpicture}
+\end{document}

@@ -5,7 +5,7 @@
 \ifdefined\shorthandoff\shorthandoff{"}\fi
 \setlength{\emergencystretch}{3em}
 \sloppy
-Este apartado documenta la implementación disponible del sistema CATT a partir de las extracciones técnicas del commit \texttt{f5fcf75} (rama \texttt{dev}). El análisis es estático: no se ejecutaron pruebas ni se modificó el código. Se distingue entre clases TypeScript, componentes funcionales Vue, contratos Zod, funciones y modelos Prisma. Los nombres de páginas usados en los diagramas son alias descriptivos de sus archivos, no declaraciones de clase. Las firmas inferidas se indican como tales.
+Este apartado documenta la implementación disponible del sistema CATT. Se distingue entre clases TypeScript, componentes funcionales Vue, contratos Zod, funciones y modelos Prisma. Los nombres de páginas usados en los diagramas son alias descriptivos de sus archivos, no declaraciones de clase. Las firmas inferidas se indican como tales.
 
 En las figuras, el signo + denota visibilidad pública y el signo - denota visibilidad privada de las clases; en Vue se representan enlaces y funciones locales sin atribuirles visibilidad de clase. Las líneas discontinuas indican dependencias, las continuas asociaciones y los rombos negros composición. Las figuras muestran dos vistas complementarias de cada diagrama: implementación y persistencia. Las asociaciones entre objetos inyectados, dependencias de uso, generalización y composición se interpretan según UML. Las composiciones de persistencia se proponen donde el ciclo de vida de la parte depende del protocolo, no solo por la existencia de una FK. Las colecciones de Prisma admiten \texttt{0..*}; el servicio crea un borrador con un integrante y limita los directores a dos, reglas que no equivalen a multiplicidades impuestas por el esquema.
 
@@ -319,6 +319,7 @@ Las rutas y números de línea se refieren al análisis técnico de este caso de
 
 \clearpage
 \subsection{CU17 --- Registrar protocolo}
+\label{sec:dd-cu17}
 
 \textbf{Actor principal:} Alumno.
 

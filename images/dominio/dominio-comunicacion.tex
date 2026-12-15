@@ -1,0 +1,30 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{shapes.multipart,arrows.meta,positioning,calc}
+\begin{document}
+\begin{tikzpicture}[
+ cls/.style={rectangle split, rectangle split parts=2, draw=black, thick, fill=#1!10, align=left, inner sep=3pt, minimum width=3.9cm, text width=3.7cm, font=\scriptsize, rectangle split part fill={#1!30, #1!10}},
+ stub/.style={rectangle, draw=black!70, thick, fill=black!8, align=center, inner sep=4pt, minimum width=3.9cm, text width=3.7cm, font=\scriptsize\bfseries},
+ rel/.style={thick},
+ mult/.style={font=\scriptsize, inner sep=1.5pt},
+ lab/.style={font=\scriptsize\itshape, fill=white, inner sep=1.2pt, align=center}
+]
+\node[stub] (User) at (0.0,0.0) {Usuario};
+\node[cls=yellow] (Conversation) at (-7.36,4.68) {\centering\textbf{Conversación}\nodepart{second}\textminus~Tipo de conversación : Enumeración\\\textminus~Estado : Enumeración\\\textminus~Tipo de origen : Cadena\\\textminus~Identificador de origen : Id\\\textminus~Fecha de cierre : Fecha y hora [0..1]};
+\node[cls=yellow] (ConversationParticipant) at (-7.36,-1.56) {\centering\textbf{Participante de conversación}\nodepart{second}\textminus~Última lectura : Fecha y hora};
+\node[cls=yellow] (Message) at (0.0,4.68) {\centering\textbf{Mensaje}\nodepart{second}\textminus~Texto : Cadena\\\textminus~Fecha de edición : Fecha y hora [0..1]};
+\node[cls=yellow] (MessageAttachment) at (7.36,4.68) {\centering\textbf{Adjunto de mensaje}\nodepart{second}\ };
+\node[cls=yellow] (Aviso) at (7.36,-1.56) {\centering\textbf{Aviso}\nodepart{second}\textminus~Título : Cadena\\\textminus~Contenido : Cadena\\\textminus~Audiencia : Lista de enumeración\\\textminus~Fijado : Booleano\\\textminus~Fecha de vencimiento : Fecha [0..1]\\\textminus~Fecha de edición : Fecha y hora [0..1]};
+\node[cls=yellow] (AvisoArchivo) at (7.36,-6.24) {\centering\textbf{Archivo de aviso}\nodepart{second}\ };
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (Conversation) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (ConversationParticipant);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (User) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (ConversationParticipant);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (Conversation) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (Message);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (User) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*} node[lab,midway]{autor} (Message);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (Message) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (MessageAttachment);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-] (User) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*} node[lab,midway]{publica} (Aviso);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (Aviso) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (AvisoArchivo);
+\end{tikzpicture}
+\end{document}
