@@ -453,13 +453,77 @@
 
 \cdtInstrucciones{En esta sección describa todas las entidades del negocio y sus relaciones.}
 
-El modelo del dominio del problema se muestra en la figura~\ref{fig:modeloDeDominio}, a continuación se describen cada una de las entidades y sus relaciones.
+El modelo del dominio del problema se presenta primero como una vista general (figura~\ref{fig:dominioGeneral}) que muestra solo los nombres de las entidades más relevantes y sus relaciones principales, y después dividido por módulos en las figuras~\ref{fig:dominioUsuarios} a~\ref{fig:dominioArchivos}, que incluyen los atributos. Los atributos mostrados son los del diccionario de datos. Las llaves foráneas y los campos de auditoría se representan mediante las relaciones y se omiten como atributos. Los rombos negros indican composición y los blancos agregación; las cajas grises son entidades definidas en otra figura. Las entidades y sus relaciones se describen a continuación.
 
 \begin{figure}[htpb!]
 	\begin{center}
-		\includegraphics[angle=90,width=.95\textwidth]{images/modeloDelDominioDelProblema}
-		\caption{Modelo del dominio del problema}
-		\label{fig:modeloDeDominio}
+		\includegraphics[width=.85\textheight,height=.95\textwidth,keepaspectratio,angle=90]{images/dominio/dominio-general.pdf}
+		\caption{Modelo del dominio del problema: vista general (azul: usuarios y perfiles; naranja: organización académica y grupos; verde: protocolos y evaluación; amarillo: canal y comunicación). Se omiten los archivos adjuntos, los datos de contacto, las notificaciones, las invitaciones, los eventos y formatos anteriores de los protocolos, los criterios de las tareas, la asistencia a reuniones, la comunicación entre participantes y las relaciones de los usuarios con el canal, entre otras entidades de detalle.}
+		\label{fig:dominioGeneral}
+	\end{center}
+\end{figure}
+
+\begin{figure}[htpb!]
+	\begin{center}
+		\includegraphics[width=.85\textheight,height=.95\textwidth,keepaspectratio,angle=90]{images/dominio/dominio-usuarios.pdf}
+		\caption{Modelo del dominio del problema: Usuarios y cuentas. Los perfiles de alumno, profesor y director externo dependen de su usuario. La imagen de perfil y los demás archivos se detallan en la figura~\ref{fig:dominioArchivos}.}
+		\label{fig:dominioUsuarios}
+	\end{center}
+\end{figure}
+
+\begin{figure}[htpb!]
+	\begin{center}
+		\includegraphics[width=.85\textheight,height=.95\textwidth,keepaspectratio,angle=90]{images/dominio/dominio-academico.pdf}
+		\caption{Modelo del dominio del problema: Organización académica y propuestas de profesores.}
+		\label{fig:dominioAcademico}
+	\end{center}
+\end{figure}
+
+\begin{figure}[htpb!]
+	\begin{center}
+		\includegraphics[width=.85\textheight,height=.95\textwidth,keepaspectratio,angle=90]{images/dominio/dominio-protocolos.pdf}
+		\caption{Modelo del dominio del problema: Protocolos, integrantes y directores.}
+		\label{fig:dominioProtocolos}
+	\end{center}
+\end{figure}
+
+\begin{figure}[htpb!]
+	\begin{center}
+		\includegraphics[width=.85\textheight,height=.95\textwidth,keepaspectratio,angle=90]{images/dominio/dominio-evaluacion.pdf}
+		\caption{Modelo del dominio del problema: Evaluación de protocolos: sinodales, dictamen y formatos anteriores.}
+		\label{fig:dominioEvaluacion}
+	\end{center}
+\end{figure}
+
+\begin{figure}[htpb!]
+	\begin{center}
+		\includegraphics[width=.85\textheight,height=.95\textwidth,keepaspectratio,angle=90]{images/dominio/dominio-grupos.pdf}
+		\caption{Modelo del dominio del problema: Grupos y ejecuciones de Trabajo Terminal.}
+		\label{fig:dominioGrupos}
+	\end{center}
+\end{figure}
+
+\begin{figure}[htpb!]
+	\begin{center}
+		\includegraphics[width=.85\textheight,height=.95\textwidth,keepaspectratio,angle=90]{images/dominio/dominio-canal.pdf}
+		\caption{Modelo del dominio del problema: Canal de una ejecución: publicaciones, tareas, reuniones y calificaciones. Los usuarios autores y responsables se relacionan con las publicaciones, comentarios, entregas, asistencias y calificaciones; solo se muestran las relaciones principales.}
+		\label{fig:dominioCanal}
+	\end{center}
+\end{figure}
+
+\begin{figure}[htpb!]
+	\begin{center}
+		\includegraphics[width=.85\textheight,height=.95\textwidth,keepaspectratio,angle=90]{images/dominio/dominio-comunicacion.pdf}
+		\caption{Modelo del dominio del problema: Comunicación entre usuarios y avisos de la CATT.}
+		\label{fig:dominioComunicacion}
+	\end{center}
+\end{figure}
+
+\begin{figure}[htpb!]
+	\begin{center}
+		\includegraphics[width=.85\textheight,height=.95\textwidth,keepaspectratio,angle=90]{images/dominio/dominio-archivos.pdf}
+		\caption{Modelo del dominio del problema: Archivos adjuntos.}
+		\label{fig:dominioArchivos}
 	\end{center}
 \end{figure}
 

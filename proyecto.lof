@@ -5,41 +5,49 @@
 \contentsline {figure}{\numberline {2.2}{\ignorespaces Mapa de procesos de la Mueblería Qetzal S. A. de C. V.}}{8}{figure.2.2}%
 \contentsline {figure}{\numberline {2.3}{\ignorespaces Arquitectura del sistema.}}{11}{figure.2.3}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Modelo del dominio del problema}}{19}{figure.3.1}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces Máquina de estados de un Préstamo.}}{55}{figure.3.2}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces Mapa de procesos actual.}}{56}{figure.3.3}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces PROC-01 Proceso de Análisis de requerimientos}}{56}{figure.3.4}%
-\contentsline {figure}{\numberline {3.5}{\ignorespaces Mapa de procesos actualizado}}{57}{figure.3.5}%
-\contentsline {figure}{\numberline {3.6}{\ignorespaces PROCM-01 Nombre del proceso}}{58}{figure.3.6}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Modelo del dominio del problema: vista general (azul: usuarios y perfiles; naranja: organización académica y grupos; verde: protocolos y evaluación; amarillo: canal y comunicación). Se omiten los archivos adjuntos, los datos de contacto, las notificaciones, las invitaciones, los eventos y formatos anteriores de los protocolos, los criterios de las tareas, la asistencia a reuniones, la comunicación entre participantes y las relaciones de los usuarios con el canal, entre otras entidades de detalle.}}{19}{figure.3.1}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Modelo del dominio del problema: Usuarios y cuentas. Los perfiles de alumno, profesor y director externo dependen de su usuario. La imagen de perfil y los demás archivos se detallan en la figura~\ref {fig:dominioArchivos}.}}{20}{figure.3.2}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Modelo del dominio del problema: Organización académica y propuestas de profesores.}}{21}{figure.3.3}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Modelo del dominio del problema: Protocolos, integrantes y directores.}}{22}{figure.3.4}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Modelo del dominio del problema: Evaluación de protocolos: sinodales, dictamen y formatos anteriores.}}{23}{figure.3.5}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Modelo del dominio del problema: Grupos y ejecuciones de Trabajo Terminal.}}{24}{figure.3.6}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Modelo del dominio del problema: Canal de una ejecución: publicaciones, tareas, reuniones y calificaciones. Los usuarios autores y responsables se relacionan con las publicaciones, comentarios, entregas, asistencias y calificaciones; solo se muestran las relaciones principales.}}{25}{figure.3.7}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Modelo del dominio del problema: Comunicación entre usuarios y avisos de la CATT.}}{26}{figure.3.8}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Modelo del dominio del problema: Archivos adjuntos.}}{27}{figure.3.9}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Máquina de estados de un Préstamo.}}{63}{figure.3.10}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Mapa de procesos actual.}}{64}{figure.3.11}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces PROC-01 Proceso de Análisis de requerimientos}}{64}{figure.3.12}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Mapa de procesos actualizado}}{65}{figure.3.13}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces PROCM-01 Nombre del proceso}}{66}{figure.3.14}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Diagrama de casos de uso del sistema.}}{59}{figure.4.1}%
-\contentsline {figure}{\numberline {4.2}{\ignorespaces Diagrama detallado del sistema.}}{60}{figure.4.2}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Diagrama de casos de uso del sistema.}}{67}{figure.4.1}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Diagrama detallado del sistema.}}{68}{figure.4.2}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {5.1}{\ignorespaces mapa}}{74}{figure.5.1}%
-\contentsline {figure}{\numberline {5.2}{\ignorespaces IU1~{}Pantalla de Control de Acceso.}}{76}{figure.5.2}%
-\contentsline {figure}{\numberline {5.3}{\ignorespaces IU2~{}Crear Cuenta Paciente}}{78}{figure.5.3}%
-\contentsline {figure}{\numberline {5.4}{\ignorespaces IU10~{}Registro de terapista.}}{79}{figure.5.4}%
-\contentsline {figure}{\numberline {5.5}{\ignorespaces IU12~{}Registro de terapeuta.}}{81}{figure.5.5}%
-\contentsline {figure}{\numberline {5.6}{\ignorespaces IU50~{}Registro de Consultorio.}}{82}{figure.5.6}%
-\contentsline {figure}{\numberline {5.7}{\ignorespaces IU50~{}Registro de Consultorio 2.}}{82}{figure.5.7}%
-\contentsline {figure}{\numberline {5.8}{\ignorespaces IU51~{}Registro de certificacion.}}{83}{figure.5.8}%
-\contentsline {figure}{\numberline {5.9}{\ignorespaces IU52~{}Registro de Titulo.}}{85}{figure.5.9}%
-\contentsline {figure}{\numberline {5.10}{\ignorespaces IU60~{}Crear Seguimiento.}}{93}{figure.5.10}%
-\contentsline {figure}{\numberline {5.11}{\ignorespaces IU61~{}Consultae Seguimiento.}}{94}{figure.5.11}%
-\contentsline {figure}{\numberline {5.12}{\ignorespaces IU53~{}Perfil Terapeuta - Parte 1.}}{95}{figure.5.12}%
-\contentsline {figure}{\numberline {5.13}{\ignorespaces IU53~{}Perfil Terapeuta - Parte 2.}}{96}{figure.5.13}%
-\contentsline {figure}{\numberline {5.14}{\ignorespaces IU11~{}Pantalla Principal del Profesionista.}}{97}{figure.5.14}%
-\contentsline {figure}{\numberline {5.15}{\ignorespaces IU53~{}Perfil Terapeuta - Parte 1.}}{98}{figure.5.15}%
-\contentsline {figure}{\numberline {5.16}{\ignorespaces IU53~{}Perfil Terapeuta - Parte 2.}}{99}{figure.5.16}%
-\contentsline {figure}{\numberline {5.17}{\ignorespaces IU120~{}Pantalla de Perfil del Usuario Activo.}}{100}{figure.5.17}%
-\contentsline {figure}{\numberline {5.18}{\ignorespaces IU130~{}Opciones del Menú de Inicio.}}{100}{figure.5.18}%
-\contentsline {figure}{\numberline {5.19}{\ignorespaces IU150~{}Opciones de Chat del Menú de Inicio.}}{101}{figure.5.19}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces mapa}}{82}{figure.5.1}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces IU1~{}Pantalla de Control de Acceso.}}{84}{figure.5.2}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces IU2~{}Crear Cuenta Paciente}}{86}{figure.5.3}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces IU10~{}Registro de terapista.}}{87}{figure.5.4}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces IU12~{}Registro de terapeuta.}}{89}{figure.5.5}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces IU50~{}Registro de Consultorio.}}{90}{figure.5.6}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces IU50~{}Registro de Consultorio 2.}}{90}{figure.5.7}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces IU51~{}Registro de certificacion.}}{91}{figure.5.8}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces IU52~{}Registro de Titulo.}}{93}{figure.5.9}%
+\contentsline {figure}{\numberline {5.10}{\ignorespaces IU60~{}Crear Seguimiento.}}{101}{figure.5.10}%
+\contentsline {figure}{\numberline {5.11}{\ignorespaces IU61~{}Consultae Seguimiento.}}{102}{figure.5.11}%
+\contentsline {figure}{\numberline {5.12}{\ignorespaces IU53~{}Perfil Terapeuta - Parte 1.}}{103}{figure.5.12}%
+\contentsline {figure}{\numberline {5.13}{\ignorespaces IU53~{}Perfil Terapeuta - Parte 2.}}{104}{figure.5.13}%
+\contentsline {figure}{\numberline {5.14}{\ignorespaces IU11~{}Pantalla Principal del Profesionista.}}{105}{figure.5.14}%
+\contentsline {figure}{\numberline {5.15}{\ignorespaces IU53~{}Perfil Terapeuta - Parte 1.}}{106}{figure.5.15}%
+\contentsline {figure}{\numberline {5.16}{\ignorespaces IU53~{}Perfil Terapeuta - Parte 2.}}{107}{figure.5.16}%
+\contentsline {figure}{\numberline {5.17}{\ignorespaces IU120~{}Pantalla de Perfil del Usuario Activo.}}{108}{figure.5.17}%
+\contentsline {figure}{\numberline {5.18}{\ignorespaces IU130~{}Opciones del Menú de Inicio.}}{108}{figure.5.18}%
+\contentsline {figure}{\numberline {5.19}{\ignorespaces IU150~{}Opciones de Chat del Menú de Inicio.}}{109}{figure.5.19}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {6.1}{\ignorespaces CU13: vista de implementación (clases y componentes principales).}}{105}{figure.6.1}%
-\contentsline {figure}{\numberline {6.2}{\ignorespaces CU13: vista de persistencia (modelos Prisma).}}{106}{figure.6.2}%
-\contentsline {figure}{\numberline {6.3}{\ignorespaces CU17: vista de implementación (clases y componentes principales).}}{113}{figure.6.3}%
-\contentsline {figure}{\numberline {6.4}{\ignorespaces CU17: vista de persistencia (modelos Prisma).}}{114}{figure.6.4}%
-\contentsline {figure}{\numberline {6.5}{\ignorespaces CU18: vista de implementación (clases y componentes principales).}}{123}{figure.6.5}%
-\contentsline {figure}{\numberline {6.6}{\ignorespaces CU18: vista de persistencia (modelos Prisma).}}{124}{figure.6.6}%
-\contentsline {figure}{\numberline {6.7}{\ignorespaces CU20: vista de implementación (clases y componentes principales).}}{130}{figure.6.7}%
-\contentsline {figure}{\numberline {6.8}{\ignorespaces CU20: vista de persistencia (modelos Prisma).}}{131}{figure.6.8}%
+\contentsline {figure}{\numberline {6.1}{\ignorespaces CU13: vista de implementación (clases y componentes principales).}}{113}{figure.6.1}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces CU13: vista de persistencia (modelos Prisma).}}{114}{figure.6.2}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces CU17: vista de implementación (clases y componentes principales).}}{121}{figure.6.3}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces CU17: vista de persistencia (modelos Prisma).}}{122}{figure.6.4}%
+\contentsline {figure}{\numberline {6.5}{\ignorespaces CU18: vista de implementación (clases y componentes principales).}}{131}{figure.6.5}%
+\contentsline {figure}{\numberline {6.6}{\ignorespaces CU18: vista de persistencia (modelos Prisma).}}{132}{figure.6.6}%
+\contentsline {figure}{\numberline {6.7}{\ignorespaces CU20: vista de implementación (clases y componentes principales).}}{138}{figure.6.7}%
+\contentsline {figure}{\numberline {6.8}{\ignorespaces CU20: vista de persistencia (modelos Prisma).}}{139}{figure.6.8}%

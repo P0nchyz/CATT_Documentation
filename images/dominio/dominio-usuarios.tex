@@ -1,0 +1,38 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{shapes.multipart,arrows.meta,positioning,calc}
+\begin{document}
+\begin{tikzpicture}[
+ cls/.style={rectangle split, rectangle split parts=2, draw=black, thick, fill=#1!10, align=left, inner sep=3pt, minimum width=3.9cm, text width=3.7cm, font=\scriptsize, rectangle split part fill={#1!30, #1!10}},
+ stub/.style={rectangle, draw=black!70, thick, fill=black!8, align=center, inner sep=4pt, minimum width=3.9cm, text width=3.7cm, font=\scriptsize\bfseries},
+ rel/.style={thick},
+ mult/.style={font=\scriptsize, inner sep=1.5pt},
+ lab/.style={font=\scriptsize\itshape, fill=white, inner sep=1.2pt, align=center}
+]
+\node[cls=blue] (UserEmail) at (-10.12,7.02) {\centering\textbf{Correo de contacto}\nodepart{second}\textminus~Correo electrónico : Cadena\\\textminus~Correo principal : Booleano\\\textminus~Visibilidad : Booleano\\\textminus~Etiqueta : Cadena};
+\node[cls=blue] (UserPhone) at (-2.76,7.02) {\centering\textbf{Teléfono de contacto}\nodepart{second}\textminus~Teléfono : Cadena\\\textminus~Teléfono principal : Booleano\\\textminus~Visibilidad : Booleano\\\textminus~Etiqueta : Cadena};
+\node[cls=blue] (UserSocial) at (4.6,7.02) {\centering\textbf{Red social de contacto}\nodepart{second}\textminus~Enlace : Cadena\\\textminus~Etiqueta : Cadena\\\textminus~Visibilidad : Booleano};
+\node[cls=blue] (Account) at (-10.12,0.0) {\centering\textbf{Cuenta de usuario}\nodepart{second}\textminus~Nombre de usuario : Cadena\\\textminus~Estado de cuenta : Enumeración\\\textminus~Fecha de revisión : Fecha y hora [0..1]\\\textminus~Motivo de rechazo : Cadena [0..1]};
+\node[cls=blue] (User) at (-2.76,0.0) {\centering\textbf{Usuario}\nodepart{second}\textminus~Nombre(s) : Cadena\\\textminus~Primer apellido : Cadena\\\textminus~Segundo apellido : Cadena [0..1]\\\textminus~Tipo de usuario : Enumeración\\\textminus~CURP : Cadena [0..1]};
+\node[stub] (Archivo) at (4.6,0.0) {Archivo adjunto};
+\node[cls=yellow] (Notification) at (11.04,3.9) {\centering\textbf{Notificación}\nodepart{second}\textminus~Tipo : Cadena\\\textminus~Categoría : Cadena\\\textminus~Título : Cadena\\\textminus~Texto : Cadena\\\textminus~Enlace : Cadena\\\textminus~Datos : JSON\\\textminus~Llave de agrupación : Cadena [0..1]};
+\node[cls=yellow] (PushSubscription) at (11.04,-3.9) {\centering\textbf{Suscripción push}\nodepart{second}\textminus~Punto de conexión : Cadena\\\textminus~Agente de usuario : Cadena [0..1]\\\textminus~Último envío exitoso : Fecha y hora [0..1]\\\textminus~Envíos fallidos : Entero};
+\node[cls=blue] (Alumno) at (-10.12,-7.02) {\centering\textbf{Alumno}\nodepart{second}\textminus~Número de boleta : Cadena};
+\node[cls=blue] (Profesor) at (-2.76,-7.02) {\centering\textbf{Profesor}\nodepart{second}\ };
+\node[cls=blue] (DirectorExterno) at (4.6,-7.02) {\centering\textbf{Director externo}\nodepart{second}\textminus~Cédula profesional : Cadena};
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (User) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (UserEmail);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (User) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (UserPhone);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (User) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (UserSocial);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (User) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..1}  (Account);
+\draw[rel,{Diamond[length=9pt,width=6pt,open]}-,bend left=50] (Account) to node[mult,pos=0.1,auto]{0..*} node[mult,pos=0.9,auto]{0..1} node[lab,midway]{revisa} (User);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (User) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..1}  (Alumno);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (User) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..1}  (Profesor);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (User) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..1}  (DirectorExterno);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (User) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (Notification);
+\draw[rel,{Diamond[length=9pt,width=6pt]}-] (User) to node[mult,pos=0.1,auto]{1} node[mult,pos=0.9,auto]{0..*}  (PushSubscription);
+\draw[rel,-] (User) to node[mult,pos=0.1,auto]{0..1} node[mult,pos=0.9,auto]{0..*} node[lab,midway]{imagen de perfil} (Archivo);
+\end{tikzpicture}
+\end{document}
