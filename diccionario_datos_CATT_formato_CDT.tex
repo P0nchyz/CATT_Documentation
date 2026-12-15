@@ -1,22 +1,19 @@
-% Borrador para revisión: diccionario lógico de datos del negocio CATT.
-% Referencia técnica: P0nchyz/CATT_System, dev, f5fcf75.
-% Se usa la firma conocida de \brAttr{id}{nombre}{tipo}{descripcion}{requerido}.
-% Formato confirmado por el ejemplo Paciente: cdtEntidad con dos argumentos;
-% brAttr con cinco argumentos y obligatoriedad Sí/No.
-% Las descripciones generales de las entidades se conservan como comentarios.
-% Pendiente comprobar el cierre del entorno y la compilación con la plantilla real.
+% Diccionario lógico de datos del negocio CATT, formato CDT completo (atributos y relaciones).
+% Referencia técnica: P0nchyz/CATT_System, dev, f5fcf75; esquema Prisma (schema.prisma).
+% brAttr{id}{nombre}{tipo}{descripcion}{requerido}; las llaves foráneas usan el tipo «Llave foránea».
+% brRel{tipo}{entidad}{rol}: Composición cuando la llave foránea declara onDelete: Cascade; Agregación en cualquier otro caso.
 % Los identificadores dd... son provisionales; armonizarlos con el modelo de entidades.
-% No se incluyen \brRel hasta conocer la firma y el diagrama del equipo.
-% Se omiten campos exclusivamente internos (hashes, almacenamiento, auditoría genérica).
+% Se omiten tablas y campos internos de infraestructura: session, socket_io_attachments, altcha_used_challenge,
+% processed_jobs, login_throttle, audit_log, simulated_clock, credentials, invitations, hashes y llaves de almacenamiento,
+% y los secretos de la suscripción push (p256dh, auth).
 % La columna requerido se refiere a la existencia del dato en el esquema;
 % no equivale a que el usuario deba capturarlo al crear un borrador.
-% Los límites de contratos/migraciones se toman de la extracción de Claude;
-% esos archivos no se han adjuntado para una verificación independiente.
+% Los límites de contratos/migraciones se toman de la extracción técnica y no se han verificado de forma independiente.
 
 \section{Diccionario de datos}
 \label{sec:diccionarioDatos}
 
-El diccionario describe los datos relacionados con el registro de usuarios, la organización académica, las propuestas, los protocolos y su evaluación. Los datos requeridos pueden generarse por el sistema o depender de la etapa del proceso. Los límites de formato y longitud corresponden a las validaciones de la implementación.
+El diccionario describe los datos relacionados con el registro de usuarios, la organización académica, las propuestas, los protocolos y su evaluación, la comunicación entre usuarios, el seguimiento de grupos y ejecuciones y los avisos de la CATT. Los datos requeridos pueden generarse por el sistema o depender de la etapa del proceso. Los límites de formato y longitud corresponden a las validaciones de la implementación.
 
 % Fuente: schema.prisma, líneas 128-168; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Persona registrada en el sistema, identificada por su información personal y tipo de usuario.
@@ -27,47 +24,100 @@ El diccionario describe los datos relacionados con el registro de usuarios, la o
     \brAttr{ddUserSecondLastName}{Segundo apellido}{Cadena}{Segundo apellido, cuando exista; de 1 a 100 caracteres.}{No} % secondLastName
     \brAttr{ddUserType}{Tipo de usuario}{Enumeración}{Alumno, profesor, personal de la CATT o director externo. No cambia después del registro.}{Sí} % type
     \brAttr{ddUserCurp}{CURP}{Cadena}{Clave Única de Registro de Población. Campo opcional; su formato y uso no están definidos en la implementación.}{No} % curp
-    \brAttr{ddUserAvatarId}{Imagen de perfil}{Referencia}{Archivo asociado a la imagen de perfil, cuando exista; asociación única.}{No} % avatarId
+    \brAttr{ddUserAvatarId}{Imagen de perfil}{Llave foránea}{Archivo asociado a la imagen de perfil, cuando exista; asociación única.}{No} % avatarId
+    \brAttr{ddUserCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddUserUpdatedAt}{Última actualización}{Fecha y hora}{Momento de la última actualización del registro.}{Sí} % updatedAt
+    \brAttr{ddUserDeletedAt}{Fecha de borrado}{Fecha y hora}{Momento del borrado lógico; el registro se conserva como marca.}{No} % deletedAt
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Cuenta de usuario}{Un \hyperlink{ddUser}{Usuario} tiene a lo más una \hyperlink{ddAccount}{Cuenta de usuario}.}
+    \brRel{\brRelAgregation}{Cuenta de usuario}{Un \hyperlink{ddUser}{Usuario} ha revisado varias \hyperlink{ddAccount}{Cuenta de usuario}.}
+    \brRel{\brRelComposition}{Correo de contacto}{Un \hyperlink{ddUser}{Usuario} tiene varios \hyperlink{ddUserEmail}{Correo de contacto}.}
+    \brRel{\brRelComposition}{Teléfono de contacto}{Un \hyperlink{ddUser}{Usuario} tiene varios \hyperlink{ddUserPhone}{Teléfono de contacto}.}
+    \brRel{\brRelComposition}{Red social de contacto}{Un \hyperlink{ddUser}{Usuario} tiene varias \hyperlink{ddUserSocial}{Red social de contacto}.}
+    \brRel{\brRelComposition}{Alumno}{Un \hyperlink{ddUser}{Usuario} tiene a lo más un \hyperlink{ddAlumno}{Alumno}.}
+    \brRel{\brRelComposition}{Profesor}{Un \hyperlink{ddUser}{Usuario} tiene a lo más un \hyperlink{ddProfesor}{Profesor}.}
+    \brRel{\brRelComposition}{Director externo}{Un \hyperlink{ddUser}{Usuario} tiene a lo más un \hyperlink{ddDirectorExterno}{Director externo}.}
+    \brRel{\brRelAgregation}{Archivo adjunto}{Un \hyperlink{ddUser}{Usuario} ha subido varios \hyperlink{ddArchivo}{Archivo adjunto}.}
+    \brRel{\brRelAgregation}{Archivo adjunto}{Un \hyperlink{ddUser}{Usuario} puede tener como imagen de perfil un \hyperlink{ddArchivo}{Archivo adjunto}.}
+    \brRel{\brRelAgregation}{Participante de conversación}{Un \hyperlink{ddUser}{Usuario} tiene varios \hyperlink{ddConversationParticipant}{Participante de conversación}.}
+    \brRel{\brRelAgregation}{Mensaje}{Un \hyperlink{ddUser}{Usuario} tiene varios \hyperlink{ddMessage}{Mensaje}.}
+    \brRel{\brRelComposition}{Notificación}{Un \hyperlink{ddUser}{Usuario} tiene varias \hyperlink{ddNotification}{Notificación}.}
+    \brRel{\brRelComposition}{Suscripción push}{Un \hyperlink{ddUser}{Usuario} tiene varias \hyperlink{ddPushSubscription}{Suscripción push}.}
+    \brRel{\brRelAgregation}{Publicación del canal}{Un \hyperlink{ddUser}{Usuario} tiene varias \hyperlink{ddCanalItem}{Publicación del canal}.}
+    \brRel{\brRelAgregation}{Comentario del canal}{Un \hyperlink{ddUser}{Usuario} tiene varios \hyperlink{ddCanalComentario}{Comentario del canal}.}
+    \brRel{\brRelAgregation}{Entrega de tarea}{Un \hyperlink{ddUser}{Usuario} tiene varias \hyperlink{ddCanalEntrega}{Entrega de tarea}.}
+    \brRel{\brRelAgregation}{Asistencia a reunión}{Un \hyperlink{ddUser}{Usuario} tiene varias \hyperlink{ddCanalAsistencia}{Asistencia a reunión}.}
+    \brRel{\brRelAgregation}{Calificación de tarea}{Un \hyperlink{ddUser}{Usuario} ha calificado varias \hyperlink{ddCanalCalificacion}{Calificación de tarea}.}
+    \brRel{\brRelAgregation}{Aviso}{Un \hyperlink{ddUser}{Usuario} tiene varios \hyperlink{ddAviso}{Aviso}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 174-195; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Datos de acceso y resolución de las solicitudes de registro de usuarios.
 \begin{cdtEntidad}{ddAccount}{Cuenta de usuario}
     \brAttr{ddAccountId}{Identificador}{Id}{Identifica de manera única a la cuenta.}{Sí} % id
-    \brAttr{ddAccountUserId}{Usuario}{Referencia}{Usuario titular; una sola cuenta por usuario.}{Sí} % userId
-    \brAttr{ddAccountUsername}{Nombre de usuario}{Cadena}{Identificador de acceso único sin distinguir mayúsculas. Para alumnos es la boleta de 10 dígitos; para los demás, de 3 a 32 caracteres, sujeto a formato y nombres reservados.}{Sí} % username
+    \brAttr{ddAccountUserId}{Usuario}{Llave foránea}{Usuario titular; una sola cuenta por usuario.}{Sí} % userId
+    \brAttr{ddAccountUsername}{Nombre de usuario}{Cadena}{Identificador de acceso único sin distinguir mayúsculas. Para alumnos es la boleta de 10 dígitos; para los demás, de 3 a 32 caracteres, sujeto a formato y nombres reservados. En alumnos nunca cambia.}{Sí} % username
     \brAttr{ddAccountStatus}{Estado de cuenta}{Enumeración}{Pendiente de revisión, activa, denegada o deshabilitada.}{Sí} % status
-    \brAttr{ddAccountReviewedById}{Revisor}{Referencia}{Usuario que resolvió la solicitud de registro.}{No} % reviewedById
+    \brAttr{ddAccountReviewedById}{Revisor}{Llave foránea}{Usuario que resolvió la solicitud de registro.}{No} % reviewedById
     \brAttr{ddAccountReviewedAt}{Fecha de revisión}{Fecha y hora}{Momento de la revisión de la solicitud.}{No} % reviewedAt
     \brAttr{ddAccountDenialReason}{Motivo de rechazo}{Cadena}{Motivo de denegación, cuando corresponda; máximo 500 caracteres.}{No} % denialReason
+    \brAttr{ddAccountCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddAccountUpdatedAt}{Última actualización}{Fecha y hora}{Momento de la última actualización del registro.}{Sí} % updatedAt
+    \brAttr{ddAccountDeletedAt}{Fecha de borrado}{Fecha y hora}{Momento del borrado lógico; el registro se conserva como marca.}{No} % deletedAt
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Usuario}{Una \hyperlink{ddAccount}{Cuenta de usuario} pertenece a un \hyperlink{ddUser}{Usuario}.}
+    \brRel{\brRelAgregation}{Usuario}{Una \hyperlink{ddAccount}{Cuenta de usuario} fue revisada por un \hyperlink{ddUser}{Usuario}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 303-316; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Perfil académico de un usuario que puede participar en un Trabajo Terminal.
 \begin{cdtEntidad}{ddAlumno}{Alumno}
-    \brAttr{ddAlumnoUserId}{Usuario}{Referencia}{Identificador del usuario al que pertenece el perfil; único.}{Sí} % userId
+    \brAttr{ddAlumnoUserId}{Usuario}{Llave foránea}{Identificador del usuario al que pertenece el perfil; único.}{Sí} % userId
     \brAttr{ddAlumnoNumeroBoleta}{Número de boleta}{Cadena}{Identificador escolar único de exactamente 10 dígitos.}{Sí} % numeroBoleta
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Usuario}{Un \hyperlink{ddAlumno}{Alumno} pertenece a un \hyperlink{ddUser}{Usuario}.}
+    \brRel{\brRelAgregation}{Integrante de protocolo}{Un \hyperlink{ddAlumno}{Alumno} tiene varios \hyperlink{ddProtocoloMiembro}{Integrante de protocolo}.}
+    \brRel{\brRelComposition}{Invitación a protocolo}{Un \hyperlink{ddAlumno}{Alumno} tiene varias \hyperlink{ddProtocoloInvitacion}{Invitación a protocolo}.}
+    \brRel{\brRelComposition}{Solicitud de uso de propuesta}{Un \hyperlink{ddAlumno}{Alumno} tiene varias \hyperlink{ddConsulta}{Solicitud de uso de propuesta}.}
+    \brRel{\brRelAgregation}{Intento}{Un \hyperlink{ddAlumno}{Alumno} tiene varios \hyperlink{ddIntento}{Intento}.}
+    \brRel{\brRelAgregation}{Calificación de tarea}{Un \hyperlink{ddAlumno}{Alumno} tiene varias \hyperlink{ddCanalCalificacion}{Calificación de tarea}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 245-261; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Perfil del usuario que desempeña funciones docentes, de dirección, evaluación o seguimiento.
 \begin{cdtEntidad}{ddProfesor}{Profesor}
-    \brAttr{ddProfesorUserId}{Usuario}{Referencia}{Identificador único del usuario que posee el perfil de profesor.}{Sí} % userId
+    \brAttr{ddProfesorUserId}{Usuario}{Llave foránea}{Identificador único del usuario que posee el perfil de profesor.}{Sí} % userId
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Usuario}{Un \hyperlink{ddProfesor}{Profesor} pertenece a un \hyperlink{ddUser}{Usuario}.}
+    \brRel{\brRelAgregation}{Academia}{Un \hyperlink{ddProfesor}{Profesor} encabeza a lo más una \hyperlink{ddAcademia}{Academia}.}
+    \brRel{\brRelComposition}{Integrante de academia}{Un \hyperlink{ddProfesor}{Profesor} tiene varios \hyperlink{ddAcademiaMiembro}{Integrante de academia}.}
+    \brRel{\brRelAgregation}{Dirección de protocolo}{Un \hyperlink{ddProfesor}{Profesor} tiene varias \hyperlink{ddProtocoloDirector}{Dirección de protocolo}.}
+    \brRel{\brRelAgregation}{Lugar de sinodal}{Un \hyperlink{ddProfesor}{Profesor} tiene varios \hyperlink{ddSinodalSlot}{Lugar de sinodal}.}
+    \brRel{\brRelComposition}{Postulación de sinodal}{Un \hyperlink{ddProfesor}{Profesor} tiene varias \hyperlink{ddSinodalVoluntario}{Postulación de sinodal}.}
+    \brRel{\brRelAgregation}{Propuesta de protocolo}{Un \hyperlink{ddProfesor}{Profesor} tiene varias \hyperlink{ddPropuestaProfesor}{Propuesta de protocolo}.}
+    \brRel{\brRelAgregation}{Evaluación de protocolo}{Un \hyperlink{ddProfesor}{Profesor} tiene varias \hyperlink{ddSinodalEvaluacion}{Evaluación de protocolo}.}
+    \brRel{\brRelAgregation}{Grupo}{Un \hyperlink{ddProfesor}{Profesor} tiene varios \hyperlink{ddGrupo}{Grupo}.}
+    \brRel{\brRelAgregation}{Ejecución}{Un \hyperlink{ddProfesor}{Profesor} tiene varias \hyperlink{ddEjecucion}{Ejecución}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 263-278; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Perfil de un director que no es profesor adscrito a la ESCOM.
 \begin{cdtEntidad}{ddDirectorExterno}{Director externo}
-    \brAttr{ddDirectorExternoUserId}{Usuario}{Referencia}{Identificador único del usuario que posee el perfil.}{Sí} % userId
+    \brAttr{ddDirectorExternoUserId}{Usuario}{Llave foránea}{Identificador único del usuario que posee el perfil.}{Sí} % userId
     \brAttr{ddDirectorExternoCedula}{Cédula profesional}{Cadena}{Número de cédula profesional único; de 7 a 8 dígitos según la validación implementada.}{Sí} % cedula
-    \brAttr{ddDirectorExternoCvId}{Currículum}{Referencia}{Archivo del currículum del director.}{Sí} % cvId
-    \brAttr{ddDirectorExternoCedulaFileId}{Comprobante de cédula}{Referencia}{Archivo que contiene la copia de la cédula profesional.}{Sí} % cedulaFileId
+    \brAttr{ddDirectorExternoCvId}{Currículum}{Llave foránea}{Archivo del currículum del director.}{Sí} % cvId
+    \brAttr{ddDirectorExternoCedulaFileId}{Comprobante de cédula}{Llave foránea}{Archivo que contiene la copia de la cédula profesional.}{Sí} % cedulaFileId
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Usuario}{Un \hyperlink{ddDirectorExterno}{Director externo} pertenece a un \hyperlink{ddUser}{Usuario}.}
+    \brRel{\brRelAgregation}{Dirección de protocolo}{Un \hyperlink{ddDirectorExterno}{Director externo} tiene varias \hyperlink{ddProtocoloDirector}{Dirección de protocolo}.}
+    \brRel{\brRelAgregation}{Archivo adjunto}{Un \hyperlink{ddDirectorExterno}{Director externo} tiene como currículum un \hyperlink{ddArchivo}{Archivo adjunto}.}
+    \brRel{\brRelAgregation}{Archivo adjunto}{Un \hyperlink{ddDirectorExterno}{Director externo} tiene como comprobante de cédula un \hyperlink{ddArchivo}{Archivo adjunto}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 282-301; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Datos de un director externo que aún no cuenta con un usuario registrado.
 \begin{cdtEntidad}{ddSolicitudDirectorExterno}{Solicitud de director externo}
-    \brAttr{ddSolicitudDirectorExternoProtocoloId}{Protocolo}{Referencia}{Protocolo al que corresponde la solicitud.}{Sí} % protocoloId
+    \brAttr{ddSolicitudDirectorExternoProtocoloId}{Protocolo}{Llave foránea}{Protocolo al que corresponde la solicitud.}{Sí} % protocoloId
     \brAttr{ddSolicitudDirectorExternoPosition}{Posición de director}{Entero}{Posición 1 o 2 dentro del protocolo; junto con el protocolo identifica la solicitud.}{Sí} % position
     \brAttr{ddSolicitudDirectorExternoName}{Nombre(s)}{Cadena}{Nombre del solicitante; de 1 a 100 caracteres.}{Sí} % name
     \brAttr{ddSolicitudDirectorExternoLastName}{Primer apellido}{Cadena}{Primer apellido; de 1 a 100 caracteres.}{Sí} % lastName
@@ -75,30 +125,42 @@ El diccionario describe los datos relacionados con el registro de usuarios, la o
     \brAttr{ddSolicitudDirectorExternoEmail}{Correo electrónico}{Cadena}{Dirección de correo electrónico válida. No es única en esta entidad.}{Sí} % email
     \brAttr{ddSolicitudDirectorExternoPhone}{Teléfono}{Cadena}{Número de contacto; de 7 a 20 caracteres, admite dígitos, espacios, paréntesis, guiones y signo inicial +.}{Sí} % phone
     \brAttr{ddSolicitudDirectorExternoCedula}{Cédula profesional}{Cadena}{Número de cédula de 7 a 8 dígitos.}{Sí} % cedula
-    \brAttr{ddSolicitudDirectorExternoCvId}{Currículum}{Referencia}{Archivo del currículum del director propuesto.}{Sí} % cvId
-    \brAttr{ddSolicitudDirectorExternoCedulaFileId}{Comprobante de cédula}{Referencia}{Archivo de la cédula profesional.}{Sí} % cedulaFileId
+    \brAttr{ddSolicitudDirectorExternoCvId}{Currículum}{Llave foránea}{Archivo del currículum del director propuesto.}{Sí} % cvId
+    \brAttr{ddSolicitudDirectorExternoCedulaFileId}{Comprobante de cédula}{Llave foránea}{Archivo de la cédula profesional.}{Sí} % cedulaFileId
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Dirección de protocolo}{Una \hyperlink{ddSolicitudDirectorExterno}{Solicitud de director externo} pertenece a una \hyperlink{ddProtocoloDirector}{Dirección de protocolo}.}
+    \brRel{\brRelAgregation}{Archivo adjunto}{Una \hyperlink{ddSolicitudDirectorExterno}{Solicitud de director externo} tiene como currículum un \hyperlink{ddArchivo}{Archivo adjunto}.}
+    \brRel{\brRelAgregation}{Archivo adjunto}{Una \hyperlink{ddSolicitudDirectorExterno}{Solicitud de director externo} tiene como comprobante de cédula un \hyperlink{ddArchivo}{Archivo adjunto}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 197-212; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Direcciones de correo electrónico asociadas a un usuario.
 \begin{cdtEntidad}{ddUserEmail}{Correo de contacto}
     \brAttr{ddUserEmailId}{Identificador}{Id}{Identifica de manera única el registro de contacto.}{Sí} % id
-    \brAttr{ddUserEmailUserId}{Usuario}{Referencia}{Usuario propietario del correo; máximo 10 correos por usuario según contratos.}{Sí} % userId
+    \brAttr{ddUserEmailUserId}{Usuario}{Llave foránea}{Usuario propietario del correo; máximo 10 correos por usuario según contratos.}{Sí} % userId
     \brAttr{ddUserEmailEmail}{Correo electrónico}{Cadena}{Dirección válida y única en el sistema, sin distinguir mayúsculas.}{Sí} % email
     \brAttr{ddUserEmailIsPrimary}{Correo principal}{Booleano}{Indica si es el correo principal; como máximo uno por usuario. Inicialmente falso.}{Sí} % isPrimary
-    \brAttr{ddUserEmailIsPublic}{Visibilidad}{Booleano}{Indica si el correo se muestra a quienes pueden consultar el perfil. Inicialmente falso.}{Sí} % isPublic
+    \brAttr{ddUserEmailIsPublic}{Visibilidad}{Booleano}{Indica si el correo se muestra a quienes pueden consultar el perfil. Inicialmente verdadero; el dueño puede marcarlo como privado.}{Sí} % isPublic
     \brAttr{ddUserEmailLabel}{Etiqueta}{Cadena}{Descripción del contacto; de 1 a 40 caracteres.}{Sí} % label
+    \brAttr{ddUserEmailCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddUserEmailUpdatedAt}{Última actualización}{Fecha y hora}{Momento de la última actualización del registro.}{Sí} % updatedAt
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Usuario}{Un \hyperlink{ddUserEmail}{Correo de contacto} pertenece a un \hyperlink{ddUser}{Usuario}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 214-228; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Números telefónicos asociados a un usuario.
 \begin{cdtEntidad}{ddUserPhone}{Teléfono de contacto}
     \brAttr{ddUserPhoneId}{Identificador}{Id}{Identifica de manera única el registro de contacto.}{Sí} % id
-    \brAttr{ddUserPhoneUserId}{Usuario}{Referencia}{Usuario propietario del teléfono; máximo 10 teléfonos por usuario según contratos.}{Sí} % userId
+    \brAttr{ddUserPhoneUserId}{Usuario}{Llave foránea}{Usuario propietario del teléfono; máximo 10 teléfonos por usuario según contratos.}{Sí} % userId
     \brAttr{ddUserPhonePhone}{Teléfono}{Cadena}{De 7 a 20 caracteres; admite dígitos, espacios, paréntesis, guiones y signo inicial +.}{Sí} % phone
     \brAttr{ddUserPhoneIsPrimary}{Teléfono principal}{Booleano}{Indica si es el teléfono principal; como máximo uno por usuario. Inicialmente falso.}{Sí} % isPrimary
-    \brAttr{ddUserPhoneIsPublic}{Visibilidad}{Booleano}{Indica si se muestra a quienes pueden consultar el perfil. Inicialmente falso.}{Sí} % isPublic
+    \brAttr{ddUserPhoneIsPublic}{Visibilidad}{Booleano}{Indica si se muestra a quienes pueden consultar el perfil. Inicialmente verdadero; el dueño puede marcarlo como privado.}{Sí} % isPublic
     \brAttr{ddUserPhoneLabel}{Etiqueta}{Cadena}{Descripción del contacto; de 1 a 40 caracteres.}{Sí} % label
+    \brAttr{ddUserPhoneCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddUserPhoneUpdatedAt}{Última actualización}{Fecha y hora}{Momento de la última actualización del registro.}{Sí} % updatedAt
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Usuario}{Un \hyperlink{ddUserPhone}{Teléfono de contacto} pertenece a un \hyperlink{ddUser}{Usuario}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 321-336; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
@@ -106,15 +168,26 @@ El diccionario describe los datos relacionados con el registro de usuarios, la o
 \begin{cdtEntidad}{ddAcademia}{Academia}
     \brAttr{ddAcademiaId}{Identificador}{Id}{Identifica de manera única a la academia.}{Sí} % id
     \brAttr{ddAcademiaNombre}{Nombre}{Cadena}{Nombre de la academia; de 1 a 150 caracteres. El código permite nombres repetidos.}{Sí} % nombre
-    \brAttr{ddAcademiaJefeId}{Presidente de academia}{Referencia}{Profesor que encabeza la academia; debe ser miembro de ella y solo puede encabezar una academia.}{No} % jefeId
+    \brAttr{ddAcademiaJefeId}{Presidente de academia}{Llave foránea}{Profesor que encabeza la academia; debe ser miembro de ella y solo puede encabezar una academia.}{No} % jefeId
+    \brAttr{ddAcademiaCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddAcademiaUpdatedAt}{Última actualización}{Fecha y hora}{Momento de la última actualización del registro.}{Sí} % updatedAt
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Profesor}{Una \hyperlink{ddAcademia}{Academia} es encabezada por a lo más un \hyperlink{ddProfesor}{Profesor}.}
+    \brRel{\brRelComposition}{Integrante de academia}{Una \hyperlink{ddAcademia}{Academia} tiene varios \hyperlink{ddAcademiaMiembro}{Integrante de academia}.}
+    \brRel{\brRelAgregation}{Lugar de sinodal}{Una \hyperlink{ddAcademia}{Academia} tiene varios \hyperlink{ddSinodalSlot}{Lugar de sinodal}.}
+    \brRel{\brRelAgregation}{Dictamen de protocolo}{Una \hyperlink{ddAcademia}{Academia} tiene varios \hyperlink{ddProtocoloDictamen}{Dictamen de protocolo}.}
+    \brRel{\brRelAgregation}{Formato anterior de protocolo}{Una \hyperlink{ddAcademia}{Academia} tiene varios \hyperlink{ddProtocoloFormatoAnterior}{Formato anterior de protocolo}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 338-349; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Asociación entre una academia y uno de sus profesores.
 \begin{cdtEntidad}{ddAcademiaMiembro}{Integrante de academia}
-    \brAttr{ddAcademiaMiembroAcademiaId}{Academia}{Referencia}{Academia a la que pertenece el profesor.}{Sí} % academiaId
-    \brAttr{ddAcademiaMiembroProfesorId}{Profesor}{Referencia}{Profesor integrante; no se repite la combinación academia y profesor.}{Sí} % profesorId
+    \brAttr{ddAcademiaMiembroAcademiaId}{Academia}{Llave foránea}{Academia a la que pertenece el profesor.}{Sí} % academiaId
+    \brAttr{ddAcademiaMiembroProfesorId}{Profesor}{Llave foránea}{Profesor integrante; no se repite la combinación academia y profesor.}{Sí} % profesorId
     \brAttr{ddAcademiaMiembroCreatedAt}{Fecha de incorporación}{Fecha y hora}{Momento de registro de la pertenencia.}{Sí} % createdAt
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Academia}{Un \hyperlink{ddAcademiaMiembro}{Integrante de academia} pertenece a una \hyperlink{ddAcademia}{Academia}.}
+    \brRel{\brRelComposition}{Profesor}{Un \hyperlink{ddAcademiaMiembro}{Integrante de academia} pertenece a un \hyperlink{ddProfesor}{Profesor}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 354-373; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
@@ -127,18 +200,28 @@ El diccionario describe los datos relacionados con el registro de usuarios, la o
     \brAttr{ddPeriodoEndsOn}{Fecha de término}{Fecha}{Último día; no puede preceder al inicio. Los periodos no se traslapan.}{Sí} % endsOn
     \brAttr{ddPeriodoMaxDirectoresPorProfesor}{Límite de dirección}{Entero}{Máximo de TT que puede dirigir un profesor en el periodo; de 0 a 100 según el contrato.}{Sí} % maxDirectoresPorProfesor
     \brAttr{ddPeriodoMaxSinodalesPorProfesor}{Límite de sinodales}{Entero}{Máximo de lugares de sinodal asignables a un profesor en el periodo; de 0 a 100 según el contrato.}{Sí} % maxSinodalesPorProfesor
+    \brAttr{ddPeriodoCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddPeriodoUpdatedAt}{Última actualización}{Fecha y hora}{Momento de la última actualización del registro.}{Sí} % updatedAt
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Actividad del calendario}{Un \hyperlink{ddPeriodo}{Periodo escolar} tiene varias \hyperlink{ddCalendarEvent}{Actividad del calendario}.}
+    \brRel{\brRelAgregation}{Protocolo}{Un \hyperlink{ddPeriodo}{Periodo escolar} tiene varios \hyperlink{ddProtocolo}{Protocolo}.}
+    \brRel{\brRelAgregation}{Grupo}{Un \hyperlink{ddPeriodo}{Periodo escolar} tiene varios \hyperlink{ddGrupo}{Grupo}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 376-391; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Actividad informativa, de registro o día inhábil de un periodo escolar.
 \begin{cdtEntidad}{ddCalendarEvent}{Actividad del calendario}
     \brAttr{ddCalendarEventId}{Identificador}{Id}{Identifica la actividad del calendario.}{Sí} % id
-    \brAttr{ddCalendarEventPeriodoId}{Periodo escolar}{Referencia}{Periodo al que corresponde la actividad.}{Sí} % periodoId
+    \brAttr{ddCalendarEventPeriodoId}{Periodo escolar}{Llave foránea}{Periodo al que corresponde la actividad.}{Sí} % periodoId
     \brAttr{ddCalendarEventTitle}{Título}{Cadena}{Nombre de la actividad; de 1 a 150 caracteres.}{Sí} % title
     \brAttr{ddCalendarEventDescription}{Descripción}{Cadena}{Información adicional; máximo 1000 caracteres.}{No} % description
     \brAttr{ddCalendarEventStartsOn}{Fecha de inicio}{Fecha}{Primer día de la actividad.}{Sí} % startsOn
     \brAttr{ddCalendarEventEndsOn}{Fecha de término}{Fecha}{Último día; igual o posterior al inicio.}{Sí} % endsOn
     \brAttr{ddCalendarEventKind}{Tipo de actividad}{Enumeración}{Informativa, registro o día inhábil. Como máximo una actividad de tipo registro por periodo.}{Sí} % kind
+    \brAttr{ddCalendarEventCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddCalendarEventUpdatedAt}{Última actualización}{Fecha y hora}{Momento de la última actualización del registro.}{Sí} % updatedAt
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Periodo escolar}{Una \hyperlink{ddCalendarEvent}{Actividad del calendario} pertenece a un \hyperlink{ddPeriodo}{Periodo escolar}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 395-423; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
@@ -147,9 +230,27 @@ El diccionario describe los datos relacionados con el registro de usuarios, la o
     \brAttr{ddArchivoId}{Identificador}{Id}{Identifica el archivo de manera única.}{Sí} % id
     \brAttr{ddArchivoFilename}{Nombre del archivo}{Cadena}{Nombre del archivo; el servicio lo normaliza y limita a 200 caracteres.}{Sí} % filename
     \brAttr{ddArchivoSize}{Tamaño}{Entero}{Tamaño en bytes; máximo de 10 MiB según el contrato de carga.}{Sí} % size
-    \brAttr{ddArchivoContentType}{Tipo de contenido}{Cadena}{Tipo MIME detectado por el servicio. Los tipos permitidos dependen del uso del archivo.}{Sí} % contentType
-    \brAttr{ddArchivoUploadedById}{Usuario que adjunta}{Referencia}{Usuario responsable de la carga.}{Sí} % uploadedById
+    \brAttr{ddArchivoContentType}{Tipo de contenido}{Cadena}{Tipo MIME detectado a partir de los bytes: application/pdf, image/png, image/jpeg o image/webp. Inicialmente application/pdf.}{Sí} % contentType
+    \brAttr{ddArchivoUploadedById}{Usuario que adjunta}{Llave foránea}{Usuario responsable de la carga.}{Sí} % uploadedById
     \brAttr{ddArchivoCreatedAt}{Fecha de carga}{Fecha y hora}{Momento en el que se incorporó el archivo.}{Sí} % createdAt
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Usuario}{Un \hyperlink{ddArchivo}{Archivo adjunto} fue subido por un \hyperlink{ddUser}{Usuario}.}
+    \brRel{\brRelAgregation}{Usuario}{Un \hyperlink{ddArchivo}{Archivo adjunto} es imagen de perfil de a lo más un \hyperlink{ddUser}{Usuario}.}
+    \brRel{\brRelAgregation}{Director externo}{Un \hyperlink{ddArchivo}{Archivo adjunto} es currículum de a lo más un \hyperlink{ddDirectorExterno}{Director externo}.}
+    \brRel{\brRelAgregation}{Director externo}{Un \hyperlink{ddArchivo}{Archivo adjunto} es comprobante de cédula de a lo más un \hyperlink{ddDirectorExterno}{Director externo}.}
+    \brRel{\brRelAgregation}{Solicitud de director externo}{Un \hyperlink{ddArchivo}{Archivo adjunto} es currículum de a lo más una \hyperlink{ddSolicitudDirectorExterno}{Solicitud de director externo}.}
+    \brRel{\brRelAgregation}{Solicitud de director externo}{Un \hyperlink{ddArchivo}{Archivo adjunto} es comprobante de cédula de a lo más una \hyperlink{ddSolicitudDirectorExterno}{Solicitud de director externo}.}
+    \brRel{\brRelAgregation}{Protocolo}{Un \hyperlink{ddArchivo}{Archivo adjunto} es formato de a lo más un \hyperlink{ddProtocolo}{Protocolo}.}
+    \brRel{\brRelAgregation}{Formato anterior de protocolo}{Un \hyperlink{ddArchivo}{Archivo adjunto} tiene a lo más un \hyperlink{ddProtocoloFormatoAnterior}{Formato anterior de protocolo}.}
+    \brRel{\brRelAgregation}{Archivo de propuesta}{Un \hyperlink{ddArchivo}{Archivo adjunto} tiene a lo más un \hyperlink{ddPropuestaArchivo}{Archivo de propuesta}.}
+    \brRel{\brRelAgregation}{Adjunto de mensaje}{Un \hyperlink{ddArchivo}{Archivo adjunto} tiene a lo más un \hyperlink{ddMessageAttachment}{Adjunto de mensaje}.}
+    \brRel{\brRelAgregation}{Archivo de publicación}{Un \hyperlink{ddArchivo}{Archivo adjunto} tiene a lo más un \hyperlink{ddCanalItemArchivo}{Archivo de publicación}.}
+    \brRel{\brRelAgregation}{Archivo de entrega}{Un \hyperlink{ddArchivo}{Archivo adjunto} tiene a lo más un \hyperlink{ddCanalEntregaArchivo}{Archivo de entrega}.}
+    \brRel{\brRelAgregation}{Evaluación de protocolo}{Un \hyperlink{ddArchivo}{Archivo adjunto} tiene a lo más una \hyperlink{ddSinodalEvaluacion}{Evaluación de protocolo}.}
+    \brRel{\brRelAgregation}{Dictamen de protocolo}{Un \hyperlink{ddArchivo}{Archivo adjunto} tiene a lo más un \hyperlink{ddProtocoloDictamen}{Dictamen de protocolo}.}
+    \brRel{\brRelAgregation}{Archivo de aviso}{Un \hyperlink{ddArchivo}{Archivo adjunto} tiene a lo más un \hyperlink{ddAvisoArchivo}{Archivo de aviso}.}
+    \brRel{\brRelAgregation}{Aviso}{Un \hyperlink{ddArchivo}{Archivo adjunto} es imagen de a lo más un \hyperlink{ddAviso}{Aviso}.}
+    \brRel{\brRelAgregation}{Aviso}{Un \hyperlink{ddArchivo}{Archivo adjunto} es imagen reducida de a lo más un \hyperlink{ddAviso}{Aviso}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 427-465; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
@@ -161,136 +262,539 @@ El diccionario describe los datos relacionados con el registro de usuarios, la o
     \brAttr{ddProtocoloState}{Estado}{Enumeración}{Borrador, revisión de formato, academia aprobada, selección de sinodales, en evaluación, en espera de dictamen, reestructuración, en espera de inicio, grupo asignado, TT-I, TT-II, TTR, cerrado o cancelado. Inicialmente borrador.}{Sí} % state
     \brAttr{ddProtocoloRound}{Ronda}{Entero}{Ronda de evaluación 1 o 2; comienza en 1.}{Sí} % round
     \brAttr{ddProtocoloPublicId}{Número de TT}{Cadena}{Identificador público único, asignado al aprobar la revisión del formato. Patrón de cuatro dígitos, guion, una letra mayúscula y tres dígitos.}{No} % publicId
-    \brAttr{ddProtocoloPeriodoId}{Periodo escolar}{Referencia}{Periodo en que se presenta el protocolo; se asigna al enviarlo.}{No} % periodoId
-    \brAttr{ddProtocoloFormatoId}{Formato de protocolo}{Referencia}{Archivo del formato presentado; opcional durante el borrador.}{No} % formatoId
-    \brAttr{ddProtocoloPropuestaId}{Propuesta de profesor}{Referencia}{Propuesta de origen, si corresponde. Solo puede estar vinculada a un protocolo a la vez según la unicidad de la relación.}{No} % propuestaId
+    \brAttr{ddProtocoloPeriodoId}{Periodo escolar}{Llave foránea}{Periodo en que se presenta el protocolo; se asigna al enviarlo.}{No} % periodoId
+    \brAttr{ddProtocoloFormatoId}{Formato de protocolo}{Llave foránea}{Archivo del formato presentado; opcional durante el borrador.}{No} % formatoId
+    \brAttr{ddProtocoloPropuestaId}{Propuesta de profesor}{Llave foránea}{Propuesta de origen, si corresponde. Solo puede estar vinculada a un protocolo a la vez según la unicidad de la relación.}{No} % propuestaId
     \brAttr{ddProtocoloAuthorId}{Autor del borrador}{Id}{Identificador del usuario que creó el borrador; no implica derechos distintos a los de los demás integrantes.}{Sí} % authorId
     \brAttr{ddProtocoloSubmittedAt}{Fecha de envío}{Fecha y hora}{Momento en que se presentó el protocolo para revisión.}{No} % submittedAt
+    \brAttr{ddProtocoloBaselineTitle}{Título de referencia}{Cadena}{Título del protocolo cuando fue rechazado hacia reestructuración; la ronda 2 requiere un cambio.}{No} % baselineTitle
+    \brAttr{ddProtocoloBaselineDescription}{Descripción de referencia}{Cadena}{Descripción del protocolo cuando fue rechazado hacia reestructuración.}{No} % baselineDescription
+    \brAttr{ddProtocoloBaselineFormatoId}{Formato de referencia}{Id}{Formato del protocolo cuando fue rechazado hacia reestructuración.}{No} % baselineFormatoId
+    \brAttr{ddProtocoloCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddProtocoloUpdatedAt}{Última actualización}{Fecha y hora}{Momento de la última actualización del registro.}{Sí} % updatedAt
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Periodo escolar}{Un \hyperlink{ddProtocolo}{Protocolo} puede pertenecer a un \hyperlink{ddPeriodo}{Periodo escolar}.}
+    \brRel{\brRelAgregation}{Archivo adjunto}{Un \hyperlink{ddProtocolo}{Protocolo} puede tener como formato un \hyperlink{ddArchivo}{Archivo adjunto}.}
+    \brRel{\brRelAgregation}{Ejecución}{Un \hyperlink{ddProtocolo}{Protocolo} tiene varias \hyperlink{ddEjecucion}{Ejecución}.}
+    \brRel{\brRelComposition}{Integrante de protocolo}{Un \hyperlink{ddProtocolo}{Protocolo} tiene varios \hyperlink{ddProtocoloMiembro}{Integrante de protocolo}.}
+    \brRel{\brRelComposition}{Invitación a protocolo}{Un \hyperlink{ddProtocolo}{Protocolo} tiene varias \hyperlink{ddProtocoloInvitacion}{Invitación a protocolo}.}
+    \brRel{\brRelComposition}{Dirección de protocolo}{Un \hyperlink{ddProtocolo}{Protocolo} tiene varias \hyperlink{ddProtocoloDirector}{Dirección de protocolo}.}
+    \brRel{\brRelComposition}{Evento del protocolo}{Un \hyperlink{ddProtocolo}{Protocolo} tiene varios \hyperlink{ddProtocoloEvento}{Evento del protocolo}.}
+    \brRel{\brRelComposition}{Lugar de sinodal}{Un \hyperlink{ddProtocolo}{Protocolo} tiene varios \hyperlink{ddSinodalSlot}{Lugar de sinodal}.}
+    \brRel{\brRelComposition}{Formato anterior de protocolo}{Un \hyperlink{ddProtocolo}{Protocolo} tiene varios \hyperlink{ddProtocoloFormatoAnterior}{Formato anterior de protocolo}.}
+    \brRel{\brRelComposition}{Dictamen de protocolo}{Un \hyperlink{ddProtocolo}{Protocolo} tiene varios \hyperlink{ddProtocoloDictamen}{Dictamen de protocolo}.}
+    \brRel{\brRelAgregation}{Propuesta de protocolo}{Un \hyperlink{ddProtocolo}{Protocolo} puede pertenecer a una \hyperlink{ddPropuestaProfesor}{Propuesta de protocolo}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 470-482; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Participación de un alumno dentro de un protocolo.
 \begin{cdtEntidad}{ddProtocoloMiembro}{Integrante de protocolo}
-    \brAttr{ddProtocoloMiembroProtocoloId}{Protocolo}{Referencia}{Protocolo al que se incorpora el alumno.}{Sí} % protocoloId
-    \brAttr{ddProtocoloMiembroAlumnoId}{Alumno}{Referencia}{Alumno integrante. No se repite la combinación protocolo y alumno; un alumno puede pertenecer como máximo a un protocolo activo. El máximo de integrantes no está confirmado.}{Sí} % alumnoId
+    \brAttr{ddProtocoloMiembroProtocoloId}{Protocolo}{Llave foránea}{Protocolo al que se incorpora el alumno.}{Sí} % protocoloId
+    \brAttr{ddProtocoloMiembroAlumnoId}{Alumno}{Llave foránea}{Alumno integrante. No se repite la combinación protocolo y alumno; un alumno puede pertenecer como máximo a un protocolo activo. El máximo de integrantes no está confirmado.}{Sí} % alumnoId
     \brAttr{ddProtocoloMiembroJoinedAt}{Fecha de incorporación}{Fecha y hora}{Momento en que el alumno se incorpora.}{Sí} % joinedAt
     \brAttr{ddProtocoloMiembroEndedAt}{Fecha de término de participación}{Fecha y hora}{Momento registrado al concluir su participación en los casos contemplados por el sistema.}{No} % endedAt
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Alumno}{Un \hyperlink{ddProtocoloMiembro}{Integrante de protocolo} pertenece a un \hyperlink{ddAlumno}{Alumno}.}
+    \brRel{\brRelComposition}{Protocolo}{Un \hyperlink{ddProtocoloMiembro}{Integrante de protocolo} pertenece a un \hyperlink{ddProtocolo}{Protocolo}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 485-497; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Invitación pendiente enviada a un alumno para incorporarse a un protocolo en borrador.
 \begin{cdtEntidad}{ddProtocoloInvitacion}{Invitación a protocolo}
-    \brAttr{ddProtocoloInvitacionProtocoloId}{Protocolo}{Referencia}{Protocolo al que se invita al alumno.}{Sí} % protocoloId
-    \brAttr{ddProtocoloInvitacionAlumnoId}{Alumno invitado}{Referencia}{Alumno destinatario; no se repite una invitación pendiente para el mismo protocolo y alumno.}{Sí} % alumnoId
+    \brAttr{ddProtocoloInvitacionProtocoloId}{Protocolo}{Llave foránea}{Protocolo al que se invita al alumno.}{Sí} % protocoloId
+    \brAttr{ddProtocoloInvitacionAlumnoId}{Alumno invitado}{Llave foránea}{Alumno destinatario; no se repite una invitación pendiente para el mismo protocolo y alumno.}{Sí} % alumnoId
     \brAttr{ddProtocoloInvitacionInvitedById}{Remitente}{Id}{Identificador del usuario que envió la invitación.}{Sí} % invitedById
     \brAttr{ddProtocoloInvitacionCreatedAt}{Fecha de invitación}{Fecha y hora}{Momento en que se registró la invitación.}{Sí} % createdAt
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Alumno}{Una \hyperlink{ddProtocoloInvitacion}{Invitación a protocolo} pertenece a un \hyperlink{ddAlumno}{Alumno}.}
+    \brRel{\brRelComposition}{Protocolo}{Una \hyperlink{ddProtocoloInvitacion}{Invitación a protocolo} pertenece a un \hyperlink{ddProtocolo}{Protocolo}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 501-518; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Asignación de un director a una de las posiciones disponibles en un protocolo.
 \begin{cdtEntidad}{ddProtocoloDirector}{Dirección de protocolo}
-    \brAttr{ddProtocoloDirectorProtocoloId}{Protocolo}{Referencia}{Protocolo al que corresponde la dirección.}{Sí} % protocoloId
+    \brAttr{ddProtocoloDirectorProtocoloId}{Protocolo}{Llave foránea}{Protocolo al que corresponde la dirección.}{Sí} % protocoloId
     \brAttr{ddProtocoloDirectorPosition}{Posición de director}{Entero}{Valor 1 o 2; identifica la posición dentro del protocolo.}{Sí} % position
-    \brAttr{ddProtocoloDirectorProfesorId}{Director adscrito}{Referencia}{Profesor que dirige el protocolo, si corresponde.}{No} % profesorId
-    \brAttr{ddProtocoloDirectorExternoId}{Director externo}{Referencia}{Director externo registrado, si corresponde. No puede coexistir con director adscrito en la misma posición. Ambos campos pueden estar vacíos mientras se tramita una solicitud de director externo.}{No} % externoId
+    \brAttr{ddProtocoloDirectorProfesorId}{Director adscrito}{Llave foránea}{Profesor que dirige el protocolo. Debe existir exactamente uno entre director adscrito y director externo.}{No} % profesorId
+    \brAttr{ddProtocoloDirectorExternoId}{Director externo}{Llave foránea}{Director externo registrado, si corresponde. Debe existir exactamente uno entre director adscrito y director externo en la misma posición.}{No} % externoId
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Profesor}{Una \hyperlink{ddProtocoloDirector}{Dirección de protocolo} puede pertenecer a un \hyperlink{ddProfesor}{Profesor}.}
+    \brRel{\brRelAgregation}{Director externo}{Una \hyperlink{ddProtocoloDirector}{Dirección de protocolo} puede pertenecer a un \hyperlink{ddDirectorExterno}{Director externo}.}
+    \brRel{\brRelComposition}{Solicitud de director externo}{Una \hyperlink{ddProtocoloDirector}{Dirección de protocolo} tiene a lo más una \hyperlink{ddSolicitudDirectorExterno}{Solicitud de director externo}.}
+    \brRel{\brRelComposition}{Protocolo}{Una \hyperlink{ddProtocoloDirector}{Dirección de protocolo} pertenece a un \hyperlink{ddProtocolo}{Protocolo}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 521-536; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Registro histórico de cambios o actividades del protocolo.
 \begin{cdtEntidad}{ddProtocoloEvento}{Evento del protocolo}
     \brAttr{ddProtocoloEventoId}{Identificador}{Id}{Identifica el evento.}{Sí} % id
-    \brAttr{ddProtocoloEventoProtocoloId}{Protocolo}{Referencia}{Protocolo al que corresponde el evento.}{Sí} % protocoloId
+    \brAttr{ddProtocoloEventoProtocoloId}{Protocolo}{Llave foránea}{Protocolo al que corresponde el evento.}{Sí} % protocoloId
     \brAttr{ddProtocoloEventoAt}{Fecha del evento}{Fecha y hora}{Momento en que se registra el evento.}{Sí} % at
     \brAttr{ddProtocoloEventoActorId}{Responsable}{Id}{Identificador del usuario que originó el evento.}{Sí} % actorId
     \brAttr{ddProtocoloEventoKind}{Tipo de evento}{Cadena}{Categoría del evento; no tiene enumeración cerrada en Prisma.}{Sí} % kind
     \brAttr{ddProtocoloEventoFromState}{Estado anterior}{Enumeración}{Estado previo del protocolo, cuando exista.}{No} % fromState
     \brAttr{ddProtocoloEventoToState}{Estado posterior}{Enumeración}{Estado resultante del protocolo, cuando exista.}{No} % toState
     \brAttr{ddProtocoloEventoReason}{Motivo}{Cadena}{Explicación del evento, cuando corresponda.}{No} % reason
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Protocolo}{Un \hyperlink{ddProtocoloEvento}{Evento del protocolo} pertenece a un \hyperlink{ddProtocolo}{Protocolo}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 612-636; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Posición de evaluación de un protocolo que puede asignarse a un profesor.
 \begin{cdtEntidad}{ddSinodalSlot}{Lugar de sinodal}
-    \brAttr{ddSinodalSlotProtocoloId}{Protocolo}{Referencia}{Protocolo sujeto a evaluación.}{Sí} % protocoloId
+    \brAttr{ddSinodalSlotProtocoloId}{Protocolo}{Llave foránea}{Protocolo sujeto a evaluación.}{Sí} % protocoloId
     \brAttr{ddSinodalSlotSlot}{Lugar de sinodal}{Entero}{Posición 1, 2 o 3 dentro del protocolo.}{Sí} % slot
-    \brAttr{ddSinodalSlotAcademiaId}{Academia}{Referencia}{Academia asociada a la posición.}{No} % academiaId
+    \brAttr{ddSinodalSlotAcademiaId}{Academia}{Llave foránea}{Academia asociada a la posición.}{No} % academiaId
     \brAttr{ddSinodalSlotPublished}{Publicado}{Booleano}{Indica si se publicó para recibir postulaciones. No puede estar publicado y asignado a la vez.}{Sí} % published
-    \brAttr{ddSinodalSlotSinodalId}{Sinodal}{Referencia}{Profesor asignado. Un profesor no puede ocupar dos lugares en el mismo protocolo.}{No} % sinodalId
+    \brAttr{ddSinodalSlotSinodalId}{Sinodal}{Llave foránea}{Profesor asignado. Un profesor no puede ocupar dos lugares en el mismo protocolo.}{No} % sinodalId
     \brAttr{ddSinodalSlotAssignedAt}{Fecha de asignación}{Fecha y hora}{Momento en que se asignó al sinodal.}{No} % assignedAt
     \brAttr{ddSinodalSlotAssignedById}{Responsable de asignación}{Id}{Identificador del usuario que realizó la asignación.}{No} % assignedById
     \brAttr{ddSinodalSlotDueDate}{Fecha límite}{Fecha}{Último día hábil para entregar la evaluación, cuando se haya establecido.}{No} % dueDate
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Profesor}{Un \hyperlink{ddSinodalSlot}{Lugar de sinodal} puede pertenecer a un \hyperlink{ddProfesor}{Profesor}.}
+    \brRel{\brRelAgregation}{Academia}{Un \hyperlink{ddSinodalSlot}{Lugar de sinodal} puede pertenecer a una \hyperlink{ddAcademia}{Academia}.}
+    \brRel{\brRelComposition}{Protocolo}{Un \hyperlink{ddSinodalSlot}{Lugar de sinodal} pertenece a un \hyperlink{ddProtocolo}{Protocolo}.}
+    \brRel{\brRelComposition}{Postulación de sinodal}{Un \hyperlink{ddSinodalSlot}{Lugar de sinodal} tiene varias \hyperlink{ddSinodalVoluntario}{Postulación de sinodal}.}
+    \brRel{\brRelComposition}{Evaluación de protocolo}{Un \hyperlink{ddSinodalSlot}{Lugar de sinodal} tiene varias \hyperlink{ddSinodalEvaluacion}{Evaluación de protocolo}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 638-650; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Registro de un profesor interesado en ocupar un lugar publicado de sinodal.
 \begin{cdtEntidad}{ddSinodalVoluntario}{Postulación de sinodal}
-    \brAttr{ddSinodalVoluntarioProtocoloId}{Protocolo}{Referencia}{Protocolo al que corresponde el lugar.}{Sí} % protocoloId
+    \brAttr{ddSinodalVoluntarioProtocoloId}{Protocolo}{Llave foránea}{Protocolo al que corresponde el lugar.}{Sí} % protocoloId
     \brAttr{ddSinodalVoluntarioSlot}{Lugar de sinodal}{Entero}{Posición de sinodal a la que se postula.}{Sí} % slot
-    \brAttr{ddSinodalVoluntarioProfesorId}{Profesor}{Referencia}{Profesor interesado; no se repite la combinación de protocolo, lugar y profesor.}{Sí} % profesorId
+    \brAttr{ddSinodalVoluntarioProfesorId}{Profesor}{Llave foránea}{Profesor interesado; no se repite la combinación de protocolo, lugar y profesor.}{Sí} % profesorId
     \brAttr{ddSinodalVoluntarioCreatedAt}{Fecha de postulación}{Fecha y hora}{Momento en que se registró la postulación.}{Sí} % createdAt
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Profesor}{Una \hyperlink{ddSinodalVoluntario}{Postulación de sinodal} pertenece a un \hyperlink{ddProfesor}{Profesor}.}
+    \brRel{\brRelComposition}{Lugar de sinodal}{Una \hyperlink{ddSinodalVoluntario}{Postulación de sinodal} pertenece a un \hyperlink{ddSinodalSlot}{Lugar de sinodal}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 660-676; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Valoración individual de un protocolo realizada por un sinodal en una ronda.
 \begin{cdtEntidad}{ddSinodalEvaluacion}{Evaluación de protocolo}
-    \brAttr{ddSinodalEvaluacionProtocoloId}{Protocolo}{Referencia}{Protocolo evaluado.}{Sí} % protocoloId
+    \brAttr{ddSinodalEvaluacionProtocoloId}{Protocolo}{Llave foránea}{Protocolo evaluado.}{Sí} % protocoloId
     \brAttr{ddSinodalEvaluacionSlot}{Lugar de sinodal}{Entero}{Posición del sinodal que evalúa.}{Sí} % slot
     \brAttr{ddSinodalEvaluacionRound}{Ronda}{Entero}{Ronda 1 o 2. Una evaluación por protocolo, lugar y ronda.}{Sí} % round
-    \brAttr{ddSinodalEvaluacionSinodalId}{Sinodal}{Referencia}{Profesor responsable de la evaluación.}{Sí} % sinodalId
+    \brAttr{ddSinodalEvaluacionSinodalId}{Sinodal}{Llave foránea}{Profesor responsable de la evaluación.}{Sí} % sinodalId
     \brAttr{ddSinodalEvaluacionVerdict}{Resultado individual}{Enumeración}{Aprobado o no aprobado.}{Sí} % verdict
-    \brAttr{ddSinodalEvaluacionArchivoId}{Formato de evaluación}{Referencia}{Archivo que contiene la evaluación individual del sinodal.}{Sí} % archivoId
+    \brAttr{ddSinodalEvaluacionArchivoId}{Formato de evaluación}{Llave foránea}{Archivo que contiene la evaluación individual del sinodal.}{Sí} % archivoId
     \brAttr{ddSinodalEvaluacionCreatedAt}{Fecha de evaluación}{Fecha y hora}{Momento en que se registró la evaluación.}{Sí} % createdAt
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Profesor}{Una \hyperlink{ddSinodalEvaluacion}{Evaluación de protocolo} pertenece a un \hyperlink{ddProfesor}{Profesor}.}
+    \brRel{\brRelAgregation}{Archivo adjunto}{Una \hyperlink{ddSinodalEvaluacion}{Evaluación de protocolo} pertenece a un \hyperlink{ddArchivo}{Archivo adjunto}.}
+    \brRel{\brRelComposition}{Lugar de sinodal}{Una \hyperlink{ddSinodalEvaluacion}{Evaluación de protocolo} pertenece a un \hyperlink{ddSinodalSlot}{Lugar de sinodal}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 679-696; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Resultado formal del proceso de evaluación registrado por el personal de la CATT.
 \begin{cdtEntidad}{ddProtocoloDictamen}{Dictamen de protocolo}
-    \brAttr{ddProtocoloDictamenProtocoloId}{Protocolo}{Referencia}{Protocolo al que corresponde el dictamen.}{Sí} % protocoloId
+    \brAttr{ddProtocoloDictamenProtocoloId}{Protocolo}{Llave foránea}{Protocolo al que corresponde el dictamen.}{Sí} % protocoloId
     \brAttr{ddProtocoloDictamenRound}{Ronda}{Entero}{Ronda 1 o 2; un dictamen por protocolo y ronda.}{Sí} % round
     \brAttr{ddProtocoloDictamenApproved}{Aprobación}{Booleano}{Indica si el protocolo fue aprobado.}{Sí} % approved
     \brAttr{ddProtocoloDictamenReason}{Motivo}{Cadena}{Motivo del resultado, obligatorio y no vacío si no se aprueba; máximo 2000 caracteres.}{No} % reason: obligatorio si el dictamen no se aprueba
-    \brAttr{ddProtocoloDictamenArchivoId}{Documento de dictamen}{Referencia}{Archivo del dictamen emitido.}{Sí} % archivoId
+    \brAttr{ddProtocoloDictamenArchivoId}{Documento de dictamen}{Llave foránea}{Archivo del dictamen emitido.}{Sí} % archivoId
     \brAttr{ddProtocoloDictamenUploadedById}{Responsable del registro}{Id}{Identificador del usuario que registró el dictamen.}{Sí} % uploadedById
     \brAttr{ddProtocoloDictamenCreatedAt}{Fecha de dictamen}{Fecha y hora}{Momento de registro del dictamen.}{Sí} % createdAt
-    \brAttr{ddProtocoloDictamenAcademiaId}{Academia asociada}{Referencia}{Referencia opcional a una academia; su finalidad específica no está documentada en el código revisado.}{No} % academiaId
+    \brAttr{ddProtocoloDictamenAcademiaId}{Academia asociada}{Llave foránea}{Referencia opcional a una academia; su finalidad específica no está documentada en el código revisado.}{No} % academiaId
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Academia}{Un \hyperlink{ddProtocoloDictamen}{Dictamen de protocolo} puede pertenecer a una \hyperlink{ddAcademia}{Academia}.}
+    \brRel{\brRelAgregation}{Archivo adjunto}{Un \hyperlink{ddProtocoloDictamen}{Dictamen de protocolo} pertenece a un \hyperlink{ddArchivo}{Archivo adjunto}.}
+    \brRel{\brRelComposition}{Protocolo}{Un \hyperlink{ddProtocoloDictamen}{Dictamen de protocolo} pertenece a un \hyperlink{ddProtocolo}{Protocolo}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 699-712; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Versión del formato que se conserva cuando un protocolo se reestructura.
 \begin{cdtEntidad}{ddProtocoloFormatoAnterior}{Formato anterior de protocolo}
-    \brAttr{ddProtocoloFormatoAnteriorProtocoloId}{Protocolo}{Referencia}{Protocolo al que pertenece la versión anterior.}{Sí} % protocoloId
+    \brAttr{ddProtocoloFormatoAnteriorProtocoloId}{Protocolo}{Llave foránea}{Protocolo al que pertenece la versión anterior.}{Sí} % protocoloId
     \brAttr{ddProtocoloFormatoAnteriorRound}{Ronda}{Entero}{Ronda a la que correspondía el formato; no se identificó una validación propia de este campo.}{Sí} % round
-    \brAttr{ddProtocoloFormatoAnteriorArchivoId}{Formato anterior}{Referencia}{Archivo conservado; único en esta entidad.}{Sí} % archivoId
+    \brAttr{ddProtocoloFormatoAnteriorArchivoId}{Formato anterior}{Llave foránea}{Archivo conservado; único en esta entidad.}{Sí} % archivoId
     \brAttr{ddProtocoloFormatoAnteriorCreatedAt}{Fecha de registro}{Fecha y hora}{Momento en que se conservó la versión.}{Sí} % createdAt
-    \brAttr{ddProtocoloFormatoAnteriorAcademiaId}{Academia asociada}{Referencia}{Referencia opcional; su finalidad específica no está documentada.}{No} % academiaId
+    \brAttr{ddProtocoloFormatoAnteriorAcademiaId}{Academia asociada}{Llave foránea}{Referencia opcional; su finalidad específica no está documentada.}{No} % academiaId
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Academia}{Un \hyperlink{ddProtocoloFormatoAnterior}{Formato anterior de protocolo} puede pertenecer a una \hyperlink{ddAcademia}{Academia}.}
+    \brRel{\brRelAgregation}{Archivo adjunto}{Un \hyperlink{ddProtocoloFormatoAnterior}{Formato anterior de protocolo} pertenece a un \hyperlink{ddArchivo}{Archivo adjunto}.}
+    \brRel{\brRelComposition}{Protocolo}{Un \hyperlink{ddProtocoloFormatoAnterior}{Formato anterior de protocolo} pertenece a un \hyperlink{ddProtocolo}{Protocolo}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 735-752; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Tema de Trabajo Terminal publicado por un profesor para conocimiento de los alumnos.
 \begin{cdtEntidad}{ddPropuestaProfesor}{Propuesta de protocolo}
     \brAttr{ddPropuestaProfesorId}{Identificador}{Id}{Identifica de manera única la propuesta.}{Sí} % id
-    \brAttr{ddPropuestaProfesorProfesorId}{Profesor proponente}{Referencia}{Profesor que publica la propuesta.}{Sí} % profesorId
+    \brAttr{ddPropuestaProfesorProfesorId}{Profesor proponente}{Llave foránea}{Profesor que publica la propuesta.}{Sí} % profesorId
     \brAttr{ddPropuestaProfesorTitle}{Título}{Cadena}{Título de la propuesta; de 1 a 200 caracteres.}{Sí} % title
     \brAttr{ddPropuestaProfesorDescription}{Descripción}{Cadena}{Descripción del tema; máximo 4000 caracteres, puede estar vacía.}{Sí} % description
     \brAttr{ddPropuestaProfesorState}{Estado}{Enumeración}{Abierta, en desarrollo, cerrada o archivada. Inicialmente abierta.}{Sí} % state
+    \brAttr{ddPropuestaProfesorCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddPropuestaProfesorUpdatedAt}{Última actualización}{Fecha y hora}{Momento de la última actualización del registro.}{Sí} % updatedAt
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Profesor}{Una \hyperlink{ddPropuestaProfesor}{Propuesta de protocolo} pertenece a un \hyperlink{ddProfesor}{Profesor}.}
+    \brRel{\brRelAgregation}{Protocolo}{Una \hyperlink{ddPropuestaProfesor}{Propuesta de protocolo} tiene a lo más un \hyperlink{ddProtocolo}{Protocolo}.}
+    \brRel{\brRelComposition}{Archivo de propuesta}{Una \hyperlink{ddPropuestaProfesor}{Propuesta de protocolo} tiene varios \hyperlink{ddPropuestaArchivo}{Archivo de propuesta}.}
+    \brRel{\brRelComposition}{Solicitud de uso de propuesta}{Una \hyperlink{ddPropuestaProfesor}{Propuesta de protocolo} tiene varias \hyperlink{ddConsulta}{Solicitud de uso de propuesta}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 755-765; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Documento de referencia asociado con una propuesta de protocolo.
 \begin{cdtEntidad}{ddPropuestaArchivo}{Archivo de propuesta}
-    \brAttr{ddPropuestaArchivoPropuestaId}{Propuesta}{Referencia}{Propuesta a la que pertenece el documento; máximo cinco archivos según el contrato.}{Sí} % propuestaId
-    \brAttr{ddPropuestaArchivoArchivoId}{Archivo de referencia}{Referencia}{Archivo asociado; único dentro de esta entidad.}{Sí} % archivoId
+    \brAttr{ddPropuestaArchivoPropuestaId}{Propuesta}{Llave foránea}{Propuesta a la que pertenece el documento; máximo cinco archivos según el contrato.}{Sí} % propuestaId
+    \brAttr{ddPropuestaArchivoArchivoId}{Archivo de referencia}{Llave foránea}{Archivo asociado; único dentro de esta entidad.}{Sí} % archivoId
     \brAttr{ddPropuestaArchivoCreatedAt}{Fecha de registro}{Fecha y hora}{Momento en que se asoció el archivo.}{Sí} % createdAt
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Archivo adjunto}{Un \hyperlink{ddPropuestaArchivo}{Archivo de propuesta} pertenece a un \hyperlink{ddArchivo}{Archivo adjunto}.}
+    \brRel{\brRelComposition}{Propuesta de protocolo}{Un \hyperlink{ddPropuestaArchivo}{Archivo de propuesta} pertenece a una \hyperlink{ddPropuestaProfesor}{Propuesta de protocolo}.}
 \end{cdtEntidad}
 
 % Fuente: schema.prisma, líneas 768-785; restricciones complementarias: extraccion-diccionario-datos.md, sección 2 y 5.
 % Descripción: Petición de un alumno respecto a una propuesta publicada por un profesor.
 \begin{cdtEntidad}{ddConsulta}{Solicitud de uso de propuesta}
     \brAttr{ddConsultaId}{Identificador}{Id}{Identifica de manera única la solicitud.}{Sí} % id
-    \brAttr{ddConsultaPropuestaId}{Propuesta}{Referencia}{Propuesta de protocolo objeto de la petición.}{Sí} % propuestaId
-    \brAttr{ddConsultaAlumnoId}{Alumno}{Referencia}{Alumno solicitante; no se repite la combinación propuesta y alumno.}{Sí} % alumnoId
+    \brAttr{ddConsultaPropuestaId}{Propuesta}{Llave foránea}{Propuesta de protocolo objeto de la petición.}{Sí} % propuestaId
+    \brAttr{ddConsultaAlumnoId}{Alumno}{Llave foránea}{Alumno solicitante; no se repite la combinación propuesta y alumno.}{Sí} % alumnoId
     \brAttr{ddConsultaMessage}{Mensaje de solicitud}{Cadena}{Texto de la petición; de 1 a 2000 caracteres.}{Sí} % message
     \brAttr{ddConsultaState}{Estado}{Enumeración}{Pendiente, aceptada, denegada, retirada, seleccionada o cerrada. Inicialmente pendiente. Máximo 10 consultas pendientes por alumno según la extracción técnica.}{Sí} % state
     \brAttr{ddConsultaResponse}{Respuesta}{Cadena}{Respuesta a la solicitud, cuando exista; de 1 a 1000 caracteres.}{No} % response
     \brAttr{ddConsultaCreatedAt}{Fecha de solicitud}{Fecha y hora}{Momento en que se registró la solicitud.}{Sí} % createdAt
+    \brAttr{ddConsultaUpdatedAt}{Última actualización}{Fecha y hora}{Momento de la última actualización del registro.}{Sí} % updatedAt
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Alumno}{Una \hyperlink{ddConsulta}{Solicitud de uso de propuesta} pertenece a un \hyperlink{ddAlumno}{Alumno}.}
+    \brRel{\brRelComposition}{Propuesta de protocolo}{Una \hyperlink{ddConsulta}{Solicitud de uso de propuesta} pertenece a una \hyperlink{ddPropuestaProfesor}{Propuesta de protocolo}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo UserSocial).
+% Descripción: Red social de contacto de un usuario.
+\begin{cdtEntidad}{ddUserSocial}{Red social de contacto}
+    \brAttr{ddUserSocialId}{Identificador}{Id}{Identifica de manera única la red social.}{Sí} % id
+    \brAttr{ddUserSocialUserId}{Usuario}{Llave foránea}{Usuario al que pertenece la red social.}{Sí} % userId
+    \brAttr{ddUserSocialUrl}{Enlace}{Cadena}{Enlace a la red social del usuario.}{Sí} % url
+    \brAttr{ddUserSocialLabel}{Etiqueta}{Cadena}{Descripción de la red social.}{Sí} % label
+    \brAttr{ddUserSocialIsPublic}{Visibilidad}{Booleano}{Indica si la red social es pública. Inicialmente verdadero.}{Sí} % isPublic
+    \brAttr{ddUserSocialCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddUserSocialUpdatedAt}{Última actualización}{Fecha y hora}{Momento de la última actualización del registro.}{Sí} % updatedAt
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Usuario}{Una \hyperlink{ddUserSocial}{Red social de contacto} pertenece a un \hyperlink{ddUser}{Usuario}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo Conversation).
+% Descripción: Canal de comunicación entre personas; inicia a partir de una solicitud aceptada.
+\begin{cdtEntidad}{ddConversation}{Conversación}
+    \brAttr{ddConversationId}{Identificador}{Id}{Identifica de manera única la conversación.}{Sí} % id
+    \brAttr{ddConversationKind}{Tipo de conversación}{Enumeración}{Directa, o canal (chat de una ejecución: sus alumnos y directores).}{Sí} % kind
+    \brAttr{ddConversationState}{Estado}{Enumeración}{Abierta o cerrada. Inicialmente abierta.}{Sí} % state
+    \brAttr{ddConversationOriginType}{Tipo de origen}{Cadena}{Tipo de la solicitud aceptada que dio inicio a la conversación.}{Sí} % originType
+    \brAttr{ddConversationOriginId}{Identificador de origen}{Id}{Identificador del origen; único junto con el tipo de origen.}{Sí} % originId
+    \brAttr{ddConversationCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddConversationClosedAt}{Fecha de cierre}{Fecha y hora}{Momento en que se cerró la conversación.}{No} % closedAt
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Participante de conversación}{Una \hyperlink{ddConversation}{Conversación} tiene varios \hyperlink{ddConversationParticipant}{Participante de conversación}.}
+    \brRel{\brRelComposition}{Mensaje}{Una \hyperlink{ddConversation}{Conversación} tiene varios \hyperlink{ddMessage}{Mensaje}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo ConversationParticipant).
+% Descripción: Participación de un usuario en una conversación.
+\begin{cdtEntidad}{ddConversationParticipant}{Participante de conversación}
+    \brAttr{ddConversationParticipantConversationId}{Conversación}{Llave foránea}{Conversación en la que participa el usuario.}{Sí} % conversationId
+    \brAttr{ddConversationParticipantUserId}{Usuario}{Llave foránea}{Usuario participante; no se repite la combinación conversación y usuario.}{Sí} % userId
+    \brAttr{ddConversationParticipantLastReadAt}{Última lectura}{Fecha y hora}{Los mensajes enviados por otros después de este momento no están leídos. Inicialmente la fecha y hora actual.}{Sí} % lastReadAt
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Conversación}{Un \hyperlink{ddConversationParticipant}{Participante de conversación} pertenece a una \hyperlink{ddConversation}{Conversación}.}
+    \brRel{\brRelAgregation}{Usuario}{Un \hyperlink{ddConversationParticipant}{Participante de conversación} pertenece a un \hyperlink{ddUser}{Usuario}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo Message).
+% Descripción: Mensaje de una conversación. Al borrarlo se vacía el texto y queda como marca.
+\begin{cdtEntidad}{ddMessage}{Mensaje}
+    \brAttr{ddMessageId}{Identificador}{Id}{Identifica de manera única el mensaje.}{Sí} % id
+    \brAttr{ddMessageConversationId}{Conversación}{Llave foránea}{Conversación a la que pertenece el mensaje.}{Sí} % conversationId
+    \brAttr{ddMessageAuthorId}{Autor}{Llave foránea}{Usuario que escribió el mensaje.}{Sí} % authorId
+    \brAttr{ddMessageBody}{Texto}{Cadena}{Texto del mensaje; se vacía al borrarlo.}{Sí} % body
+    \brAttr{ddMessageCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddMessageEditedAt}{Fecha de edición}{Fecha y hora}{Momento de la última edición.}{No} % editedAt
+    \brAttr{ddMessageDeletedAt}{Fecha de borrado}{Fecha y hora}{Momento del borrado; la fila queda como marca.}{No} % deletedAt
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Conversación}{Un \hyperlink{ddMessage}{Mensaje} pertenece a una \hyperlink{ddConversation}{Conversación}.}
+    \brRel{\brRelAgregation}{Usuario}{Un \hyperlink{ddMessage}{Mensaje} pertenece a un \hyperlink{ddUser}{Usuario}.}
+    \brRel{\brRelComposition}{Adjunto de mensaje}{Un \hyperlink{ddMessage}{Mensaje} tiene varios \hyperlink{ddMessageAttachment}{Adjunto de mensaje}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo MessageAttachment).
+% Descripción: Archivo adjunto a un mensaje.
+\begin{cdtEntidad}{ddMessageAttachment}{Adjunto de mensaje}
+    \brAttr{ddMessageAttachmentMessageId}{Mensaje}{Llave foránea}{Mensaje al que se adjunta el archivo.}{Sí} % messageId
+    \brAttr{ddMessageAttachmentArchivoId}{Archivo}{Llave foránea}{Archivo adjunto; único en esta entidad.}{Sí} % archivoId
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Archivo adjunto}{Un \hyperlink{ddMessageAttachment}{Adjunto de mensaje} pertenece a un \hyperlink{ddArchivo}{Archivo adjunto}.}
+    \brRel{\brRelComposition}{Mensaje}{Un \hyperlink{ddMessageAttachment}{Adjunto de mensaje} pertenece a un \hyperlink{ddMessage}{Mensaje}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo Notification).
+% Descripción: Aviso individual que una persona debe conocer; los datos adicionales solo contienen identificadores.
+\begin{cdtEntidad}{ddNotification}{Notificación}
+    \brAttr{ddNotificationId}{Identificador}{Id}{Identifica de manera única la notificación.}{Sí} % id
+    \brAttr{ddNotificationUserId}{Destinatario}{Llave foránea}{Usuario destinatario.}{Sí} % userId
+    \brAttr{ddNotificationType}{Tipo}{Cadena}{Tipo del evento que la originó.}{Sí} % type
+    \brAttr{ddNotificationCategory}{Categoría}{Cadena}{Categoría de la notificación.}{Sí} % category
+    \brAttr{ddNotificationTitle}{Título}{Cadena}{Título de la notificación.}{Sí} % title
+    \brAttr{ddNotificationBody}{Texto}{Cadena}{Texto de la notificación.}{Sí} % body
+    \brAttr{ddNotificationUrl}{Enlace}{Cadena}{Enlace al que dirige la notificación.}{Sí} % url
+    \brAttr{ddNotificationData}{Datos}{JSON}{Datos adicionales; solo contienen identificadores. Inicialmente vacío.}{Sí} % data
+    \brAttr{ddNotificationGroupKey}{Llave de agrupación}{Cadena}{Mientras no se lea, la misma llave actualiza la fila en lugar de agregar otra.}{No} % groupKey
+    \brAttr{ddNotificationCount}{Eventos agrupados}{Entero}{Número de eventos agrupados en la fila. Inicialmente 1.}{Sí} % count
+    \brAttr{ddNotificationDedupeKey}{Llave de deduplicación}{Cadena}{Una repetición de la misma llave para el mismo usuario se ignora.}{No} % dedupeKey
+    \brAttr{ddNotificationCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddNotificationReadAt}{Fecha de lectura}{Fecha y hora}{Momento en que se leyó la notificación.}{No} % readAt
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Usuario}{Una \hyperlink{ddNotification}{Notificación} pertenece a un \hyperlink{ddUser}{Usuario}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo PushSubscription).
+% Descripción: Navegador que aceptó recibir notificaciones Web Push para una persona.
+\begin{cdtEntidad}{ddPushSubscription}{Suscripción push}
+    \brAttr{ddPushSubscriptionId}{Identificador}{Id}{Identifica de manera única la suscripción.}{Sí} % id
+    \brAttr{ddPushSubscriptionUserId}{Usuario}{Llave foránea}{Persona que aceptó recibir notificaciones; si otra persona inicia sesión en el mismo navegador, la suscripción se reasigna.}{Sí} % userId
+    \brAttr{ddPushSubscriptionEndpoint}{Punto de conexión}{Cadena}{Identifica al navegador; único.}{Sí} % endpoint
+    \brAttr{ddPushSubscriptionUserAgent}{Agente de usuario}{Cadena}{Agente de usuario del navegador.}{No} % userAgent
+    \brAttr{ddPushSubscriptionCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddPushSubscriptionLastSuccessAt}{Último envío exitoso}{Fecha y hora}{Momento del último envío exitoso.}{No} % lastSuccessAt
+    \brAttr{ddPushSubscriptionFailures}{Envíos fallidos}{Entero}{Envíos fallidos desde el último éxito. Inicialmente 0.}{Sí} % failures
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Usuario}{Una \hyperlink{ddPushSubscription}{Suscripción push} pertenece a un \hyperlink{ddUser}{Usuario}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo Grupo).
+% Descripción: Clase de una etapa de TT en un periodo, encabezada por un profesor titular.
+\begin{cdtEntidad}{ddGrupo}{Grupo}
+    \brAttr{ddGrupoId}{Identificador}{Id}{Identifica de manera única el grupo.}{Sí} % id
+    \brAttr{ddGrupoCode}{Código}{Cadena}{Código del grupo; texto libre, único sin distinguir mayúsculas.}{Sí} % code
+    \brAttr{ddGrupoStage}{Etapa}{Enumeración}{Etapa de TT a la que da seguimiento el grupo: TT-I, TT-II o TTR.}{Sí} % stage
+    \brAttr{ddGrupoPeriodoId}{Periodo escolar}{Llave foránea}{Periodo del grupo.}{Sí} % periodoId
+    \brAttr{ddGrupoStartsOn}{Fecha de inicio}{Fecha}{Día de inicio; dentro del periodo.}{Sí} % startsOn
+    \brAttr{ddGrupoEndsOn}{Fecha de término}{Fecha}{Día de fin; igual o posterior al inicio.}{Sí} % endsOn
+    \brAttr{ddGrupoTitularId}{Profesor titular}{Llave foránea}{Profesor titular del grupo.}{Sí} % titularId
+    \brAttr{ddGrupoState}{Estado}{Enumeración}{Borrador o publicado. Inicialmente borrador.}{Sí} % state
+    \brAttr{ddGrupoCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddGrupoUpdatedAt}{Última actualización}{Fecha y hora}{Momento de la última actualización del registro.}{Sí} % updatedAt
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Profesor}{Un \hyperlink{ddGrupo}{Grupo} pertenece a un \hyperlink{ddProfesor}{Profesor}.}
+    \brRel{\brRelAgregation}{Periodo escolar}{Un \hyperlink{ddGrupo}{Grupo} pertenece a un \hyperlink{ddPeriodo}{Periodo escolar}.}
+    \brRel{\brRelAgregation}{Ejecución}{Un \hyperlink{ddGrupo}{Grupo} tiene varias \hyperlink{ddEjecucion}{Ejecución}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo Ejecucion).
+% Descripción: Un protocolo cursando una etapa en un grupo, con su profesor de seguimiento.
+\begin{cdtEntidad}{ddEjecucion}{Ejecución}
+    \brAttr{ddEjecucionId}{Identificador}{Id}{Identifica de manera única la ejecución.}{Sí} % id
+    \brAttr{ddEjecucionGrupoId}{Grupo}{Llave foránea}{Grupo en el que corre la ejecución.}{Sí} % grupoId
+    \brAttr{ddEjecucionProtocoloId}{Protocolo}{Llave foránea}{Protocolo que cursa la etapa; un protocolo cursa una etapa una sola vez.}{Sí} % protocoloId
+    \brAttr{ddEjecucionStage}{Etapa}{Enumeración}{Copia de la etapa del grupo.}{Sí} % stage
+    \brAttr{ddEjecucionSeguimientoId}{Profesor de seguimiento}{Llave foránea}{Profesor que da seguimiento a la ejecución.}{Sí} % seguimientoId
+    \brAttr{ddEjecucionState}{Estado}{Enumeración}{Asignada, en curso o finalizada. Inicialmente asignada.}{Sí} % state
+    \brAttr{ddEjecucionAssignedAt}{Fecha de asignación}{Fecha y hora}{Momento de asignación al grupo. Inicialmente la fecha y hora actual.}{Sí} % assignedAt
+    \brAttr{ddEjecucionStartedAt}{Fecha de inicio}{Fecha y hora}{Momento de inicio de la ejecución.}{No} % startedAt
+    \brAttr{ddEjecucionFinalizedAt}{Fecha de finalización}{Fecha y hora}{Momento de finalización de la ejecución.}{No} % finalizedAt
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Profesor}{Una \hyperlink{ddEjecucion}{Ejecución} pertenece a un \hyperlink{ddProfesor}{Profesor}.}
+    \brRel{\brRelAgregation}{Protocolo}{Una \hyperlink{ddEjecucion}{Ejecución} pertenece a un \hyperlink{ddProtocolo}{Protocolo}.}
+    \brRel{\brRelAgregation}{Grupo}{Una \hyperlink{ddEjecucion}{Ejecución} pertenece a un \hyperlink{ddGrupo}{Grupo}.}
+    \brRel{\brRelComposition}{Intento}{Una \hyperlink{ddEjecucion}{Ejecución} tiene varios \hyperlink{ddIntento}{Intento}.}
+    \brRel{\brRelAgregation}{Publicación del canal}{Una \hyperlink{ddEjecucion}{Ejecución} tiene varias \hyperlink{ddCanalItem}{Publicación del canal}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo Intento).
+% Descripción: Participación de un alumno en una ejecución, con sus calificaciones.
+\begin{cdtEntidad}{ddIntento}{Intento}
+    \brAttr{ddIntentoEjecucionId}{Ejecución}{Llave foránea}{Ejecución en la que participa el alumno.}{Sí} % ejecucionId
+    \brAttr{ddIntentoAlumnoId}{Alumno}{Llave foránea}{Alumno evaluado; no se repite la combinación ejecución y alumno.}{Sí} % alumnoId
+    \brAttr{ddIntentoSeguimientoGrade}{Calificación de seguimiento}{Entero}{Entero de 0 a 2, capturado por el profesor de seguimiento.}{No} % seguimientoGrade
+    \brAttr{ddIntentoPresentationGrade}{Calificación de presentación}{Entero}{Entero de 0 a 8, capturado por un director.}{No} % presentationGrade
+    \brAttr{ddIntentoFinalGrade}{Calificación final}{Entero}{Suma de ambas, de 0 a 10, escrita cuando el titular finaliza.}{No} % finalGrade
+    \brAttr{ddIntentoPassed}{Aprobado}{Booleano}{Se establece al finalizar la ejecución: verdadero si la calificación final es 6 o más.}{No} % passed
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Alumno}{Un \hyperlink{ddIntento}{Intento} pertenece a un \hyperlink{ddAlumno}{Alumno}.}
+    \brRel{\brRelComposition}{Ejecución}{Un \hyperlink{ddIntento}{Intento} pertenece a una \hyperlink{ddEjecucion}{Ejecución}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo CanalItem).
+% Descripción: Publicación en el canal de una ejecución: anuncio, tarea o reunión.
+\begin{cdtEntidad}{ddCanalItem}{Publicación del canal}
+    \brAttr{ddCanalItemId}{Identificador}{Id}{Identifica de manera única la publicación.}{Sí} % id
+    \brAttr{ddCanalItemEjecucionId}{Ejecución}{Llave foránea}{Ejecución a cuyo canal pertenece la publicación.}{Sí} % ejecucionId
+    \brAttr{ddCanalItemKind}{Tipo de publicación}{Enumeración}{Anuncio, tarea o reunión.}{Sí} % kind
+    \brAttr{ddCanalItemAuthorId}{Autor}{Llave foránea}{Usuario que realizó la publicación.}{Sí} % authorId
+    \brAttr{ddCanalItemAuthorRole}{Rol del autor}{Enumeración}{Rol con el que publicó el autor.}{Sí} % authorRole
+    \brAttr{ddCanalItemTitle}{Título}{Cadena}{Título de la publicación.}{Sí} % title
+    \brAttr{ddCanalItemBody}{Contenido}{Cadena}{Contenido de la publicación.}{Sí} % body
+    \brAttr{ddCanalItemVisibleRoles}{Roles con visibilidad}{Lista de enumeración}{Roles, además de los alumnos (que siempre la ven), que pueden ver la publicación.}{Sí} % visibleRoles
+    \brAttr{ddCanalItemCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddCanalItemEditedAt}{Fecha de edición}{Fecha y hora}{Momento de la última edición.}{No} % editedAt
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Ejecución}{Una \hyperlink{ddCanalItem}{Publicación del canal} pertenece a una \hyperlink{ddEjecucion}{Ejecución}.}
+    \brRel{\brRelAgregation}{Usuario}{Una \hyperlink{ddCanalItem}{Publicación del canal} pertenece a un \hyperlink{ddUser}{Usuario}.}
+    \brRel{\brRelComposition}{Archivo de publicación}{Una \hyperlink{ddCanalItem}{Publicación del canal} tiene varios \hyperlink{ddCanalItemArchivo}{Archivo de publicación}.}
+    \brRel{\brRelComposition}{Comentario del canal}{Una \hyperlink{ddCanalItem}{Publicación del canal} tiene varios \hyperlink{ddCanalComentario}{Comentario del canal}.}
+    \brRel{\brRelComposition}{Tarea del canal}{Una \hyperlink{ddCanalItem}{Publicación del canal} tiene a lo más una \hyperlink{ddCanalTarea}{Tarea del canal}.}
+    \brRel{\brRelComposition}{Reunión del canal}{Una \hyperlink{ddCanalItem}{Publicación del canal} tiene a lo más una \hyperlink{ddCanalReunion}{Reunión del canal}.}
+    \brRel{\brRelComposition}{Asistencia a reunión}{Una \hyperlink{ddCanalItem}{Publicación del canal} tiene varias \hyperlink{ddCanalAsistencia}{Asistencia a reunión}.}
+    \brRel{\brRelComposition}{Entrega de tarea}{Una \hyperlink{ddCanalItem}{Publicación del canal} tiene a lo más una \hyperlink{ddCanalEntrega}{Entrega de tarea}.}
+    \brRel{\brRelComposition}{Calificación de tarea}{Una \hyperlink{ddCanalItem}{Publicación del canal} tiene varias \hyperlink{ddCanalCalificacion}{Calificación de tarea}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo CanalItemArchivo).
+% Descripción: Archivo adjunto a una publicación del canal.
+\begin{cdtEntidad}{ddCanalItemArchivo}{Archivo de publicación}
+    \brAttr{ddCanalItemArchivoItemId}{Publicación}{Llave foránea}{Publicación a la que se adjunta el archivo.}{Sí} % itemId
+    \brAttr{ddCanalItemArchivoArchivoId}{Archivo}{Llave foránea}{Archivo adjunto; único en esta entidad.}{Sí} % archivoId
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Archivo adjunto}{Un \hyperlink{ddCanalItemArchivo}{Archivo de publicación} pertenece a un \hyperlink{ddArchivo}{Archivo adjunto}.}
+    \brRel{\brRelComposition}{Publicación del canal}{Un \hyperlink{ddCanalItemArchivo}{Archivo de publicación} pertenece a una \hyperlink{ddCanalItem}{Publicación del canal}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo CanalComentario).
+% Descripción: Comentario en una publicación; al borrarlo se vacía el texto y queda como marca.
+\begin{cdtEntidad}{ddCanalComentario}{Comentario del canal}
+    \brAttr{ddCanalComentarioId}{Identificador}{Id}{Identifica de manera única el comentario.}{Sí} % id
+    \brAttr{ddCanalComentarioItemId}{Publicación}{Llave foránea}{Publicación comentada.}{Sí} % itemId
+    \brAttr{ddCanalComentarioAuthorId}{Autor}{Llave foránea}{Usuario que escribió el comentario.}{Sí} % authorId
+    \brAttr{ddCanalComentarioBody}{Texto}{Cadena}{Texto del comentario; se vacía al borrarlo.}{Sí} % body
+    \brAttr{ddCanalComentarioCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddCanalComentarioEditedAt}{Fecha de edición}{Fecha y hora}{Momento de la última edición.}{No} % editedAt
+    \brAttr{ddCanalComentarioDeletedAt}{Fecha de borrado}{Fecha y hora}{Momento del borrado; la fila queda como marca.}{No} % deletedAt
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Usuario}{Un \hyperlink{ddCanalComentario}{Comentario del canal} pertenece a un \hyperlink{ddUser}{Usuario}.}
+    \brRel{\brRelComposition}{Publicación del canal}{Un \hyperlink{ddCanalComentario}{Comentario del canal} pertenece a una \hyperlink{ddCanalItem}{Publicación del canal}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo CanalTarea).
+% Descripción: Datos que convierten una publicación en una tarea.
+\begin{cdtEntidad}{ddCanalTarea}{Tarea del canal}
+    \brAttr{ddCanalTareaItemId}{Publicación}{Llave foránea}{Publicación que es una tarea; único.}{Sí} % itemId
+    \brAttr{ddCanalTareaDueOn}{Fecha de entrega}{Fecha}{Día de entrega, inclusivo; entregar después está permitido y se marca como tardío.}{No} % dueOn
+    \brAttr{ddCanalTareaMaxPoints}{Puntos máximos}{Entero}{Puntos máximos; con rúbrica es la suma de sus criterios.}{No} % maxPoints
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Publicación del canal}{Una \hyperlink{ddCanalTarea}{Tarea del canal} pertenece a una \hyperlink{ddCanalItem}{Publicación del canal}.}
+    \brRel{\brRelComposition}{Criterio de rúbrica}{Una \hyperlink{ddCanalTarea}{Tarea del canal} tiene varios \hyperlink{ddCanalCriterio}{Criterio de rúbrica}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo CanalCriterio).
+% Descripción: Criterio de la rúbrica de una tarea.
+\begin{cdtEntidad}{ddCanalCriterio}{Criterio de rúbrica}
+    \brAttr{ddCanalCriterioId}{Identificador}{Id}{Identifica de manera única el criterio.}{Sí} % id
+    \brAttr{ddCanalCriterioItemId}{Tarea}{Llave foránea}{Tarea a la que pertenece el criterio.}{Sí} % itemId
+    \brAttr{ddCanalCriterioPosition}{Posición}{Entero}{Posición del criterio dentro de la rúbrica; única por tarea.}{Sí} % position
+    \brAttr{ddCanalCriterioTitle}{Título}{Cadena}{Título del criterio.}{Sí} % title
+    \brAttr{ddCanalCriterioMaxPoints}{Puntos máximos}{Entero}{Puntos máximos del criterio.}{Sí} % maxPoints
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Tarea del canal}{Un \hyperlink{ddCanalCriterio}{Criterio de rúbrica} pertenece a una \hyperlink{ddCanalTarea}{Tarea del canal}.}
+    \brRel{\brRelComposition}{Calificación por criterio}{Un \hyperlink{ddCanalCriterio}{Criterio de rúbrica} tiene varias \hyperlink{ddCanalCalificacionCriterio}{Calificación por criterio}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo CanalEntrega).
+% Descripción: Entrega única del equipo para una tarea; puede reemplazarse hasta que se califique.
+\begin{cdtEntidad}{ddCanalEntrega}{Entrega de tarea}
+    \brAttr{ddCanalEntregaItemId}{Tarea}{Llave foránea}{Tarea entregada; una entrega por equipo.}{Sí} % itemId
+    \brAttr{ddCanalEntregaSubmittedById}{Usuario que entregó}{Llave foránea}{Usuario que realizó la entrega.}{Sí} % submittedById
+    \brAttr{ddCanalEntregaText}{Texto}{Cadena}{Texto de la entrega.}{Sí} % text
+    \brAttr{ddCanalEntregaSubmittedAt}{Fecha de entrega}{Fecha y hora}{Momento de la entrega.}{Sí} % submittedAt
+    \brAttr{ddCanalEntregaSubmittedOn}{Día de entrega}{Fecha}{Día hábil usado para saber si la entrega es tardía.}{Sí} % submittedOn
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Usuario}{Una \hyperlink{ddCanalEntrega}{Entrega de tarea} pertenece a un \hyperlink{ddUser}{Usuario}.}
+    \brRel{\brRelComposition}{Publicación del canal}{Una \hyperlink{ddCanalEntrega}{Entrega de tarea} pertenece a una \hyperlink{ddCanalItem}{Publicación del canal}.}
+    \brRel{\brRelComposition}{Archivo de entrega}{Una \hyperlink{ddCanalEntrega}{Entrega de tarea} tiene varios \hyperlink{ddCanalEntregaArchivo}{Archivo de entrega}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo CanalEntregaArchivo).
+% Descripción: Archivo adjunto a una entrega.
+\begin{cdtEntidad}{ddCanalEntregaArchivo}{Archivo de entrega}
+    \brAttr{ddCanalEntregaArchivoItemId}{Entrega}{Llave foránea}{Entrega a la que se adjunta el archivo.}{Sí} % itemId
+    \brAttr{ddCanalEntregaArchivoArchivoId}{Archivo}{Llave foránea}{Archivo adjunto; único en esta entidad.}{Sí} % archivoId
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Archivo adjunto}{Un \hyperlink{ddCanalEntregaArchivo}{Archivo de entrega} pertenece a un \hyperlink{ddArchivo}{Archivo adjunto}.}
+    \brRel{\brRelComposition}{Entrega de tarea}{Un \hyperlink{ddCanalEntregaArchivo}{Archivo de entrega} pertenece a una \hyperlink{ddCanalEntrega}{Entrega de tarea}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo CanalCalificacion).
+% Descripción: Calificación de un alumno para una tarea; con rúbrica, la suma de sus puntajes.
+\begin{cdtEntidad}{ddCanalCalificacion}{Calificación de tarea}
+    \brAttr{ddCanalCalificacionItemId}{Tarea}{Llave foránea}{Tarea calificada.}{Sí} % itemId
+    \brAttr{ddCanalCalificacionAlumnoId}{Alumno}{Llave foránea}{Alumno calificado; no se repite la combinación tarea y alumno.}{Sí} % alumnoId
+    \brAttr{ddCanalCalificacionPoints}{Puntos}{Entero}{Puntos enteros; con rúbrica, la suma de sus puntajes.}{Sí} % points
+    \brAttr{ddCanalCalificacionComment}{Comentario}{Cadena}{Comentario de la calificación. Inicialmente vacío.}{Sí} % comment
+    \brAttr{ddCanalCalificacionGradedById}{Calificado por}{Llave foránea}{Usuario que calificó.}{Sí} % gradedById
+    \brAttr{ddCanalCalificacionGradedAt}{Fecha de calificación}{Fecha y hora}{Momento de la calificación.}{Sí} % gradedAt
+    \brAttr{ddCanalCalificacionUpdatedAt}{Última actualización}{Fecha y hora}{Momento de la última actualización del registro.}{Sí} % updatedAt
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Alumno}{Una \hyperlink{ddCanalCalificacion}{Calificación de tarea} pertenece a un \hyperlink{ddAlumno}{Alumno}.}
+    \brRel{\brRelAgregation}{Usuario}{Una \hyperlink{ddCanalCalificacion}{Calificación de tarea} fue calificada por un \hyperlink{ddUser}{Usuario}.}
+    \brRel{\brRelComposition}{Publicación del canal}{Una \hyperlink{ddCanalCalificacion}{Calificación de tarea} pertenece a una \hyperlink{ddCanalItem}{Publicación del canal}.}
+    \brRel{\brRelComposition}{Calificación por criterio}{Una \hyperlink{ddCanalCalificacion}{Calificación de tarea} tiene varias \hyperlink{ddCanalCalificacionCriterio}{Calificación por criterio}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo CanalCalificacionCriterio).
+% Descripción: Puntaje de un alumno en un criterio de la rúbrica.
+\begin{cdtEntidad}{ddCanalCalificacionCriterio}{Calificación por criterio}
+    \brAttr{ddCanalCalificacionCriterioItemId}{Tarea}{Llave foránea}{Tarea; junto con el alumno forma la llave hacia la calificación.}{Sí} % itemId
+    \brAttr{ddCanalCalificacionCriterioAlumnoId}{Alumno}{Llave foránea}{Alumno; junto con la tarea forma la llave hacia la calificación.}{Sí} % alumnoId
+    \brAttr{ddCanalCalificacionCriterioCriterioId}{Criterio}{Llave foránea}{Criterio calificado.}{Sí} % criterioId
+    \brAttr{ddCanalCalificacionCriterioPoints}{Puntos}{Entero}{Puntos otorgados en el criterio.}{Sí} % points
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Criterio de rúbrica}{Una \hyperlink{ddCanalCalificacionCriterio}{Calificación por criterio} pertenece a un \hyperlink{ddCanalCriterio}{Criterio de rúbrica}.}
+    \brRel{\brRelComposition}{Calificación de tarea}{Una \hyperlink{ddCanalCalificacionCriterio}{Calificación por criterio} pertenece a una \hyperlink{ddCanalCalificacion}{Calificación de tarea}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo CanalReunion).
+% Descripción: Datos que convierten una publicación en una reunión: día, hora y lugar o enlace.
+\begin{cdtEntidad}{ddCanalReunion}{Reunión del canal}
+    \brAttr{ddCanalReunionItemId}{Publicación}{Llave foránea}{Publicación que es una reunión; único.}{Sí} % itemId
+    \brAttr{ddCanalReunionHeldOn}{Día}{Fecha}{Día de la reunión.}{Sí} % heldOn
+    \brAttr{ddCanalReunionHeldAt}{Hora}{Cadena}{Hora de la reunión en formato HH:MM, reloj de la institución.}{Sí} % heldAt
+    \brAttr{ddCanalReunionPlace}{Lugar o enlace}{Cadena}{Lugar o enlace de la reunión. Inicialmente vacío.}{Sí} % place
+    \brAttr{ddCanalReunionInvitedRoles}{Roles invitados}{Lista de enumeración}{Invitados: todos los que tengan alguno de estos roles, alumnos incluidos.}{Sí} % invitedRoles
+    \cdtEntityRelSection
+    \brRel{\brRelComposition}{Publicación del canal}{Una \hyperlink{ddCanalReunion}{Reunión del canal} pertenece a una \hyperlink{ddCanalItem}{Publicación del canal}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo CanalAsistencia).
+% Descripción: Asistencia de un invitado a una reunión, registrada por el autor de la reunión.
+\begin{cdtEntidad}{ddCanalAsistencia}{Asistencia a reunión}
+    \brAttr{ddCanalAsistenciaItemId}{Reunión}{Llave foránea}{Reunión a la que se invita.}{Sí} % itemId
+    \brAttr{ddCanalAsistenciaUserId}{Usuario invitado}{Llave foránea}{Usuario invitado; no se repite la combinación reunión y usuario.}{Sí} % userId
+    \brAttr{ddCanalAsistenciaStatus}{Asistencia}{Enumeración}{Presente, ausente o justificado; registrada por el autor, nula hasta entonces.}{No} % status
+    \brAttr{ddCanalAsistenciaWillAttend}{Confirmación}{Booleano}{Respuesta del propio invitado.}{No} % willAttend
+    \brAttr{ddCanalAsistenciaMarkedAt}{Fecha de registro}{Fecha y hora}{Momento del registro.}{Sí} % markedAt
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Usuario}{Una \hyperlink{ddCanalAsistencia}{Asistencia a reunión} pertenece a un \hyperlink{ddUser}{Usuario}.}
+    \brRel{\brRelComposition}{Publicación del canal}{Una \hyperlink{ddCanalAsistencia}{Asistencia a reunión} pertenece a una \hyperlink{ddCanalItem}{Publicación del canal}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo Aviso).
+% Descripción: Anuncio del personal de la CATT; una audiencia vacía significa todos los roles.
+\begin{cdtEntidad}{ddAviso}{Aviso}
+    \brAttr{ddAvisoId}{Identificador}{Id}{Identifica de manera única el aviso.}{Sí} % id
+    \brAttr{ddAvisoAuthorId}{Autor}{Llave foránea}{Usuario del personal de la CATT que publicó el aviso.}{Sí} % authorId
+    \brAttr{ddAvisoTitle}{Título}{Cadena}{Título del aviso.}{Sí} % title
+    \brAttr{ddAvisoBody}{Contenido}{Cadena}{Contenido del aviso. Inicialmente vacío.}{Sí} % body
+    \brAttr{ddAvisoAudience}{Audiencia}{Lista de enumeración}{Tipos de usuario destinatarios; vacío significa todos.}{Sí} % audience
+    \brAttr{ddAvisoPinned}{Fijado}{Booleano}{Indica si el aviso está fijado. Inicialmente falso.}{Sí} % pinned
+    \brAttr{ddAvisoExpiresOn}{Fecha de vencimiento}{Fecha}{Último día en que se muestra a los lectores; nulo significa sin vencimiento.}{No} % expiresOn
+    \brAttr{ddAvisoImagenId}{Imagen}{Llave foránea}{Imagen original del aviso; única.}{No} % imagenId
+    \brAttr{ddAvisoImagenFeedId}{Imagen reducida}{Llave foránea}{Copia reducida de la imagen para el listado; única.}{No} % imagenFeedId
+    \brAttr{ddAvisoCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \brAttr{ddAvisoUpdatedAt}{Última actualización}{Fecha y hora}{Momento de la última actualización del registro.}{Sí} % updatedAt
+    \brAttr{ddAvisoEditedAt}{Fecha de edición}{Fecha y hora}{Se establece cuando el texto, la audiencia o los archivos cambian tras publicar.}{No} % editedAt
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Archivo adjunto}{Un \hyperlink{ddAviso}{Aviso} puede tener como imagen un \hyperlink{ddArchivo}{Archivo adjunto}.}
+    \brRel{\brRelAgregation}{Archivo adjunto}{Un \hyperlink{ddAviso}{Aviso} puede tener como imagen reducida un \hyperlink{ddArchivo}{Archivo adjunto}.}
+    \brRel{\brRelAgregation}{Usuario}{Un \hyperlink{ddAviso}{Aviso} pertenece a un \hyperlink{ddUser}{Usuario}.}
+    \brRel{\brRelComposition}{Archivo de aviso}{Un \hyperlink{ddAviso}{Aviso} tiene varios \hyperlink{ddAvisoArchivo}{Archivo de aviso}.}
+\end{cdtEntidad}
+
+% Fuente: schema.prisma (modelo AvisoArchivo).
+% Descripción: PDF adjunto a un aviso.
+\begin{cdtEntidad}{ddAvisoArchivo}{Archivo de aviso}
+    \brAttr{ddAvisoArchivoAvisoId}{Aviso}{Llave foránea}{Aviso al que se adjunta el PDF.}{Sí} % avisoId
+    \brAttr{ddAvisoArchivoArchivoId}{Archivo}{Llave foránea}{Archivo PDF adjunto; único en esta entidad.}{Sí} % archivoId
+    \brAttr{ddAvisoArchivoCreatedAt}{Fecha de creación}{Fecha y hora}{Momento de creación del registro.}{Sí} % createdAt
+    \cdtEntityRelSection
+    \brRel{\brRelAgregation}{Archivo adjunto}{Un \hyperlink{ddAvisoArchivo}{Archivo de aviso} pertenece a un \hyperlink{ddArchivo}{Archivo adjunto}.}
+    \brRel{\brRelComposition}{Aviso}{Un \hyperlink{ddAvisoArchivo}{Archivo de aviso} pertenece a un \hyperlink{ddAviso}{Aviso}.}
 \end{cdtEntidad}
