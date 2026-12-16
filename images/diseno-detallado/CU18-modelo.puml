@@ -1,0 +1,59 @@
+@startuml
+!include estilo.iuml
+class Protocolo <<Prisma model>> {
+  id: String {id}
+  title: String
+  state: ProtocoloState = DRAFT
+}
+class ProtocoloInvitacion <<Prisma model>> {
+  protocoloId: String {id}
+  alumnoId: String {id}
+  invitedById: String
+  createdAt: DateTime
+}
+class ProtocoloMiembro <<Prisma model>> {
+  protocoloId: String {id}
+  alumnoId: String {id}
+  joinedAt: DateTime
+  endedAt: DateTime [0..1]
+}
+class ProtocoloEvento <<Prisma model>> {
+  id: String {id}
+  protocoloId: String
+  at: DateTime
+  actorId: String
+  kind: String
+  fromState: ProtocoloState [0..1]
+  toState: ProtocoloState [0..1]
+  reason: String [0..1]
+}
+class Alumno <<Prisma model>> {
+  userId: String {id}
+  numeroBoleta: String
+}
+class User <<Prisma model>> {
+  id: String {id}
+  name: String
+  lastName: String
+  secondLastName: String [0..1]
+}
+class Intento <<Prisma model>> {
+  ejecucionId: String {id}
+  alumnoId: String {id}
+  passed: Boolean [0..1]
+}
+class Ejecucion <<Prisma model>> {
+  id: String {id}
+  stage: TtStage
+  state: EjecucionState
+  finalizedAt: DateTime [0..1]
+}
+Protocolo "1" -- "0..*" ProtocoloInvitacion : invitaciones
+Protocolo "1" *-- "0..*" ProtocoloMiembro : miembros
+Protocolo "1" *-- "0..*" ProtocoloEvento : eventos
+Alumno "1" -up- "0..*" ProtocoloInvitacion : invitaciones
+Alumno "1" -up- "0..*" ProtocoloMiembro : protocolos
+User "1" -right- "0..1" Alumno : alumno
+Alumno "1" -right- "0..*" Intento : intentos
+Ejecucion "1" *-left- "0..*" Intento : intentos
+@enduml

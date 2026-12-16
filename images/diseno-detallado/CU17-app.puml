@@ -1,0 +1,97 @@
+@startuml
+!include estilo.iuml
+class ProtocoloPage <<Vue SFC>> {
+  api: ApiFetch
+  mine: Ref<{protocolo: ProtocoloDetail | null}>
+  protocolo: ComputedRef<ProtocoloDetail | null>
+  createForm: {title, description}
+  edit: {title, description}
+  query: Ref<string>
+  found: Ref<AlumnoRef[]>
+  choices: Ref<ProfesorChoiceList>
+  externos: Ref<ExternoChoiceList>
+  slots: [DirectorSlot, DirectorSlot]
+  reload(): Promise<void>
+  create(): Promise<void>
+  saveText(): Promise<void>
+  uploadFormato(event: Event): Promise<void>
+  search(): Promise<void>
+  invite(alumnoId: string): Promise<void>
+  cancelInvite(alumnoId: string): Promise<void>
+  uploadPdf(file: File): Promise<string | undefined>
+  saveDirectores(): Promise<void>
+  submit(): Promise<void>
+}
+class "DirectorSlot.vue" as DSV <<Vue SFC>> {
+  slot: DirectorSlot
+  label: string
+  profesores: ProfesorChoiceList["items"]
+  externos: ExternoChoiceList["items"]
+  otherUserId: string
+  found: Ref<ExternoChoice | null>
+  searched: Ref<boolean>
+  setKind(kind): void
+  pickFile(event: Event, target: SlotFile): void
+  lookup(): Promise<void>
+  useFound(): void
+  fullName(p): string
+}
+class "director-slot.ts" as DST <<module>> {
+  emptySlot(): DirectorSlot
+  slotFrom(d?: Director): DirectorSlot
+  slotToInput(slot, upload): Promise<DirectorInput | null | undefined>
+}
+class useSubmit <<composable>> {
+  pending: Ref<boolean>
+  error: Ref<ApiRequestError | null>
+  message: ComputedRef<string | null>
+  fieldErrors: ComputedRef
+  run<T>(fn: () => Promise<T>): Promise<T | undefined>
+}
+class useApi <<composable>> {
+  useApi(): ApiFetch
+}
+class ProtocolosController <<controller>> {
+  - protocolos: ProtocoloService
+  - review: ProtocoloReviewService
+  - sinodales: ProtocoloSinodalService
+  - evaluacion: ProtocoloEvaluacionService
+  + mine(me: AuthContext): Promise<{protocolo: ProtocoloDetail | null}>
+  + alumnos(query: unknown, me: AuthContext): Promise<AlumnoSearch>
+  + profesores(me: AuthContext): Promise<ProfesorChoiceList>
+  + externos(): Promise<ExternoChoiceList>
+  + lookupExterno(query: unknown): Promise<ExternoLookup>
+  + create(body: unknown, me: AuthContext): Promise<ProtocoloDetail>
+  + detail(id: string, me: AuthContext): Promise<ProtocoloDetail>
+  + update(id: string, body: unknown, me: AuthContext): Promise<ProtocoloDetail>
+  + setFormato(id: string, body: unknown, me: AuthContext): Promise<ProtocoloDetail>
+  + setDirectores(id: string, body: unknown, me: AuthContext): Promise<ProtocoloDetail>
+  + invite(id: string, body: unknown, me: AuthContext): Promise<void>
+  + cancelInvitation(id: string, alumnoId: string, me: AuthContext): Promise<void>
+  + submit(id: string, me: AuthContext): Promise<ProtocoloDetail>
+}
+class ArchivosController <<controller>> {
+  - archivos: ArchivoService
+  + upload(file: UploadedFile, query: unknown, me: AuthContext): Promise<Archivo>
+}
+class asHttp <<function>> {
+  asHttp<T>(fn: () => Promise<T>): Promise<T>
+}
+class PersonPhotosInterceptor <<interceptor>>
+class ProtocoloService <<service>>
+class ArchivoService <<service>>
+
+ProtocoloPage .right.> DSV : contiene 2
+ProtocoloPage ..> DST
+DSV ..> DST
+ProtocoloPage ..> useSubmit
+DSV ..> useSubmit
+ProtocoloPage ..> useApi
+DSV ..> useApi
+useApi ..> ProtocolosController : HTTP
+useApi ..> ArchivosController : HTTP
+ProtocolosController ..> PersonPhotosInterceptor : decorador
+ProtocolosController ..> asHttp
+ProtocolosController --> "1" ProtocoloService : protocolos
+ArchivosController --> "1" ArchivoService : archivos
+@enduml

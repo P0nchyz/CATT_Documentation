@@ -1,0 +1,80 @@
+@startuml
+!include estilo.iuml
+class Protocolo <<Prisma model>> {
+  id: String {id}
+  title: String
+  description: String
+  state: ProtocoloState
+  publicId: String [0..1]
+  periodoId: String [0..1]
+  formatoId: String [0..1]
+  propuestaId: String [0..1]
+  submittedAt: DateTime [0..1]
+}
+class ProtocoloDirector <<Prisma model>> {
+  protocoloId: String {id}
+  position: Int {id}
+  profesorId: String [0..1]
+  externoId: String [0..1]
+}
+class SolicitudDirectorExterno <<Prisma model>> {
+  protocoloId: String {id}
+  position: Int {id}
+  name: String
+  lastName: String
+  secondLastName: String [0..1]
+  email: String
+  phone: String
+  cedula: String
+  cvId: String
+  cedulaFileId: String
+}
+class DirectorExterno <<Prisma model>> {
+  userId: String {id}
+  cedula: String
+  cvId: String
+  cedulaFileId: String
+}
+class User <<Prisma model>> {
+  id: String {id}
+  name: String
+  lastName: String
+  secondLastName: String [0..1]
+  type: UserType
+}
+class Invitation <<Prisma model>> {
+  id: String {id}
+  userId: String
+  purpose: InvitationPurpose
+  tokenHash: String
+  expiresAt: DateTime
+  usedAt: DateTime [0..1]
+  revokedAt: DateTime [0..1]
+}
+class ProtocoloEvento <<Prisma model>> {
+  id: String {id}
+  protocoloId: String
+  at: DateTime
+  actorId: String
+  kind: String
+  fromState: ProtocoloState [0..1]
+  toState: ProtocoloState [0..1]
+  reason: String [0..1]
+}
+class PropuestaProfesor <<Prisma model>> {
+  id: String {id}
+  state: PropuestaState
+}
+class Archivo <<Prisma model>> {
+  id: String {id}
+  filename: String
+}
+Protocolo "0..1" -left- "0..1" PropuestaProfesor : propuesta
+Protocolo "0..1" -right-> "0..1" Archivo : formato
+Protocolo "1" *-- "0..*" ProtocoloDirector : directores
+Protocolo "1" *-- "0..*" ProtocoloEvento : eventos
+ProtocoloDirector "1" *-- "0..1" SolicitudDirectorExterno : solicitud
+ProtocoloDirector "0..*" --> "0..1" DirectorExterno : externo
+User "1" -up- "0..1" DirectorExterno : directorExterno
+User "1" -right- "0..*" Invitation : invitations
+@enduml

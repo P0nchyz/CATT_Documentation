@@ -1,0 +1,82 @@
+@startuml
+!include estilo.iuml
+class PropuestaProfesor <<Prisma model>> {
+  id: String {id}
+  profesorId: String
+  title: String
+  description: String = ""
+  state: PropuestaState = OPEN
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+class Profesor <<Prisma model>> {
+  userId: String {id}
+}
+class User <<Prisma model>> {
+  id: String {id}
+  name: String
+  lastName: String
+  secondLastName: String [0..1]
+  type: UserType
+}
+class PropuestaArchivo <<Prisma model>> {
+  propuestaId: String {id}
+  archivoId: String {id}
+  createdAt: DateTime
+}
+class Archivo <<Prisma model>> {
+  id: String {id}
+  filename: String
+  size: Int
+  contentType: String
+}
+class Consulta <<Prisma model>> {
+  id: String {id}
+  propuestaId: String
+  alumnoId: String
+  message: String
+  state: ConsultaState = PENDING
+  response: String [0..1]
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+class Alumno <<Prisma model>> {
+  userId: String {id}
+  numeroBoleta: String
+}
+class Protocolo <<Prisma model>> {
+  id: String {id}
+  propuestaId: String [0..1]
+}
+class ProtocoloMiembro <<Prisma model>> {
+  protocoloId: String {id}
+  alumnoId: String {id}
+  endedAt: DateTime [0..1]
+}
+class PropuestaState <<enumeration>> {
+  OPEN
+  IN_DEVELOPMENT
+  CLOSED
+  ARCHIVED
+}
+class ConsultaState <<enumeration>> {
+  PENDING
+  ACCEPTED
+  DENIED
+  WITHDRAWN
+  SELECTED
+  CLOSED
+}
+User "1" -- "0..1" Profesor : profesor
+User "1" -- "0..1" Alumno : alumno
+Profesor "1" -- "0..*" PropuestaProfesor : propuestas
+PropuestaProfesor "1" *-- "0..*" PropuestaArchivo : archivos
+PropuestaArchivo "0..1" --> "1" Archivo : archivo
+PropuestaProfesor "1" -- "0..*" Consulta : consultas
+Alumno "1" -- "0..*" Consulta : consultas
+PropuestaProfesor "0..1" -- "0..1" Protocolo : protocolo
+Protocolo "1" *-- "0..*" ProtocoloMiembro : miembros
+Alumno "1" -- "0..*" ProtocoloMiembro : protocolos
+PropuestaProfesor .right.> PropuestaState
+Consulta ..> ConsultaState
+@enduml

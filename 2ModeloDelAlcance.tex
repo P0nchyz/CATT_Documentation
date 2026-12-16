@@ -5,7 +5,7 @@
 \label{cap:alcance}
 
 \cdtInstrucciones{
-	A continuacion presentamos el análisis del problema que sustenta el proyecto de desarrollo de software. El presente analisis establece las características presentes en el área de posgrado para describit a continuación los proncipales problemas encontrados y sus posibles soluciones.
+	A continuacion presentamos el análisis del problema que sustenta el proyecto de desarrollo de software. El presente analisis establece las características presentes para describit a continuación los proncipales problemas encontrados y sus posibles soluciones.
 }
 
 \section{Análisis de la problemática}
@@ -143,10 +143,10 @@ Esta versión representa una propuesta inicial de solución. Sus funcionalidades
 % TODO: Redactar introducción breve del apartado (descripción puntual del proyecto)
 
 \subsubsection{Nombre del proyecto}
-% TODO: Colocar el nombre oficial del proyecto (ej. CATT SYSTEM: Plataforma web para la gestión de Trabajos Terminales en ESCOM-IPN)
+CATT SYSTEM
 
 \subsubsection{Objetivo}
-% TODO: Redactar el objetivo general (y objetivos específicos si aplica)
+Desarrollar una plataforma web, organizada y accesible para facilitar la comunicación, la gestión de documentos y el acceso a la información durante el proceso de Trabajos Terminales, mediante un chat integrado, un sistema de notificaciones, un módulo de gestión y consulta de documentos y un apartado de publicación de anuncios oficiales.
 
 \subsubsection{Identificación de requerimientos funcionales}
 % TODO: Redactar o listar los requerimientos funcionales (RF-01, RF-02, etc.)
@@ -466,17 +466,6 @@ Asimismo, los valores relacionados con tiempos de respuesta, disponibilidad y us
 	Coloque el mapa de procesos de la organización y liste a continuación los proceso que serán afectados por el desarrollo del sistema. Para cada proceso indique: Clave, Nombre y descripción.
 }
 
-\begin{figure}[htbp!]
-	\begin{center}
-		\includegraphics[width=.8\textwidth]{images/mapa}
-		\caption{Mapa de procesos de la Mueblería Qetzal S. A. de C. V.}
-		\label{fig:mapaProcASIS}
-	\end{center}
-\end{figure}
-
-\begin{description}
-	\item[PR-01] Nombre del proceso. Descripción del proceso.
-\end{description}
 
 %---------------------------------------------------------
 
@@ -490,31 +479,6 @@ Asimismo, los valores relacionados con tiempos de respuesta, disponibilidad y us
 Los requerimientos del usuario son los siguientes\FootnoteStatus:
 
 \begin{requerimientosU}
-	\FRitem{RU-01}{ABC Paciente}{Permitir la administración de las cuentas de pacientes, incluyendo la creación, modificación y eliminación de perfiles de paciente.}{1}{\TOCHK}
-	\FRitem{RU-02}{ABC Terapeuta}{Permitir la administración de las cuentas de terapeutas, incluyendo la creación, modificación y eliminación de perfiles de terapeuta.}{1}{\TOCHK}
-	\FRitem{RU-03}{ABC Terapeuta}{Permitir la administración de las cuentas de terapeutas, incluyendo la creación, modificación y eliminación de perfiles de terapeuta.}{1}{\TOCHK}
-	\FRitem{RU-04}{ABC Familiar}{Permitir la administración de las cuentas de familiares, incluyendo la creación, modificación y eliminación de perfiles de familiares.}{1}{\TOCHK}
-	\FRitem{RU-05}{Comunicar Paciente y Terapeuta}{Habilitar la comunicación directa entre pacientes y terapeutas a través de mensajes en el sistema.}{2}{\DOING}
-	\FRitem{RU-06}{Comunicar Paciente y Terapeuta}{Habilitar la comunicación directa entre pacientes y terapeutas a través de mensajes en el sistema.}{2}{\DOING}
-	\FRitem{RU-07}{Generar Expediente de Paciente}{Crear y mantener un expediente clínico para cada paciente, donde se registren consultas, tratamientos y progresos.}{2}{\DOING}
-	\FRitem{RU-08}{Llevar seguimiento del Paciente}{Registrar y monitorear el seguimiento de tratamientos y sesiones de cada paciente, facilitando el acceso a historiales clínicos.}{2}{\DOING}
-	\FRitem{RU-09}{Ubicar terapeuta en el mapa}{Mostrar la ubicación de los terapeutas en un mapa para facilitar a los pacientes la búsqueda de profesionales cercanos.}{3}{\TOCHK}
-	\FRitem{RU-10}{Ubicar Terapeuta en el mapa}{Mostrar la ubicación de los terapeutas en un mapa para facilitar a los pacientes la búsqueda de profesionales cercanos.}{3}{\TOCHK}
-	\FRitem{RU-11}{Calificar / Comentar Terapeuta}{Permitir a los pacientes calificar y dejar comentarios sobre sus terapeutas, contribuyendo a la evaluación de sus servicios.}{3}{\TODO}
-	\FRitem{RU-12}{Calificar / Comentar Terapeuta}{Permitir a los pacientes calificar y dejar comentarios sobre sus terapeutas, contribuyendo a la evaluación de sus servicios.}{3}{\DOING}
-	\FRitem{RU-13}{Calificar / Comentar Paciente}{Permitir a los terapeutas calificar y dejar comentarios sobre sus pacientes, contribuyendo al seguimiento de sus comportamientos y progresos.}{3}{\TODO}
-	\FRitem{RU-14}{Consultas de Administrador}{Proporcionar herramientas a los administradores para gestionar consultas y revisiones de cuentas de usuarios y sus actividades.}{4}{\TODO}
-	\FRitem{RU-15}{Estadísticas Terapeuta}{Generar estadísticas sobre las actividades y desempeño de los terapeutas, incluyendo el número de consultas y calificaciones recibidas.}{4}{\TODO}
-	\FRitem{RU-16}{Estadísticas Terapeuta}{Generar estadísticas sobre las actividades y desempeño de los terapeutas, incluyendo el número de consultas y calificaciones recibidas.}{4}{\TODO}
-	\FRitem{RU-17}{Estadísticas Avance}{Proporcionar estadísticas sobre el avance y evolución de los tratamientos de los pacientes, incluyendo gráficos y reportes detallados.}{1}{\TODO}
-	\FRitem{RU-18}{Estadísticas Servicios}{Ofrecer estadísticas sobre los servicios utilizados dentro del sistema, tales como tipos de terapias más solicitadas y frecuencia de uso.}{1}{\TODO}
-	\FRitem{RU-19}{Validar Titulación de Terapeuta}{Implementar un sistema de validación de la titulación de los terapeutas, asegurando que cumplan con los requisitos profesionales necesarios.}{4}{\DOING}
-	\FRitem{RU-20}{Validar Certificación de Terapeuta}{Implementar un sistema de validación de las certificaciones de los terapeutas, asegurando que cuenten con las acreditaciones necesarias.}{5}{\DOING}
-	\FRitem{RU-21}{Login Paciente}{Facilitar el inicio de sesión de los pacientes, garantizando la autenticación segura y acceso a sus cuentas personales.}{5}{\TOCHK}
-	\FRitem{RU-22}{Login Paciente}{Facilitar el inicio de sesión de los pacientes, garantizando la autenticación segura y acceso a sus cuentas personales.}{5}{\TOCHK}
-	\FRitem{RU-23}{Login Terapeuta}{Facilitar el inicio de sesión de los terapeutas, garantizando la autenticación segura y acceso a sus cuentas profesionales.}{5}{\TOCHK}
-	\FRitem{RU-24}{Agendar cita con Terapeuta}{Permitir a los pacientes agendar citas con terapeutas a través del sistema, seleccionando fechas y horas disponibles.}{5}{\ISSUE}
-	\FRitem{RU-25}{Agendar cita con Terapeuta}{Permitir a los pacientes agendar citas con terapeutas a través del sistema, seleccionando fechas y horas disponibles.}{5}{\ISSUE}
 \end{requerimientosU}
 
 %---------------------------------------------------------
@@ -533,14 +497,5 @@ Los requerimientos del usuario son los siguientes\FootnoteStatus:
 	\end{description}
 }
 
-\begin{figure}[htbp!]
-	\begin{center}
-		\fbox{\includegraphics[width=.6\textwidth]{images/arquitectura}}
-		\caption{Arquitectura del sistema.}
-		\label{fig:arquitectura}
-	\end{center}
-\end{figure}
-
-En la figura~\ref{fig:arquitectura} se describe la estructura del sistema, en ella se detalla ...
 
 

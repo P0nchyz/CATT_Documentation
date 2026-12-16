@@ -1,0 +1,84 @@
+@startuml
+!include estilo.iuml
+
+class PropuestasIndexPage <<Vue SFC>> {
+  api: ApiFetch
+  user: Ref<User>
+  isProfesor: ComputedRef<boolean>
+  mine: Ref<boolean>
+  data: Ref<PropuestaList>
+  fullName(p): string
+}
+class PropuestaDetailPage <<Vue SFC>> {
+  api: ApiFetch
+  apiBase: string
+  base: string
+  data: Ref<PropuestaDetail>
+}
+class useApi <<composable>> {
+  useApi(): ApiFetch
+}
+class PropuestasController <<controller>> {
+  - propuestas: PropuestaService
+  + list(): Promise<PropuestaList>
+  + detail(id: string, me: AuthContext): Promise<PropuestaDetail>
+}
+class ArchivosController <<controller>> {
+  - archivos: ArchivoService
+  + download(id: string, me: AuthContext, res: Response): Promise<void>
+}
+class PersonPhotosInterceptor <<interceptor>> {
+  - profiles: ProfileService
+  + intercept(context: ExecutionContext, next: CallHandler): Observable<unknown>
+}
+class "asHttp" as asHttp <<function>> {
+  asHttp<T>(fn: () => Promise<T>): Promise<T>
+}
+class PropuestaError <<error>> {
+  + code: PropuestaErrorCode
+}
+class PropuestaService <<service>> {
+  - prisma: PrismaService
+  - audit: AuditService
+  - archivos: ArchivoService
+  - messaging: MessagingService
+  - events: DomainEvents
+  + list(): Promise<PropuestaList>
+  + get(id: string, viewer: Viewer): Promise<PropuestaDetail>
+  - summary(p: PropuestaRow, pending: number): PropuestaList["items"][number]
+  - canInquire(alumnoId: string, mine: {state} | null): Promise<boolean>
+  - inAProtocolo(alumnoId: string): Promise<ProtocoloMiembro | null>
+}
+class MessagingService <<service>> {
+  - prisma: PrismaService
+  + idsByOrigin(originType: string, originIds: string[]): Promise<Map<string, string>>
+}
+class ArchivoService <<service>> {
+  - prisma: PrismaService
+  - storage: StorageService
+  - readers: FileReader[]
+  + registerReader(reader: FileReader): void
+  + download(userId: string, isStaff: boolean, id: string): Promise<{...}>
+}
+class PrismaService <<service>> {
+  + onModuleInit(): Promise<void>
+  + onModuleDestroy(): Promise<void>
+}
+
+PropuestasIndexPage .right.> PropuestaDetailPage : navega
+PropuestasIndexPage ..> useApi
+PropuestaDetailPage ..> useApi
+PropuestaDetailPage ..> ArchivosController : HTTP
+useApi ..> PropuestasController : HTTP
+PropuestasController .up.> PersonPhotosInterceptor : decorador
+PropuestasController ..> asHttp
+PropuestasController --> "1" PropuestaService : propuestas
+asHttp ..> PropuestaError : traduce
+PropuestaService ..> PropuestaError : lanza
+ArchivosController --> "1" ArchivoService : archivos
+PropuestaService --> "1" ArchivoService : archivos
+PropuestaService --> "1" MessagingService : messaging
+PropuestaService --> "1" PrismaService : prisma
+MessagingService --> "1" PrismaService : prisma
+ArchivoService --> "1" PrismaService : prisma
+@enduml

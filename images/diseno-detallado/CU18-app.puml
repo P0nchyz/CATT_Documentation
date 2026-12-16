@@ -1,0 +1,85 @@
+@startuml
+!include estilo.iuml
+class ProtocoloPage <<Vue SFC>> {
+  api: ApiFetch
+  mine: Ref<{protocolo: ProtocoloDetail | null}>
+  protocolo: ComputedRef<ProtocoloDetail | null>
+  invitations: Ref<ProtocoloInvitationList>
+  reload(): Promise<void>
+  accept(id: string): Promise<void>
+  reject(id: string): Promise<void>
+}
+class useSubmit <<composable>> {
+  pending: Ref<boolean>
+  message: ComputedRef<string | null>
+  run<T>(fn): Promise<T | undefined>
+}
+class useApi <<composable>> {
+  useApi(): ApiFetch
+}
+class ProtocolosController <<controller>> {
+  - protocolos: ProtocoloService
+  + invitations(me: AuthContext): Promise<ProtocoloInvitationList>
+  + accept(id: string, me: AuthContext): Promise<void>
+  + reject(id: string, me: AuthContext): Promise<void>
+}
+class asHttp <<function>> {
+  asHttp<T>(fn): Promise<T>
+}
+class ProtocoloError <<error>> {
+  + code: ProtocoloErrorCode
+}
+class ProtocoloService <<service>> {
+  - prisma: PrismaService
+  - audit: AuditService
+  - events: DomainEvents
+  + invitationsFor(alumnoId: string): Promise<ProtocoloInvitationList>
+  + acceptInvitation(actorId: string, id: string): Promise<void>
+  + rejectInvitation(actorId: string, id: string): Promise<void>
+  + transact<T>(fn: (tx: TransactionClient) => Promise<T>): Promise<T>
+  + notify(tx, protocoloId, actorId, kind, data): void
+  + event(tx, protocoloId, actorId, kind, from, to, reason, extra): Promise<ProtocoloEvento>
+  + record(tx, actorId, action, protocoloId, metadata): Promise<void>
+  - assertSameTrack(tx, id: string, alumnoId?: string): Promise<void>
+  - guarded<T>(fn: () => Promise<T>): Promise<T>
+}
+class "Funciones del módulo protocolo" as FN <<function>> {
+  lockProtocolo(tx, id): Promise<Protocolo>
+  tracksOf(db, alumnoIds): Promise<Map<string, Track>>
+}
+class AuditService <<service>> {
+  + record(tx, entry: AuditEntry): Promise<void>
+}
+class DomainEvents <<service>> {
+  + on(handler: DomainEventHandler): void
+  + emit(event: DomainEvent): void
+  + transaction<T>(prisma, fn): Promise<T>
+  + queue(tx: object, event: DomainEvent): void
+}
+class PrismaService <<service>>
+class NotificationService <<service>> {
+  - registry: NotificationRegistry
+  - events: DomainEvents
+  - handle(event: DomainEvent): Promise<void>
+  - apply(rule: NotificationRule, event: DomainEvent): Promise<void>
+}
+class NotificationRegistry <<service>> {
+  - rules: Map<string, NotificationRule[]>
+  + register(rule: NotificationRule): void
+  + rulesFor(event: string): NotificationRule[]
+}
+ProtocoloPage ..> useSubmit
+ProtocoloPage ..> useApi
+useApi ..> ProtocolosController : HTTP
+ProtocolosController .left.> asHttp
+ProtocolosController --> "1" ProtocoloService : protocolos
+asHttp ..> ProtocoloError : traduce
+ProtocoloService .left.> ProtocoloError : lanza
+ProtocoloService ..> FN
+ProtocoloService --> "1" AuditService : audit
+ProtocoloService ---> "1" PrismaService : prisma
+AuditService -[hidden]down- PrismaService
+ProtocoloService --> "1" DomainEvents : events
+NotificationService -up-> "1" DomainEvents : events
+NotificationService --> "1" NotificationRegistry : registry
+@enduml

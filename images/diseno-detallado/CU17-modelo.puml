@@ -1,0 +1,108 @@
+@startuml
+!include estilo.iuml
+class Protocolo <<Prisma model>> {
+  id: String {id}
+  title: String
+  description: String = ""
+  state: ProtocoloState = DRAFT
+  round: Int = 1
+  publicId: String [0..1]
+  periodoId: String [0..1]
+  formatoId: String [0..1]
+  propuestaId: String [0..1]
+  authorId: String
+  submittedAt: DateTime [0..1]
+  baselineFormatoId: String [0..1]
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+class ProtocoloMiembro <<Prisma model>> {
+  protocoloId: String {id}
+  alumnoId: String {id}
+  joinedAt: DateTime
+  endedAt: DateTime [0..1]
+}
+class ProtocoloInvitacion <<Prisma model>> {
+  protocoloId: String {id}
+  alumnoId: String {id}
+  invitedById: String
+  createdAt: DateTime
+}
+class ProtocoloDirector <<Prisma model>> {
+  protocoloId: String {id}
+  position: Int {id}
+  profesorId: String [0..1]
+  externoId: String [0..1]
+}
+class ProtocoloEvento <<Prisma model>> {
+  id: String {id}
+  protocoloId: String
+  at: DateTime
+  actorId: String
+  kind: String
+  fromState: ProtocoloState [0..1]
+  toState: ProtocoloState [0..1]
+  reason: String [0..1]
+}
+class SolicitudDirectorExterno <<Prisma model>> {
+  protocoloId: String {id}
+  position: Int {id}
+  name: String
+  lastName: String
+  secondLastName: String [0..1]
+  email: String
+  phone: String
+  cedula: String
+  cvId: String
+  cedulaFileId: String
+}
+class DirectorExterno <<Prisma model>> {
+  userId: String {id}
+  cedula: String
+  cvId: String
+  cedulaFileId: String
+}
+class Profesor <<Prisma model>> {
+  userId: String {id}
+}
+class Alumno <<Prisma model>> {
+  userId: String {id}
+  numeroBoleta: String
+}
+class PropuestaProfesor <<Prisma model>>
+class Archivo <<Prisma model>> {
+  id: String {id}
+  contentType: String
+  uploadedById: String
+}
+class Periodo <<Prisma model>> {
+  id: String {id}
+  year: Int
+  term: Int
+  startsOn: DateTime
+  endsOn: DateTime
+  maxDirectoresPorProfesor: Int
+}
+class CalendarEvent <<Prisma model>> {
+  id: String {id}
+  periodoId: String
+  startsOn: DateTime
+  endsOn: DateTime
+  kind: CalendarEventKind
+}
+Periodo "0..1" -- "0..*" Protocolo : periodo
+Periodo "1" *-right- "0..*" CalendarEvent : events
+PropuestaProfesor "0..1" -- "0..1" Protocolo : propuesta
+Protocolo "1" *-- "0..*" ProtocoloMiembro : miembros
+Protocolo "1" -- "0..*" ProtocoloInvitacion : invitaciones
+Protocolo "1" *-- "0..*" ProtocoloDirector : directores
+Protocolo "1" *-left- "0..*" ProtocoloEvento : eventos
+Protocolo "0..1" -right-> "0..1" Archivo : formato
+ProtocoloMiembro "0..*" --> "1" Alumno : alumno
+ProtocoloInvitacion "0..*" --> "1" Alumno : alumno
+ProtocoloDirector "0..*" --> "0..1" Profesor : profesor
+ProtocoloDirector "0..*" --> "0..1" DirectorExterno : externo
+ProtocoloDirector "1" *-- "0..1" SolicitudDirectorExterno : solicitud
+SolicitudDirectorExterno "0..1" --> "1" Archivo : cv
+SolicitudDirectorExterno "0..1" --> "1" Archivo : cedulaFile
+@enduml

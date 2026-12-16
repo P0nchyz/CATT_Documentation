@@ -1,0 +1,85 @@
+@startuml
+!include estilo.iuml
+left to right direction
+class ProtocoloService <<service>> {
+  - prisma: PrismaService
+  - audit: AuditService
+  - archivos: ArchivoService
+  - calendar: CalendarService
+  - propuestas: PropuestaService
+  - events: DomainEvents
+  + mine(alumnoId: string): Promise<ProtocoloDetail | null>
+  + get(id: string, viewer: Viewer): Promise<ProtocoloDetail>
+  + searchAlumnos(actorId: string, q: string): Promise<AlumnoRef[]>
+  + profesorChoices(alumnoId: string): Promise<ProfesorChoiceList>
+  + externoChoices(): Promise<ExternoChoiceList>
+  + lookupExterno(cedula: string): Promise<ExternoLookup>
+  + create(actorId: string, input: CreateProtocoloRequest): Promise<string>
+  + update(actorId: string, id: string, input: {title?, description?}): Promise<void>
+  + setFormato(actorId: string, id: string, archivoId: string): Promise<void>
+  + setDirectores(actorId: string, id: string, input: DirectorInput[]): Promise<void>
+  + invite(actorId: string, id: string, alumnoId: string): Promise<void>
+  + cancelInvitation(actorId: string, id: string, alumnoId: string): Promise<void>
+  + submit(actorId: string, id: string): Promise<void>
+  + assertSolicitudFree(tx: TransactionClient, d: SolicitudInput): Promise<void>
+  + transact<T>(fn: (tx: TransactionClient) => Promise<T>): Promise<T>
+  + notify(tx, protocoloId, actorId, kind, data): void
+  + event(tx, protocoloId, actorId, kind, from, to, reason, extra): Promise<ProtocoloEvento>
+  + record(tx, actorId, action, protocoloId, metadata): Promise<void>
+  - addProposingDirector(tx, protocoloId: string, profesorId: string): Promise<void>
+  - lockDraft(tx, id: string, actorId: string, allowRestructuring: boolean): Promise<Protocolo>
+  - assertSameTrack(tx, id: string, alumnoId?: string): Promise<void>
+  - assertDirectoresShape(input: DirectorInput[]): Promise<void>
+  - assertActiveDirectores(tx, input: DirectorInput[]): Promise<void>
+  - assertSolicitud(tx, protocoloId, d: SolicitudInput, reusable: string[]): Promise<void>
+  - assertUnderLimit(tx, profesorId, protocoloId, max: number): Promise<void>
+  - guarded<T>(fn: () => Promise<T>): Promise<T>
+  - tracksFor(rows: ProtocoloRow[]): Promise<Map<string, Track>>
+  - academiasOf(userId: string): Promise<Set<string>>
+  - jefeAcademiaId(userId: string): Promise<string | null>
+}
+class CalendarService <<service>> {
+  - prisma: PrismaService
+  - audit: AuditService
+  - clock: ClockService
+  + submissionContext(): Promise<{today, periodo, windowOpen}>
+}
+class PropuestaService <<service>> {
+  + claim(tx, alumnoId: string, propuestaId: string): Promise<{...}>
+}
+class ArchivoService <<service>> {
+  + discard(tx, id: string): Promise<string | null>
+  + purge(keys: (string | null)[]): Promise<void>
+}
+class AuditService <<service>> {
+  - prisma: PrismaService
+  + record(tx, entry: AuditEntry): Promise<void>
+}
+class DomainEvents <<service>> {
+  - handlers: DomainEventHandler[]
+  - queued: WeakMap<object, DomainEvent[]>
+  + transaction<T>(prisma, fn): Promise<T>
+  + queue(tx: object, event: DomainEvent): void
+}
+class PrismaService <<service>>
+class ProtocoloError <<error>> {
+  + code: ProtocoloErrorCode
+}
+class "Funciones del módulo protocolo" as FN <<function>> {
+  lockProtocolo(tx, id: string): Promise<Protocolo>
+  lockProfesor(tx, profesorId: string): Promise<void>
+  fileInUse(tx, archivoId: string): Promise<boolean>
+  tracksOf(db: Db, alumnoIds: string[]): Promise<Map<string, Track>>
+  canSee(p, viewer, jefeOf, memberOf): boolean
+  toDetail(p, viewer, suggestedPublicId, jefeOf, today, tracks): ProtocoloDetail
+}
+ProtocoloService ..> FN
+ProtocoloService ..> ProtocoloError : lanza
+ProtocoloService --> "1" CalendarService : calendar
+ProtocoloService --> "1" PropuestaService : propuestas
+ProtocoloService --> "1" ArchivoService : archivos
+ProtocoloService --> "1" AuditService : audit
+ProtocoloService --> "1" DomainEvents : events
+ProtocoloService --> "1" PrismaService : prisma
+DomainEvents ..> PrismaService : $transaction
+@enduml

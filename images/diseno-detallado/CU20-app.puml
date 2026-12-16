@@ -1,0 +1,93 @@
+@startuml
+!include estilo.iuml
+class ProtocolosIndexPage <<Vue SFC>> {
+  api: ApiFetch
+  isStaff: ComputedRef<boolean>
+  state: Ref<string>
+  data: Ref<ProtocoloSummaryList>
+}
+class ProtocoloDetailPage <<Vue SFC>> {
+  api: ApiFetch
+  protocolo: Ref<ProtocoloDetail>
+  reviewing: ComputedRef<boolean>
+  publicId: Ref<string>
+  reason: Ref<string>
+  issued: Ref<InvitationIssued | null>
+  approveExterno(position: number): Promise<void>
+  approveFormat(): Promise<void>
+  rejectFormat(): Promise<void>
+}
+class "ProtocoloInfo.vue" as PI <<Vue SFC>> {
+  protocolo: ProtocoloDetail
+  phaseIndex: ComputedRef<number>
+  stepLabels: ComputedRef
+  summary: ComputedRef<string>
+  hasEvaluation: ComputedRef
+  apiBase: string
+}
+class useApi <<composable>> {
+  useApi(): ApiFetch
+}
+class ProtocolosController <<controller>> {
+  - protocolos: ProtocoloService
+  - review: ProtocoloReviewService
+  + list(query: unknown): Promise<ProtocoloSummaryList>
+  + detail(id: string, me: AuthContext): Promise<ProtocoloDetail>
+  + approveExterno(id: string, position: number, me: AuthContext): Promise<InvitationIssued>
+  + approveFormat(id: string, body: unknown, me: AuthContext): Promise<ProtocoloDetail>
+  + rejectFormat(id: string, body: unknown, me: AuthContext): Promise<ProtocoloDetail>
+}
+class "asHttp, identityAsHttp" as AH <<function>> {
+  asHttp<T>(fn: () => Promise<T>): Promise<T>
+  identityAsHttp<T>(fn: () => Promise<T>): Promise<T>
+}
+class ProtocoloReviewService <<service>> {
+  - prisma: PrismaService
+  - protocolos: ProtocoloService
+  - identity: IdentityService
+  - invitations: InvitationService
+  - propuestas: PropuestaService
+  + approveExterno(actorId: string, id: string, position: number): Promise<IssuedInvitation>
+  + approveFormat(actorId: string, id: string, publicId: string): Promise<void>
+  + rejectFormat(actorId: string, id: string, reason: string): Promise<void>
+  - lockInCheck(tx: TransactionClient, id: string): Promise<Protocolo>
+}
+class "Funciones de módulo" as FN <<function>> {
+  lockProtocolo(tx, id): Promise<Protocolo>
+  rethrowClash(error: unknown): never
+}
+class ProtocoloService <<service>> {
+  + list(state?: ProtocoloState): Promise<ProtocoloSummaryList>
+  + get(id: string, viewer: Viewer): Promise<ProtocoloDetail>
+  + suggestPublicId(year: number | undefined): Promise<string | null>
+  + assertSolicitudFree(tx, d: SolicitudInput): Promise<void>
+  + transact<T>(fn): Promise<T>
+  + event(tx, protocoloId, actorId, kind, from, to, reason, extra): Promise<ProtocoloEvento>
+  + record(tx, actorId, action, protocoloId, metadata): Promise<void>
+}
+class IdentityService <<service>> {
+  + createDirectorExternoIn(tx, actor, input): Promise<User>
+}
+class InvitationService <<service>> {
+  + issue(actor, userId, purpose): Promise<IssuedInvitation>
+}
+class PropuestaService <<service>> {
+  + closeImplemented(tx, propuestaId, actorId): Promise<string[]>
+  + announceClosed(conversationIds: string[])
+}
+ProtocolosIndexPage .right.> ProtocoloDetailPage : navega
+ProtocoloDetailPage ..> PI : contiene
+ProtocolosIndexPage ..> useApi
+ProtocoloDetailPage ..> useApi
+useApi ..> ProtocolosController : HTTP
+ProtocolosController .left.> AH
+ProtocolosController --> "1" ProtocoloReviewService : review
+ProtocolosController --> "1" ProtocoloService : protocolos
+ProtocoloReviewService --> "1" ProtocoloService : protocolos
+ProtocoloReviewService ..> FN
+ProtocoloReviewService --> "1" IdentityService : identity
+ProtocoloReviewService --> "1" InvitationService : invitations
+ProtocoloReviewService --> "1" PropuestaService : propuestas
+PropuestaService -[hidden]down- IdentityService
+FN -[hidden]down- InvitationService
+@enduml

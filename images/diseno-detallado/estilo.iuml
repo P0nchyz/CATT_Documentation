@@ -1,0 +1,29 @@
+skinparam dpi 220
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam classAttributeIconSize 0
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 11
+skinparam classFontStyle bold
+skinparam classStereotypeFontSize 10
+skinparam classStereotypeFontStyle normal
+skinparam ArrowFontSize 10
+skinparam ArrowColor #444444
+skinparam nodesep 25
+skinparam ranksep 38
+skinparam class {
+  BorderColor #3B4A63
+  BackgroundColor white
+  HeaderBackgroundColor #E7F3EE
+  HeaderBackgroundColor<<Vue SFC>> #E8EFFB
+  HeaderBackgroundColor<<composable>> #E8EFFB
+  HeaderBackgroundColor<<module>> #E8EFFB
+  HeaderBackgroundColor<<function>> #FFFFFF
+  HeaderBackgroundColor<<Zod schema>> #F3ECF8
+  HeaderBackgroundColor<<Prisma model>> #F4F0E3
+  HeaderBackgroundColor<<enumeration>> #EEEEEE
+  HeaderBackgroundColor<<external>> #EEEEEE
+}
+hide circle
+hide <<external>> members
+hide empty members
