@@ -12,15 +12,15 @@
 \renewcommand{\arraystretch}{1.15}
 \small
 
-Este apartado presenta el diseño detallado de los casos de uso CU13 Ver propuesta de protocolo, CU17 Registrar protocolo, CU18 Confirmar participación y CU20 Revisar protocolo. Para cada uno se incluyen: a) el diagrama de clases del código que se debe programar; b) la explicación de cada clase, atributo, método y demás componentes de desarrollo, y c) el nivel de cohesión y acoplamiento del diseño.
+Este apartado presenta el diseño detallado de los casos de uso CU13 Ver propuesta de protocolo, CU17 Registrar protocolo, CU18 Confirmar participación y CU20 Revisar protocolo. Para cada uno se incluyen: a) el diagrama de clases del código que se debe programar; b) la explicación de cada clase, atributo, método y demás componentes de desarrollo, y c) el nivel de cohesión y acoplamiento del diseño. El contenido corresponde a la versión del sistema del 14 de diciembre de 2026 (revisión \texttt{ef7ae64}).
 
-La descripción sigue los elementos que el estándar IEEE 1016 establece para documentar un diseño: entidades, atributos, relaciones y restricciones. Los diagramas emplean la notación de clases de UML.
+La descripción sigue los elementos que el estándar IEEE 1016 establece para documentar un diseño: entidades, atributos, relaciones y restricciones [1]. Los diagramas emplean la notación de clases de UML [2].
 
 \ddReserva{11\baselineskip}
 \subsection{Convenciones de notación}
 \label{sec:dd-convenciones}
 
-Los elementos de la arquitectura se describen en la sección~\ref{sec:disenoArquitectura}. No todos los componentes de desarrollo son clases: los que no lo son se representan con un clasificador UML y un estereotipo que indica su naturaleza.
+El sistema se compone de una interfaz web en Vue y Nuxt, un servicio en NestJS y una base de datos PostgreSQL a la que se accede mediante Prisma. No todos sus componentes son clases: los que no lo son se representan con un clasificador UML y un estereotipo que indica su naturaleza.
 
 \ddReserva{7\baselineskip}
 \begin{longtable}{|D{0.2}|D{0.4}|D{0.4}|}
@@ -36,14 +36,14 @@ Los elementos de la arquitectura se describen en la sección~\ref{sec:disenoArqu
 \texttt{error} & Excepción propia de un módulo. & Sí.\\\hline
 \texttt{function} & Función o conjunto de funciones exportadas por un módulo. & No. Se agrupan para mostrar de qué depende cada clase.\\\hline
 \texttt{Vue SFC} & Página o componente de la interfaz. & No. Sus atributos son variables reactivas o propiedades y sus operaciones son funciones locales.\\\hline
-\texttt{composable} & Función reutilizable de la interfaz que encapsula lógica con estado. & No. Sus atributos son los valores que devuelve.\\\hline
+\texttt{composable} & Función reutilizable de la interfaz que encapsula lógica con estado [3]. & No. Sus atributos son los valores que devuelve.\\\hline
 \texttt{module} & Archivo de funciones auxiliares de la interfaz. & No.\\\hline
 \texttt{Prisma model} & Modelo de datos persistente. & No. Se genera a partir del esquema de la base de datos.\\\hline
 \texttt{enumeration} & Conjunto cerrado de valores. & No.\\
 \end{longtable}
 
 
-Los signos \texttt{+} y \texttt{-} indican visibilidad pública y privada, y solo se aplican a las clases. Una línea continua con flecha representa un atributo que conserva una referencia a otra clase; una línea continua sin flecha, una asociación que puede recorrerse en ambos sentidos; una línea discontinua, una dependencia de uso. El rombo relleno representa una composición: el elemento es parte de un solo todo y no tiene sentido fuera de él. La composición es una relación conceptual y no equivale a la eliminación en cascada, que es un mecanismo de la base de datos. Esta última acompaña a las composiciones, pero también se aplica a registros que no son partes, como las solicitudes e invitaciones, que vinculan a dos modelos independientes, o los perfiles de un usuario; estos casos se representan como asociaciones. La marca \texttt{\char123{}id\char125{}} señala los atributos que forman la llave primaria y \texttt{[0..\penalty200{}1]}, los opcionales. En la persistencia, las multiplicidades son las que impone la base de datos; los límites que comprueba el servicio se indican en el texto.
+Los signos \texttt{+} y \texttt{-} indican visibilidad pública y privada, y solo se aplican a las clases. Una línea continua con flecha representa un atributo que conserva una referencia a otra clase; una línea discontinua, una dependencia de uso; un rombo relleno, una composición. En los modelos, la composición indica que el registro dependiente se elimina junto con su propietario; cuando un modelo depende de dos propietarios, se dibuja una sola composición y la otra relación se muestra como asociación. La marca \texttt{\char123{}id\char125{}} señala los atributos que forman la llave primaria y \texttt{[0..\penalty200{}1]}, los opcionales. En la persistencia, las multiplicidades son las que impone la base de datos; los límites que comprueba el servicio se indican en el texto.
 
 El parámetro \texttt{tx}, de tipo \texttt{TransactionClient}, es el cliente de base de datos de la transacción en curso. En los diagramas se omite su tipo cuando se repite. Los nombres \texttt{PropuestasIndexPage}, \texttt{PropuestaDetailPage}, \texttt{ProtocoloPage}, \texttt{ProtocolosIndexPage} y \texttt{ProtocoloDetailPage} identifican páginas cuyo archivo toma el nombre de su ruta. Cuando una clase atiende además otros casos de uso, se muestran solo los miembros que participan en el que se describe.
 
@@ -51,7 +51,7 @@ El parámetro \texttt{tx}, de tipo \texttt{TransactionClient}, es el cliente de 
 \subsection{Criterios de cohesión y acoplamiento}
 \label{sec:dd-criterios}
 
-La cohesión mide la fuerza con que se relacionan los elementos de un módulo, y el acoplamiento, la interdependencia entre módulos. Conviene que la primera sea alta y el segundo, bajo. La clasificación se basa en la escala de Stevens, Myers y Constantine, con los niveles procedimental e informacional que añade la literatura posterior. Los tipos de acoplamiento externo y por mensajes se adoptan como categorías complementarias para describir la dependencia de la base de datos y la comunicación mediante eventos.
+La cohesión mide la fuerza con que se relacionan los elementos de un módulo, y el acoplamiento, la interdependencia entre módulos [4]. Conviene que la primera sea alta y el segundo, bajo. La clasificación se basa en la escala de Stevens, Myers y Constantine [5], con los niveles procedimental e informacional que añade la literatura posterior [6, 7]. Los tipos de acoplamiento externo y por mensajes se adoptan como categorías complementarias para describir la dependencia de la base de datos y la comunicación mediante eventos.
 
 \ddReserva{7\baselineskip}
 \begin{longtable}{|D{0.22}|D{0.56}|D{0.22}|}
@@ -65,10 +65,10 @@ Coincidental & No guardan relación significativa entre sí. & Bajo\\\hline
 Lógica & Realizan tareas de la misma clase, de las cuales se elige una en cada uso. & Bajo\\\hline
 Temporal & Se ejecutan en el mismo momento. & Bajo\\\hline
 Procedimental & Siguen un mismo orden de ejecución. & Medio\\\hline
-Comunicacional & Realizan actividades distintas sobre los mismos datos, con resultados separados. & Medio\\\hline
-Secuencial & Realizan actividades distintas y el resultado de una es la entrada de la siguiente. & Medio a alto\\\hline
-Funcional & Contribuyen a un solo resultado, incluidos las comprobaciones y los registros que este exige. & Alto\\\hline
-Informacional & Son operaciones que se invocan por separado sobre una misma estructura de datos que el módulo administra. Se aplica a clases, no a métodos. & Alto\\
+Comunicacional & Trabajan sobre los mismos datos. & Medio\\\hline
+Secuencial & La salida de uno es la entrada del siguiente. & Medio a alto\\\hline
+Funcional & Contribuyen a una sola tarea bien definida. & Alto\\\hline
+Informacional & Son operaciones independientes sobre una misma estructura de datos que el módulo administra. & Alto\\
 \end{longtable}
 
 
@@ -81,33 +81,22 @@ Informacional & Son operaciones que se invocan por separado sobre una misma estr
 \textbf{Tipo} & \textbf{Un módulo\ldots} & \textbf{Nivel}\\\hline\endhead
 \hline\endlastfoot
 Contenido & Usa o modifica directamente el interior de otro. & Alto\\\hline
-Común & Comparte con otro datos que ambos modifican. & Alto\\\hline
-Externo & Depende de un formato, protocolo o esquema definido fuera de él, incluida la lectura de tablas que administra otro módulo. & Medio\\\hline
+Común & Comparte con otros datos globales que varios modifican. & Alto\\\hline
+Externo & Depende de un formato, protocolo o esquema definido fuera de él. & Medio\\\hline
 Control & Pasa a otro un valor que determina su comportamiento. & Medio\\\hline
-Estampado & Pasa una estructura de la que el receptor utiliza solo una parte. & Medio a bajo\\\hline
-Datos & Pasa solo lo que el receptor necesita: valores simples, o estructuras que se usan completas o se entregan sin consultar su contenido. & Bajo\\\hline
+Estampado & Pasa una estructura compuesta de la que el receptor puede usar solo una parte. & Medio a bajo\\\hline
+Datos & Pasa únicamente los datos simples que el receptor necesita. & Bajo\\\hline
 Mensajes & Anuncia un hecho sin conocer a quienes lo atienden. & Bajo\\
 \end{longtable}
 
 
-La cohesión se asigna a cada componente según todas sus operaciones, y a los métodos principales por separado. El acoplamiento se asigna a cada relación según lo que se intercambia, tanto en los parámetros como en el valor devuelto; si una relación presenta varios tipos, se registra el de mayor nivel. El parámetro \texttt{tx} se considera estampado, porque da acceso a todos los modelos y cada operación usa solo algunos.
-
-\ddReserva{9\baselineskip}
-El nivel general de cada caso de uso se obtiene con las mismas reglas en los cuatro:
-
-\begin{itemize}
-\setlength{\itemsep}{0pt}
-\item \textbf{Cohesión.} Se evalúan el servicio que contiene las reglas y las operaciones de este que atienden el caso de uso. Es alta si el servicio es funcional o informacional y esas operaciones son funcionales o, como mínimo, secuenciales. Es media a alta si alguna es comunicacional o tiene como propósito consultar datos ajenos a los que el servicio administra.
-\item \textbf{Acoplamiento.} Corresponde al nivel más alto que se presenta en dos o más relaciones. Si el nivel más alto aparece en una sola, se expresa como intermedio. No se cuentan el contrato HTTP ni el uso de Prisma, porque la arquitectura los impone por igual en todos los casos.
-\end{itemize}
-
-La inyección de dependencias facilita sustituir un componente, pero no demuestra por sí misma un acoplamiento bajo, porque la clase sigue dependiendo del tipo concreto y de sus operaciones.
+La cohesión se asigna por componente y considera la clase completa, incluidas las operaciones que atienden otros casos de uso; el acoplamiento se asigna por relación, según lo que se intercambia. La valoración general de cada caso de uso es cualitativa: se toma el tipo predominante en los componentes que concentran la lógica y se ajusta según las responsabilidades ajenas o las relaciones de mayor nivel que se hayan identificado. La inyección de dependencias facilita sustituir un componente, pero no se considera por sí misma evidencia de bajo acoplamiento, porque la clase sigue dependiendo del tipo concreto y de sus operaciones.
 
 \ddReserva{11\baselineskip}
 \subsection{Componentes comunes}
 \label{sec:dd-comunes}
 
-Los siguientes componentes participan en más de un caso de uso, por lo que se describen una sola vez. Varios de ellos se presentan como elementos de la arquitectura en la sección~\ref{sec:arqElementos}; aquí se detallan sus atributos y métodos.
+Los siguientes componentes participan en más de un caso de uso. Se describen una sola vez y en cada caso de uso se indica cómo intervienen.
 
 \ddReserva{7\baselineskip}
 \begin{longtable}{|D{0.24}|D{0.16}|D{0.6}|}
@@ -205,9 +194,6 @@ Los siguientes componentes participan en más de un caso de uso, por lo que se d
 
 \ddTema{Modelos persistentes compartidos}
 
-Los modelos corresponden a las entidades del diccionario de datos (sección~\ref{sec:diccionarioDatos}). La tabla siguiente indica la función de los atributos que intervienen en el diseño.
-
-\ddReserva{7\baselineskip}
 \begin{longtable}{|D{0.24}|D{0.28}|D{0.48}|}
 \hline
 \multicolumn{3}{|l|}{\cellcolor{colorAgua}\textbf{Atributos de los modelos compartidos}}\\\hline
@@ -427,10 +413,7 @@ Los contratos son esquemas Zod, compartidos por la interfaz y el servicio, de lo
 \texttt{PropuestasController} con \texttt{PropuestaService} & Asociación 1 & El controlador conserva una referencia al servicio y delega en ella.\\\hline
 \texttt{PropuestaService} con \texttt{PrismaService}, \texttt{MessagingService} y \texttt{ArchivoService} & Asociación 1 & El servicio conserva una referencia a cada uno.\\\hline
 \texttt{PropuestaService} y \texttt{asHttp} con \texttt{PropuestaError} & Dependencia & El servicio lanza el error y la función lo traduce.\\\hline
-\texttt{PropuestaProfesor} con \texttt{PropuestaArchivo} & Composición 1 a 0..* & Los archivos adjuntos son parte de la propuesta.\\\hline
-\texttt{PropuestaProfesor} y \texttt{Alumno} con \texttt{Consulta} & Asociación 1 a 0..* & La solicitud vincula a un alumno con una propuesta; no es parte exclusiva de ninguno.\\\hline
-\texttt{Protocolo} con \texttt{ProtocoloMiembro} & Composición 1 a 0..* & Los integrantes son parte del protocolo.\\\hline
-\texttt{User} con \texttt{Profesor} y \texttt{Alumno} & Asociación 1 a 0..1 & El perfil es un papel del usuario, no una parte de él.\\\hline
+\texttt{PropuestaProfesor} con \texttt{PropuestaArchivo} y \texttt{Consulta} & Composición 1 a 0..* & Se eliminan junto con la propuesta.\\\hline
 \texttt{Profesor} con \texttt{PropuestaProfesor} & Asociación 1 a 0..* & Cada propuesta tiene un solo autor.\\\hline
 \texttt{PropuestaProfesor} con \texttt{Protocolo} & Asociación 0..1 a 0..1 & Una propuesta da origen, como máximo, a un protocolo.\\
 \end{longtable}
@@ -447,16 +430,16 @@ Los contratos son esquemas Zod, compartidos por la interfaz y el servicio, de lo
 \hline\endlastfoot
 \texttt{PropuestasIndexPage} & Funcional & Todos sus elementos sirven para mostrar el listado.\\\hline
 \texttt{PropuestaDetailPage} & Comunicacional & Reúne la consulta, la edición, las solicitudes y la carga de archivos. Las une la propuesta que se muestra, no una sola tarea.\\\hline
-\texttt{PropuestasController} & Comunicacional & Sus 17 operaciones tratan el mismo recurso, pero no lo administra: valida la entrada y delega. Solo dos corresponden a este caso de uso.\\\hline
+\texttt{PropuestasController} & Comunicacional & Sus 17 operaciones tratan el mismo recurso, y solo dos corresponden a este caso de uso. No contiene reglas de negocio.\\\hline
 \texttt{PropuestaService} & Informacional & Sus operaciones son independientes y administran la propuesta y sus solicitudes. La debilitan el registro de notificaciones y de permisos de archivos, y el cálculo de condiciones de participación en protocolos.\\\hline
 \texttt{PropuestaError}, \texttt{asHttp} & Funcional & Cada uno cumple una sola tarea: representar un error y traducirlo.\\\hline
 \texttt{Person\penalty400{}Photos\penalty400{}Interceptor} & Funcional & Solo completa las fotografías de la respuesta.\\
 \end{longtable}
 
 
-Dentro de \texttt{PropuestaService}, \texttt{list}, \texttt{summary}, \texttt{canInquire} e \texttt{inAProtocolo} tienen cohesión funcional: cada uno produce un solo resultado. \texttt{get} es comunicacional: a partir de la misma propuesta obtiene resultados distintos, que son sus datos, las solicitudes, las conversaciones y las acciones disponibles.
+Dentro de \texttt{PropuestaService}, \texttt{list}, \texttt{summary} e \texttt{inAProtocolo} tienen cohesión funcional. \texttt{get} es comunicacional: además de recuperar la propuesta, reúne las solicitudes, las conversaciones y las acciones disponibles.
 
-\textbf{Cohesión del caso de uso: media a alta.} \texttt{PropuestaService} es informacional, pero una de las dos operaciones que atienden el caso de uso, \texttt{get}, es comunicacional.
+\textbf{Cohesión del caso de uso: media a alta.} La lógica se concentra en un servicio de cohesión informacional y los componentes de apoyo son funcionales. No se considera plenamente alta porque \texttt{get} calcula condiciones propias de otros casos de uso, como solicitar la propuesta o iniciar un borrador.
 
 \ddReserva{7\baselineskip}
 \begin{longtable}{|D{0.24}|D{0.2}|D{0.14}|D{0.42}|}
@@ -467,8 +450,8 @@ Dentro de \texttt{PropuestaService}, \texttt{list}, \texttt{summary}, \texttt{ca
 \textbf{Relación} & \textbf{Intercambio} & \textbf{Tipo} & \textbf{Evidencia y efecto en el mantenimiento}\\\hline\endhead
 \hline\endlastfoot
 Páginas con \texttt{PropuestasController} & Petición HTTP y respuesta JSON & Externo & Comparten rutas y contratos. Cambiar un contrato obliga a revisar ambos lados, aunque el tipo común permite detectarlo al compilar.\\\hline
-\texttt{PropuestasController} con \texttt{PropuestaService.\penalty200{}list} & Sin argumentos; devuelve \texttt{PropuestaList} & Datos & El controlador entrega la lista completa como respuesta, sin consultar ni seleccionar sus campos. Solo depende de la firma del método.\\\hline
-\texttt{PropuestasController} con \texttt{PropuestaService.\penalty200{}get} & \texttt{id} y \texttt{AuthContext}; devuelve \texttt{PropuestaDetail} & Estampado & Se pasa la identidad completa, pero el servicio solo usa \texttt{userId} y \texttt{type}. La interfaz \texttt{Viewer} limita la dependencia a esos dos campos.\\\hline
+\texttt{PropuestasController} con \texttt{PropuestaService.\penalty200{}list} & Sin parámetros & Datos & El controlador no conoce cómo se obtiene el listado.\\\hline
+\texttt{PropuestasController} con \texttt{PropuestaService.\penalty200{}get} & \texttt{id} y \texttt{AuthContext} & Estampado & Se pasa la identidad completa aunque el servicio solo usa \texttt{userId} y \texttt{type}. La interfaz \texttt{Viewer} limita la dependencia a esos dos campos.\\\hline
 \texttt{PropuestaService} con \texttt{MessagingService} & Tipo de origen e identificadores & Datos & Recibe solo lo necesario; los cambios internos de la mensajería no afectan al servicio.\\\hline
 \texttt{PropuestaService} con \texttt{PrismaService} & Consultas y registros & Externo & El servicio depende del esquema y de la sintaxis de Prisma. Un cambio de esquema repercute en sus consultas.\\\hline
 \texttt{PropuestaService} con los datos de protocolo & Lectura de \texttt{Protocolo} y \texttt{ProtocoloMiembro} & Externo & Lee tablas administradas por otro módulo sin pasar por su servicio. Un cambio en la participación de alumnos obliga a revisar también este módulo.\\\hline
@@ -476,7 +459,11 @@ Páginas con \texttt{PropuestasController} & Petición HTTP y respuesta JSON & E
 \end{longtable}
 
 
-\textbf{Acoplamiento del caso de uso: medio.} Dos relaciones son de nivel medio: la lectura de tablas del módulo de protocolos y el valor de control \texttt{isStaff}. Las demás intercambian datos o una estructura acotada. La primera se evitaría si \texttt{ProtocoloService} ofreciera la consulta de participación vigente.
+\textbf{Acoplamiento del caso de uso: medio.} Entre el controlador y los servicios predominan los datos simples y las estructuras acotadas. Sube a medio por la dependencia directa de Prisma y, sobre todo, por la lectura de las tablas del módulo de protocolos. Esa dependencia se reduciría si \texttt{ProtocoloService} ofreciera la consulta de participación vigente.
+
+\ddTema[5]{Correspondencia con la especificación}
+
+El caso de uso prevé buscar por título y por nombre del profesor; el diseño actual ofrece el listado completo, sin búsqueda. La excepción de propuesta no disponible corresponde al error \texttt{not\char95{}found}. La consulta exige una sesión iniciada, como indica la precondición.
 
 \clearpage
 \subsection{CU17 --- Registrar protocolo}
@@ -563,8 +550,7 @@ De los componentes comunes (sección~\ref{sec:dd-comunes}) participan \texttt{Au
 \texttt{ProtocoloPage} & \texttt{slots: [DirectorSlot, DirectorSlot]} & Los dos lugares de director.\\\hline
 \texttt{DirectorSlot.\penalty200{}vue} & \texttt{slot: DirectorSlot} & Datos del director en captura, compartidos con la página.\\\hline
 \texttt{DirectorSlot.\penalty200{}vue} & \texttt{label: string} & Título del lugar.\\\hline
-\texttt{DirectorSlot.\penalty200{}vue} & \texttt{profesores: ProfesorChoiceList["items"]} & Profesores que se pueden elegir.\\\hline
-\texttt{DirectorSlot.\penalty200{}vue} & \texttt{externos: ExternoChoiceList["items"]} & Directores externos que se pueden elegir.\\\hline
+\texttt{DirectorSlot.\penalty200{}vue} & \texttt{profesores}, \texttt{externos} & Opciones recibidas de la página.\\\hline
 \texttt{DirectorSlot.\penalty200{}vue} & \texttt{otherUserId: string} & Persona elegida en el otro lugar.\\\hline
 \texttt{DirectorSlot.\penalty200{}vue} & \texttt{found: Ref\char60{}\penalty200{}ExternoChoice \char124{} null\char62{}} & Director externo encontrado por cédula.\\\hline
 \texttt{DirectorSlot.\penalty200{}vue} & \texttt{searched: Ref\char60{}\penalty200{}boolean\char62{}} & Indica si ya se realizó la búsqueda.\\
@@ -614,14 +600,14 @@ De los componentes comunes (sección~\ref{sec:dd-comunes}) participan \texttt{Au
 \texttt{ProtocoloPage.\penalty200{}uploadPdf(\penalty200{}file: File): Promise\char60{}\penalty200{}string \char124{} undefined\char62{}} & Carga un archivo y devuelve su identificador.\\\hline
 \texttt{ProtocoloPage.\penalty200{}saveDirectores(): Promise\char60{}\penalty200{}void\char62{}} & Reúne los dos lugares y guarda los directores.\\\hline
 \texttt{ProtocoloPage.\penalty200{}submit(): Promise\char60{}\penalty200{}void\char62{}} & Envía el protocolo a revisión.\\\hline
-\texttt{DirectorSlot.\penalty200{}vue.\penalty200{}setKind(\penalty200{}kind): void} & Cambia el tipo de director y limpia los datos anteriores.\\\hline
-\texttt{DirectorSlot.\penalty200{}vue.\penalty200{}pickFile(\penalty200{}event: Event, target: SlotFile): void} & Conserva el archivo elegido hasta que se guarde.\\\hline
-\texttt{DirectorSlot.\penalty200{}vue.\penalty200{}lookup(): Promise\char60{}\penalty200{}void\char62{}} & Busca por cédula a un director externo registrado.\\\hline
-\texttt{DirectorSlot.\penalty200{}vue.\penalty200{}useFound(): void} & Selecciona al director externo encontrado.\\\hline
-\texttt{DirectorSlot.\penalty200{}vue.\penalty200{}fullName(\penalty200{}p): string} & Forma el nombre completo de una persona.\\\hline
-\texttt{emptySlot(): DirectorSlot} & En \texttt{director-slot.\penalty200{}ts}. Crea un lugar vacío.\\\hline
-\texttt{slotFrom(\penalty200{}d?: Director): DirectorSlot} & En \texttt{director-slot.\penalty200{}ts}. Carga un director guardado.\\\hline
-\texttt{slotToInput(\penalty200{}slot, upload): Promise\char60{}\penalty200{}DirectorInput \char124{} null \char124{} undefined\char62{}} & En \texttt{director-slot.\penalty200{}ts}. Carga los archivos y arma la petición. Devuelve \texttt{null} si el lugar está vacío y \texttt{undefined} si falla una carga.\\
+\texttt{DirectorSlot.\penalty200{}setKind(\penalty200{}kind): void} & Cambia el tipo de director y limpia los datos anteriores.\\\hline
+\texttt{DirectorSlot.\penalty200{}pickFile(\penalty200{}event: Event, target: SlotFile): void} & Conserva el archivo elegido hasta que se guarde.\\\hline
+\texttt{DirectorSlot.\penalty200{}lookup(): Promise\char60{}\penalty200{}void\char62{}} & Busca por cédula a un director externo registrado.\\\hline
+\texttt{DirectorSlot.\penalty200{}useFound(): void} & Selecciona al director externo encontrado.\\\hline
+\texttt{DirectorSlot.\penalty200{}fullName(\penalty200{}p): string} & Forma el nombre completo de una persona.\\\hline
+\texttt{emptySlot(): DirectorSlot} & Crea un lugar vacío.\\\hline
+\texttt{slotFrom(\penalty200{}d?: Director): DirectorSlot} & Llena el formulario con un director guardado.\\\hline
+\texttt{slotToInput(\penalty200{}slot, upload): Promise\char60{}\penalty200{}DirectorInput \char124{} null \char124{} undefined\char62{}} & Carga los archivos pendientes y arma los datos de la petición. Devuelve \texttt{null} si el lugar está vacío y \texttt{undefined} si falla una carga.\\
 \end{longtable}
 
 
@@ -785,7 +771,7 @@ Los parámetros \texttt{query} y \texttt{body} se reciben como \texttt{unknown} 
 
 De \texttt{ProtocoloState} intervienen \texttt{DRAFT}, en el que se edita el borrador, y \texttt{FORMAT\char95{}CHECK}, al que pasa con el envío. \texttt{RESTRUCTURING} también permite cambiar título, descripción y formato, pero corresponde a otro caso de uso.
 
-La base de datos impide que un alumno tenga dos participaciones vigentes mediante un índice único sobre los registros sin \texttt{endedAt}, limita \texttt{position} a 1 o 2 y no permite que un lugar tenga a la vez profesor y director externo. El servicio comprueba que haya al menos un director, que un director externo esté acompañado por un profesor y que ningún profesor exceda el límite de protocolos del periodo.
+La base de datos impide que un alumno tenga dos participaciones vigentes mediante un índice único sobre los registros sin \texttt{endedAt}, limita \texttt{position} a 1 o 2 y no permite que un lugar tenga a la vez profesor y director externo. El mínimo de un director y la obligación de incluir a un profesor los comprueba el servicio.
 
 \ddTema{Relaciones principales}
 
@@ -800,10 +786,8 @@ La base de datos impide que un alumno tenga dos participaciones vigentes mediant
 \texttt{ProtocolosController} con \texttt{ProtocoloService} & Asociación 1 & El controlador delega en el servicio.\\\hline
 \texttt{ProtocoloService} con \texttt{CalendarService}, \texttt{PropuestaService}, \texttt{ArchivoService}, \texttt{AuditService}, \texttt{DomainEvents} y \texttt{PrismaService} & Asociación 1 & El servicio conserva una referencia a cada colaborador.\\\hline
 \texttt{ProtocoloService} con las funciones del módulo y \texttt{ProtocoloError} & Dependencia & Utiliza las funciones y lanza el error.\\\hline
-\texttt{Protocolo} con \texttt{ProtocoloMiembro}, \texttt{ProtocoloDirector} y \texttt{ProtocoloEvento} & Composición 1 a 0..* & Los integrantes, los lugares de director y el historial son partes del protocolo.\\\hline
-\texttt{Protocolo} y \texttt{Alumno} con \texttt{ProtocoloInvitacion} & Asociación 1 a 0..* & La invitación vincula a un alumno con un protocolo; no es parte exclusiva de ninguno.\\\hline
-\texttt{ProtocoloDirector} con \texttt{Solicitud\penalty400{}Director\penalty400{}Externo} & Composición 1 a 0..1 & La solicitud es parte del lugar de director y lo ocupa hasta que se aprueba.\\\hline
-\texttt{Periodo} con \texttt{CalendarEvent} & Composición 1 a 0..* & Las actividades son parte del calendario del periodo.\\\hline
+\texttt{Protocolo} con \texttt{ProtocoloMiembro}, \texttt{ProtocoloInvitacion}, \texttt{ProtocoloDirector} y \texttt{ProtocoloEvento} & Composición 1 a 0..* & Se eliminan junto con el protocolo.\\\hline
+\texttt{ProtocoloDirector} con \texttt{Solicitud\penalty400{}Director\penalty400{}Externo} & Composición 1 a 0..1 & La solicitud ocupa el lugar hasta que se aprueba.\\\hline
 \texttt{Periodo} con \texttt{Protocolo} & Asociación 0..1 a 0..* & El periodo se asigna al enviar.\\
 \end{longtable}
 
@@ -820,7 +804,7 @@ La base de datos impide que un alumno tenga dos participaciones vigentes mediant
 \texttt{ProtocoloPage} & Comunicacional & Reúne creación, edición, integrantes, directores y envío. Los une el protocolo del alumno, no una sola tarea.\\\hline
 \texttt{DirectorSlot.\penalty200{}vue} & Funcional & Todos sus elementos sirven para capturar un director.\\\hline
 \texttt{director-slot.\penalty200{}ts} & Informacional & Sus tres funciones operan sobre la estructura \texttt{DirectorSlot}.\\\hline
-\texttt{ProtocolosController} & Comunicacional & Sus 36 operaciones tratan los protocolos, pero no los administra: valida la entrada y delega en cuatro servicios. Trece corresponden a este caso de uso.\\\hline
+\texttt{ProtocolosController} & Comunicacional & Sus 36 operaciones tratan los protocolos, desde el registro hasta la evaluación, y trece corresponden a este caso de uso. Distribuye el trabajo entre cuatro servicios.\\\hline
 \texttt{ProtocoloService} & Informacional & Sus operaciones administran el protocolo y los registros que dependen de él. La debilitan las consultas de personas disponibles (\texttt{searchAlumnos}, \texttt{profesorChoices}, \texttt{externoChoices}) y las utilidades que presta a otros servicios (\texttt{transact}, \texttt{event}, \texttt{record}).\\\hline
 \texttt{CalendarService} & Informacional & Administra periodos y eventos. \texttt{submissionContext} tiene un fin único.\\\hline
 Funciones del módulo & Funcional & Cada una cumple una tarea definida; se agrupan en el diagrama solo por claridad.\\\hline
@@ -828,9 +812,9 @@ Funciones del módulo & Funcional & Cada una cumple una tarea definida; se agrup
 \end{longtable}
 
 
-Entre los métodos, \texttt{submit}, \texttt{create} y \texttt{setDirectores} tienen cohesión funcional: sus comprobaciones, avisos y registros son parte de un solo resultado, que es enviar el protocolo, crear el borrador o reemplazar a los directores. \texttt{uploadFormato} es secuencial: realiza dos actividades, cargar y asignar el archivo, y el identificador que devuelve la primera es la entrada de la segunda.
+Entre los métodos, \texttt{submit} tiene cohesión funcional: todas sus comprobaciones conducen al envío. \texttt{uploadFormato} es secuencial, porque el identificador que devuelve la carga es la entrada de la asignación. \texttt{setDirectores} es comunicacional: sobre los mismos directores valida, guarda, avisa y descarta archivos.
 
-\textbf{Cohesión del caso de uso: media a alta.} \texttt{ProtocoloService} es informacional y sus operaciones de registro son funcionales, pero el caso de uso también emplea \texttt{searchAlumnos}, \texttt{profesorChoices}, \texttt{externoChoices} y \texttt{lookupExterno}, que consultan personas y no los datos que el servicio administra.
+\textbf{Cohesión del caso de uso: media a alta.} Las reglas del registro se concentran en un servicio informacional, y cada comprobación tiene su propio método. La reduce la amplitud de \texttt{ProtocoloService}, con 26 métodos públicos y 11 privados que también atienden invitaciones, consultas y cambios de director.
 
 \ddReserva{7\baselineskip}
 \begin{longtable}{|D{0.24}|D{0.2}|D{0.14}|D{0.42}|}
@@ -841,20 +825,26 @@ Entre los métodos, \texttt{submit}, \texttt{create} y \texttt{setDirectores} ti
 \textbf{Relación} & \textbf{Intercambio} & \textbf{Tipo} & \textbf{Evidencia y efecto en el mantenimiento}\\\hline\endhead
 \hline\endlastfoot
 Interfaz con los controladores & Peticiones HTTP, JSON y archivos & Externo & Comparten rutas y contratos. Un cambio de contrato afecta a ambos lados.\\\hline
-\texttt{ArchivosController} con \texttt{ArchivoService.\penalty200{}upload} & Archivo y \texttt{kind} & Control & \texttt{kind} decide qué validación se aplica al contenido; admitir otro tipo de archivo requiere modificar el servicio.\\\hline
-\texttt{ProtocoloPage} con \texttt{DirectorSlot.\penalty200{}vue} & Estructura \texttt{DirectorSlot} y listas de opciones & Datos & El componente utiliza todos los campos que recibe. Agregar un dato del director requiere revisar a ambos.\\\hline
-\texttt{ProtocolosController} con \texttt{ProtocoloService} & Identificadores, datos validados y \texttt{AuthContext} & Estampado & \texttt{get} recibe la identidad completa y solo usa \texttt{userId} y \texttt{type}. En las demás operaciones el acoplamiento es de datos: \texttt{create} y \texttt{setDirectores} utilizan completas las estructuras que reciben.\\\hline
-\texttt{ProtocoloService} con \texttt{CalendarService} & Fecha, periodo y ventana & Estampado & Del resultado solo se usan el identificador y el límite del periodo, y la ventana. Las reglas del calendario pueden cambiar sin modificar el registro.\\\hline
+\texttt{ProtocoloPage} con \texttt{DirectorSlot.\penalty200{}vue} & Estructura \texttt{DirectorSlot} & Estampado & Ambos leen y modifican la misma estructura; agregar un dato del director requiere revisar los dos.\\\hline
+\texttt{ProtocolosController} con \texttt{ProtocoloService} & Identificadores y datos validados & Datos y estampado & En la mayoría de las operaciones solo pasa valores simples; en \texttt{create} y \texttt{setDirectores}, estructuras completas.\\\hline
+\texttt{ProtocoloService} con \texttt{CalendarService} & Fecha, periodo y ventana & Estampado & Recibe una estructura pequeña. Las reglas del calendario pueden cambiar sin modificar el registro.\\\hline
 \texttt{ProtocoloService} con \texttt{PropuestaService} & \texttt{tx} e identificadores & Estampado & Comparten la transacción, por lo que ambos cambios se confirman o se descartan juntos. El servicio también conoce el error del otro módulo.\\\hline
 \texttt{ProtocoloService} con \texttt{ArchivoService} & \texttt{tx}, identificadores y claves & Estampado & El orden importa: primero se descarta el registro y, confirmada la transacción, se elimina el contenido.\\\hline
-\texttt{ProtocoloService} con \texttt{AuditService} & \texttt{tx} y \texttt{AuditEntry} & Estampado & La entrada se utiliza completa; el estampado se debe a \texttt{tx}. La bitácora puede evolucionar por separado.\\\hline
+\texttt{ProtocoloService} con \texttt{AuditService} & \texttt{tx} y \texttt{AuditEntry} & Estampado & Entrega una estructura fija; la bitácora puede evolucionar por separado.\\\hline
 \texttt{ProtocoloService} con \texttt{DomainEvents} & Evento con tipo e identificadores & Mensajes & No conoce quién recibe los avisos. Agregar una notificación no modifica el servicio.\\\hline
 \texttt{ProtocoloService} con \texttt{PrismaService} & Consultas y registros & Externo & Depende del esquema, de los bloqueos y del código de error de unicidad de la base de datos.\\\hline
 Funciones del módulo con los datos de seguimiento & Lectura de \texttt{Intento} y \texttt{Ejecucion} & Externo & \texttt{tracksOf} lee tablas de otro módulo; un cambio en los intentos obliga a revisarla.\\
 \end{longtable}
 
 
-\textbf{Acoplamiento del caso de uso: medio.} Dos relaciones son de nivel medio: el valor de control \texttt{kind} en la carga de archivos y la lectura de tablas de seguimiento. \texttt{ProtocoloService} depende además de seis clases y comparte la transacción con tres de ellas, lo que evita que un registro quede a medias a cambio de coordinarlas. Los avisos se resuelven mediante mensajes.
+Dentro de la clase, \texttt{lockDraft} recibe \texttt{allowRestructuring}, un valor de control que cambia los estados admitidos.
+
+\textbf{Acoplamiento del caso de uso: medio.} \texttt{ProtocoloService} depende de seis clases. Con la mayoría intercambia datos o estructuras acotadas, y los avisos se resuelven mediante mensajes. Lo elevan la dependencia directa de Prisma, la transacción compartida con tres servicios y el uso de tablas de otro módulo. A cambio, la transacción compartida evita que un registro quede a medias.
+
+\ddTema[5]{Correspondencia con la especificación}
+
+La excepción de formato incorrecto corresponde al error \texttt{archivo\char95{}invalid}, y la de archivo faltante, al error \texttt{incomplete}. El diseño amplía el caso de uso con un borrador editable, los integrantes y los directores, en correspondencia con los requerimientos PROT-FR-15 a PROT-FR-19. La presencia obligatoria de un profesor junto al director externo atiende la regla BR-037, y el límite de protocolos por director, la regla BR-046.
+
 
 \clearpage
 \subsection{CU18 --- Confirmar participación}
@@ -994,9 +984,7 @@ Una invitación pendiente es un registro de \texttt{ProtocoloInvitacion}: no tie
 \texttt{ProtocolosController} con \texttt{ProtocoloService} & Asociación 1 & El controlador delega en el servicio.\\\hline
 \texttt{ProtocoloService} con \texttt{PrismaService}, \texttt{AuditService} y \texttt{DomainEvents} & Asociación 1 & Conserva una referencia a cada colaborador.\\\hline
 \texttt{NotificationService} con \texttt{DomainEvents} & Asociación 1 & El servicio de notificaciones se suscribe a los eventos; \texttt{ProtocoloService} no lo conoce.\\\hline
-\texttt{Protocolo} con \texttt{ProtocoloMiembro} y \texttt{ProtocoloEvento} & Composición 1 a 0..* & Los integrantes y el historial son partes del protocolo.\\\hline
-\texttt{Protocolo} y \texttt{Alumno} con \texttt{ProtocoloInvitacion} & Asociación 1 a 0..* & La invitación vincula a ambos y se elimina al responderla.\\\hline
-\texttt{Ejecucion} con \texttt{Intento} & Composición 1 a 0..* & Los intentos de los alumnos son parte de la ejecución.\\\hline
+\texttt{Protocolo} con \texttt{ProtocoloInvitacion}, \texttt{ProtocoloMiembro} y \texttt{ProtocoloEvento} & Composición 1 a 0..* & Se eliminan junto con el protocolo.\\\hline
 \texttt{Alumno} con \texttt{ProtocoloMiembro} & Asociación 1 a 0..* & Solo una participación puede estar vigente.\\
 \end{longtable}
 
@@ -1011,7 +999,7 @@ Una invitación pendiente es un registro de \texttt{ProtocoloInvitacion}: no tie
 \textbf{Componente} & \textbf{Tipo} & \textbf{Justificación}\\\hline\endhead
 \hline\endlastfoot
 \texttt{ProtocoloPage} & Comunicacional & Muestra las invitaciones junto con la edición del protocolo. \texttt{accept} y \texttt{reject} no usan los datos de los formularios.\\\hline
-\texttt{ProtocolosController} & Comunicacional & Sus 36 operaciones tratan los protocolos, pero no los administra. Tres atienden este caso de uso.\\\hline
+\texttt{ProtocolosController} & Comunicacional & Tres de sus 36 operaciones, todas sobre protocolos, atienden este caso de uso.\\\hline
 \texttt{ProtocoloService} & Informacional & Aceptar y rechazar son operaciones independientes sobre los datos del protocolo. La clase atiende además otros casos de uso.\\\hline
 \texttt{NotificationService} & Funcional & Convierte eventos en notificaciones.\\\hline
 \texttt{NotificationRegistry} & Informacional & Sus dos operaciones administran la misma colección de reglas.\\\hline
@@ -1019,9 +1007,9 @@ Funciones del módulo & Funcional & Cada una cumple una tarea definida.\\
 \end{longtable}
 
 
-\texttt{acceptInvitation}, \texttt{rejectInvitation} e \texttt{invitationsFor} tienen cohesión funcional: cada una produce un solo resultado. Eliminar las demás invitaciones es una consecuencia de aceptar, no otra tarea.
+\texttt{acceptInvitation}, \texttt{rejectInvitation} e \texttt{invitationsFor} tienen cohesión funcional: cada una completa una sola tarea.
 
-\textbf{Cohesión del caso de uso: alta.} \texttt{ProtocoloService} es informacional y las tres operaciones que atienden el caso de uso son funcionales y tratan invitaciones e integrantes, que el servicio administra. Las consultas de personas señaladas en la sección~\ref{sec:dd-cu17} no intervienen aquí.
+\textbf{Cohesión del caso de uso: alta.} Los tres métodos que lo resuelven son funcionales y comparten los mismos datos. La valoración se refiere a este recorrido; la clase \texttt{ProtocoloService} en conjunto es más amplia, como se explica en la sección~\ref{sec:dd-cu17}.
 
 \ddReserva{7\baselineskip}
 \begin{longtable}{|D{0.24}|D{0.2}|D{0.14}|D{0.42}|}
@@ -1033,7 +1021,7 @@ Funciones del módulo & Funcional & Cada una cumple una tarea definida.\\
 \hline\endlastfoot
 \texttt{ProtocoloPage} con \texttt{ProtocolosController} & Petición HTTP con el identificador & Externo & Dependen de la ruta y del contrato de invitaciones, que es pequeño.\\\hline
 \texttt{ProtocolosController} con \texttt{ProtocoloService} & Identificadores del alumno y del protocolo & Datos & Solo pasan dos valores simples; los cambios internos del servicio no afectan al controlador.\\\hline
-\texttt{ProtocoloService} con \texttt{AuditService} & \texttt{tx} y \texttt{AuditEntry} & Estampado & La entrada se utiliza completa; el estampado se debe a \texttt{tx}.\\\hline
+\texttt{ProtocoloService} con \texttt{AuditService} & \texttt{tx} y \texttt{AuditEntry} & Estampado & Entrega una estructura fija dentro de la transacción.\\\hline
 \texttt{ProtocoloService} con \texttt{DomainEvents} & Evento con tipo e identificadores & Mensajes & El servicio anuncia la respuesta sin conocer a los destinatarios.\\\hline
 \texttt{NotificationService} con \texttt{DomainEvents} & Evento & Mensajes & Se pueden cambiar las notificaciones sin modificar la confirmación.\\\hline
 \texttt{ProtocoloService} con \texttt{PrismaService} & Consultas, bloqueo y registros & Externo & Depende del esquema y del índice que impide dos participaciones vigentes.\\\hline
@@ -1041,7 +1029,11 @@ Funciones del módulo con los datos de seguimiento & Lectura de \texttt{Intento}
 \end{longtable}
 
 
-\textbf{Acoplamiento del caso de uso: bajo a medio.} Solo una relación es de nivel medio, la lectura de tablas de seguimiento para comprobar la vía. En las demás predominan los datos simples y los mensajes.
+\textbf{Acoplamiento del caso de uso: bajo a medio.} Entre las clases predominan los datos simples y los mensajes, y el servicio utiliza tres de sus seis colaboradores. No se considera plenamente bajo por la dependencia del esquema de Prisma y de los datos de seguimiento.
+
+\ddTema[5]{Correspondencia con la especificación}
+
+El diseño atiende el requerimiento PROT-FR-20. La excepción de participar en otro protocolo corresponde al error \texttt{already\char95{}in\char95{}protocolo}, y la eliminación de las demás invitaciones, a la regla BR-035 sobre la aceptación única. El caso de uso prevé mostrar los datos del protocolo antes de confirmar; el diseño actual muestra el título y quién invita. Además, agrega la comprobación de que el alumno y el equipo estén en la misma vía.
 
 \clearpage
 \subsection{CU20 --- Revisar protocolo}
@@ -1129,7 +1121,7 @@ De los componentes comunes (sección~\ref{sec:dd-comunes}) participan \texttt{Au
 \texttt{ProtocoloInfo.\penalty200{}vue} & \texttt{apiBase: string} & Dirección base de los enlaces de descarga.\\\hline
 \texttt{ProtocolosController} & \texttt{protocolos: ProtocoloService} & Atiende las consultas.\\\hline
 \texttt{ProtocolosController} & \texttt{review: Protocolo\penalty400{}Review\penalty400{}Service} & Atiende las decisiones.\\\hline
-\texttt{Protocolo\penalty400{}Review\penalty400{}Service} & \texttt{prisma: PrismaService} & Acceso a la base de datos. Los métodos trabajan con la transacción que abre \texttt{ProtocoloService}.\\\hline
+\texttt{Protocolo\penalty400{}Review\penalty400{}Service} & \texttt{prisma: PrismaService} & Acceso a la base de datos. La clase lo declara, pero sus métodos usan la transacción de \texttt{ProtocoloService}.\\\hline
 \texttt{Protocolo\penalty400{}Review\penalty400{}Service} & \texttt{protocolos: ProtocoloService} & Transacción, historial, auditoría y comprobación de datos.\\\hline
 \texttt{Protocolo\penalty400{}Review\penalty400{}Service} & \texttt{identity: IdentityService} & Crea el usuario del director externo.\\\hline
 \texttt{Protocolo\penalty400{}Review\penalty400{}Service} & \texttt{invitations: InvitationService} & Genera el enlace de activación.\\\hline
@@ -1214,7 +1206,7 @@ La revisión modifica \texttt{Protocolo}, \texttt{ProtocoloDirector} y \texttt{P
 \end{longtable}
 
 
-\texttt{Invitation} es distinta de \texttt{ProtocoloInvitacion}: la primera permite activar una cuenta y la segunda, incorporarse a un protocolo. De \texttt{ProtocoloState} intervienen \texttt{FORMAT\char95{}CHECK}, \texttt{ACADEMY\char95{}APPROVED} y \texttt{DRAFT}. El formato no puede aprobarse mientras exista una solicitud de director externo pendiente.
+\texttt{Invitation} es distinta de \texttt{ProtocoloInvitacion}: la primera permite activar una cuenta y la segunda, incorporarse a un protocolo. De \texttt{ProtocoloState} intervienen \texttt{FORMAT\char95{}CHECK}, \texttt{ACADEMY\char95{}APPROVED} y \texttt{DRAFT}.
 
 \ddTema{Relaciones principales}
 
@@ -1228,11 +1220,9 @@ La revisión modifica \texttt{Protocolo}, \texttt{ProtocoloDirector} y \texttt{P
 \texttt{ProtocoloDetailPage} con \texttt{ProtocoloInfo.\penalty200{}vue} & Dependencia & La página lo incluye para presentar los datos.\\\hline
 \texttt{ProtocolosController} con \texttt{Protocolo\penalty400{}Review\penalty400{}Service} y \texttt{ProtocoloService} & Asociación 1 & Separa las decisiones de las consultas.\\\hline
 \texttt{Protocolo\penalty400{}Review\penalty400{}Service} con \texttt{ProtocoloService}, \texttt{IdentityService}, \texttt{InvitationService} y \texttt{PropuestaService} & Asociación 1 & Coordina a estos servicios.\\\hline
-\texttt{Protocolo} con \texttt{ProtocoloDirector} y \texttt{ProtocoloEvento} & Composición 1 a 0..* & Los lugares de director y el historial son partes del protocolo.\\\hline
-\texttt{ProtocoloDirector} con \texttt{Solicitud\penalty400{}Director\penalty400{}Externo} & Composición 1 a 0..1 & La solicitud es parte del lugar de director; se elimina al aprobarse.\\\hline
+\texttt{ProtocoloDirector} con \texttt{Solicitud\penalty400{}Director\penalty400{}Externo} & Composición 1 a 0..1 & La solicitud se elimina al aprobarse.\\\hline
 \texttt{ProtocoloDirector} con \texttt{DirectorExterno} & Asociación 0..* a 0..1 & Se establece al aprobar la solicitud.\\\hline
-\texttt{User} con \texttt{DirectorExterno} & Asociación 1 a 0..1 & El perfil es un papel del usuario, no una parte de él.\\\hline
-\texttt{User} con \texttt{Invitation} & Asociación 1 a 0..* & El enlace se emite para un usuario, pero no forma parte de él.\\
+\texttt{User} con \texttt{DirectorExterno} e \texttt{Invitation} & Composición & El perfil y los enlaces dependen del usuario.\\
 \end{longtable}
 
 
@@ -1248,16 +1238,16 @@ La revisión modifica \texttt{Protocolo}, \texttt{ProtocoloDirector} y \texttt{P
 \texttt{ProtocolosIndexPage} & Funcional & Todos sus elementos sirven para listar y filtrar.\\\hline
 \texttt{ProtocoloDetailPage} & Comunicacional & Reúne la revisión, los sinodales, la evaluación y el cambio de directores sobre el mismo protocolo.\\\hline
 \texttt{ProtocoloInfo.\penalty200{}vue} & Funcional & Solo presenta datos.\\\hline
-\texttt{ProtocolosController} & Comunicacional & Sus 36 operaciones tratan los protocolos, pero no los administra. Cinco atienden este caso de uso.\\\hline
+\texttt{ProtocolosController} & Comunicacional & Cinco de sus 36 operaciones, todas sobre protocolos, atienden este caso de uso.\\\hline
 \texttt{Protocolo\penalty400{}Review\penalty400{}Service} & Informacional & Sus tres operaciones públicas actúan sobre el protocolo en revisión y parten de la misma comprobación, \texttt{lockInCheck}. No atiende otros casos de uso.\\\hline
 \texttt{ProtocoloService} & Informacional & Administra el protocolo. Aquí aporta consultas y utilidades compartidas.\\\hline
 \texttt{IdentityService}, \texttt{InvitationService} & Informacional & Administran usuarios y enlaces, respectivamente.\\
 \end{longtable}
 
 
-\texttt{rejectFormat} y \texttt{approveFormat} tienen cohesión funcional: cambian el estado del protocolo y realizan los registros que esa decisión exige. \texttt{approveExterno} es secuencial: primero convierte la solicitud en un director externo y, con el usuario obtenido, genera su enlace de activación.
+\texttt{rejectFormat} y \texttt{approveFormat} tienen cohesión funcional. \texttt{approveExterno} es secuencial: el usuario creado en la transacción es la entrada de la generación del enlace.
 
-\textbf{Cohesión del caso de uso: alta.} \texttt{Protocolo\penalty400{}Review\penalty400{}Service} es informacional, se dedica solo a la revisión y sus operaciones son funcionales, salvo \texttt{approveExterno}, que es secuencial.
+\textbf{Cohesión del caso de uso: alta.} Las reglas de la decisión están en una clase dedicada a la revisión, separada del registro. Las responsabilidades ajenas se encuentran en la página de detalle y en el controlador, que no contienen esas reglas.
 
 \ddReserva{7\baselineskip}
 \begin{longtable}{|D{0.24}|D{0.2}|D{0.14}|D{0.42}|}
@@ -1268,10 +1258,9 @@ La revisión modifica \texttt{Protocolo}, \texttt{ProtocoloDirector} y \texttt{P
 \textbf{Relación} & \textbf{Intercambio} & \textbf{Tipo} & \textbf{Evidencia y efecto en el mantenimiento}\\\hline\endhead
 \hline\endlastfoot
 Páginas con \texttt{ProtocolosController} & Peticiones HTTP y JSON & Externo & Comparten rutas y contratos.\\\hline
-\texttt{ProtocoloDetailPage} con \texttt{ProtocoloInfo.\penalty200{}vue} & \texttt{ProtocoloDetail} & Estampado & Se pasa el detalle completo, pero el componente no usa los permisos ni el número sugerido.\\\hline
-\texttt{ProtocolosController} con \texttt{Protocolo\penalty400{}Review\penalty400{}Service} & Identificadores, número o motivo & Datos & Pasa valores simples y validados, y utiliza completo el resultado \texttt{IssuedInvitation}.\\\hline
-\texttt{ProtocolosController} con \texttt{ProtocoloService} & Estado, \texttt{id} y \texttt{AuthContext} & Estampado & \texttt{get} recibe la identidad completa y solo usa \texttt{userId} y \texttt{type}.\\\hline
-\texttt{Protocolo\penalty400{}Review\penalty400{}Service} con \texttt{ProtocoloService} & \texttt{tx}, función de la transacción, solicitud y datos del evento & Estampado & Usa cuatro operaciones de apoyo. \texttt{assertSolicitudFree} recibe la solicitud completa y solo comprueba la cédula y el correo.\\\hline
+\texttt{ProtocoloDetailPage} con \texttt{ProtocoloInfo.\penalty200{}vue} & \texttt{ProtocoloDetail} & Estampado & Se pasa el detalle completo; un cambio en ese contrato obliga a revisar el componente.\\\hline
+\texttt{ProtocolosController} con \texttt{Protocolo\penalty400{}Review\penalty400{}Service} & Identificadores, número o motivo & Datos & Solo pasa valores simples y validados.\\\hline
+\texttt{Protocolo\penalty400{}Review\penalty400{}Service} con \texttt{ProtocoloService} & \texttt{tx}, función de la transacción, tipo de evento y estados & Estampado & Usa cuatro operaciones de apoyo del otro servicio; un cambio en sus firmas afecta a la revisión.\\\hline
 Ambos servicios con las tablas del protocolo & Lectura y escritura de \texttt{Protocolo} y \texttt{ProtocoloDirector} & Común & Los dos modifican los mismos registros. El bloqueo y la comprobación del estado evitan conflictos, pero un cambio de reglas debe revisarse en ambos.\\\hline
 \texttt{Protocolo\penalty400{}Review\penalty400{}Service} con \texttt{IdentityService} & \texttt{tx} y datos del director & Estampado & El usuario y su asignación se confirman juntos.\\\hline
 \texttt{Protocolo\penalty400{}Review\penalty400{}Service} con \texttt{InvitationService} & Identificadores y propósito \texttt{INVITE} & Control & El propósito determina las comprobaciones. El enlace se genera tras la transacción: si falla, debe emitirse de nuevo.\\\hline
@@ -1280,7 +1269,11 @@ Aviso de la decisión & Evento con tipo e identificadores & Mensajes & La revisi
 \end{longtable}
 
 
-\textbf{Acoplamiento del caso de uso: medio a alto.} Solo una relación es de nivel alto: ambos servicios modifican las tablas del protocolo. La revisión coordina además cuatro servicios y comparte la transacción con tres. Se compensa con interfaces pequeñas y con el aviso mediante mensajes. La dependencia se reduciría si un solo servicio modificara el estado del protocolo.
+\textbf{Acoplamiento del caso de uso: medio a alto.} Es el caso de uso que coordina más módulos: la decisión depende de cuatro servicios, comparte la transacción con tres y modifica tablas que también administra \texttt{ProtocoloService}. Se compensa con interfaces pequeñas y con el aviso mediante mensajes. Las dependencias se reducirían si las utilidades de transacción, historial y auditoría estuvieran en un componente propio.
+
+\ddTema[5]{Correspondencia con la especificación}
+
+El diseño atiende los requerimientos PROT-FR-001 y PROT-FR-002, y la asignación del número de Trabajo Terminal prevista en la regla BR-040. El rechazo exige un motivo, como indica el caso de uso. La aprobación de un director externo se agrega como paso previo, porque el formato no puede aprobarse mientras exista una solicitud pendiente.
 
 \ddReserva{11\baselineskip}
 \subsection{Resumen de cohesión y acoplamiento}
@@ -1292,10 +1285,10 @@ Aviso de la decisión & Evento con tipo e identificadores & Mensajes & La revisi
 \hline
 \textbf{Caso de uso} & \textbf{Cohesión} & \textbf{Acoplamiento} & \textbf{Factor determinante}\\\hline\endhead
 \hline\endlastfoot
-CU13 Ver propuesta de protocolo & Media a alta & Medio & \texttt{get} es comunicacional; se leen tablas de protocolos y se pasa un valor de control.\\\hline
-CU17 Registrar protocolo & Media a alta & Medio & El servicio también consulta personas; la carga recibe un valor de control y se leen tablas de seguimiento.\\\hline
-CU18 Confirmar participación & Alta & Bajo a medio & Operaciones funcionales; solo se leen tablas de seguimiento.\\\hline
-CU20 Revisar protocolo & Alta & Medio a alto & Servicio dedicado a la revisión; modifica tablas que también modifica \texttt{ProtocoloService}.\\
+CU13 Ver propuesta de protocolo & Media a alta & Medio & El servicio de propuestas lee datos del módulo de protocolos.\\\hline
+CU17 Registrar protocolo & Media a alta & Medio & \texttt{ProtocoloService} concentra las reglas y depende de seis clases.\\\hline
+CU18 Confirmar participación & Alta & Bajo a medio & Tres métodos con un fin único y avisos mediante mensajes.\\\hline
+CU20 Revisar protocolo & Alta & Medio a alto & Una clase dedicada coordina cuatro servicios.\\
 \end{longtable}
 
 

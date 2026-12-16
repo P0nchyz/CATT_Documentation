@@ -1,0 +1,103 @@
+% !TeX root = proyecto.tex
+%=========================================================
+% Requerimientos funcionales de CATT SYSTEM.
+% Se incluye desde 2ModeloDelAlcance.tex.
+% Identificadores, usuarios, descripciones y prioridades se conservan
+% como aparecen en el documento de requerimientos del equipo.
+%=========================================================
+
+Los requerimientos funcionales describen las operaciones que CATT SYSTEM deberá ofrecer a sus usuarios. Cada requerimiento cuenta con un identificador, el usuario al que corresponde, una descripción y una prioridad. El prefijo \texttt{AUTH} agrupa principalmente los requerimientos de cuentas, accesos y academias, y el prefijo \texttt{PROT}, los relacionados con los protocolos y sus propuestas. Las responsabilidades y el perfil de los participantes se describen en el capítulo~\ref{cap:reqSist}.
+
+La tabla~\ref{tbl:reqFuncionales} presenta los requerimientos funcionales identificados por el equipo.
+
+\begingroup
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.2}
+	\arrayrulecolor{tblReqColor}
+	\begin{longtable}{%
+		|>{\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep-\arrayrulewidth}%
+		|>{\raggedright\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep-\arrayrulewidth}%
+		|>{\raggedright\arraybackslash}p{\dimexpr 0.50\linewidth-2\tabcolsep-\arrayrulewidth}%
+		|>{\centering\arraybackslash}p{\dimexpr 0.13\linewidth-2\tabcolsep-2\arrayrulewidth}|}
+		\caption{Requerimientos funcionales de CATT SYSTEM.}\label{tbl:reqFuncionales}\\
+		\hline
+		\rowcolor{tblReqColor}%
+		\color{white}\bf Id & \color{white}\bf Usuario & \color{white}\bf Descripción & \color{white}\bf Prioridad \\ \hline
+		\endfirsthead
+		\hline
+		\rowcolor{tblReqColor}%
+		\color{white}\bf Id & \color{white}\bf Usuario & \color{white}\bf Descripción & \color{white}\bf Prioridad \\ \hline
+		\endhead
+		AUTH-FR-000 & Capital Humano & Debe poder obtener acceso a la cuenta de Capital Humano. & ALTA \\ \hline
+		AUTH-FR-001 & Capital Humano & Debe poder registrar, modificar y dar de baja al secretario ejecutivo. & ALTA \\ \hline
+		AUTH-FR-002 & Capital Humano & Debe de poder registrar, modificar y dar de baja profesores. & ALTA \\ \hline
+		AUTH-FR-003 & Secretario Ejecutivo & Debe de poder asignar, cambiar y remover profesores de una academia. & ALTA \\ \hline
+		AUTH-FR-004 & Secretario Ejecutivo & Debe de poder asignar uno de los profesores adscritos a una academia como director de dicha academia. & ALTA \\ \hline
+		AUTH-FR-005 & Secretario Ejecutivo & Debe poder determinar el número máximo de TT’s asignables por periodo para ser evaluados por un sinodal. & ALTA \\ \hline
+		AUTH-FR-006 & Secretario Ejecutivo & Debe poder determinar el número máximo de TT’s que un director puede dirigir por periodo escolar. & ALTA \\ \hline
+		AUTH-FR-007 & Secretario Ejecutivo & Debe de poder aceptar con acceso total las solicitudes de registro de los alumnos. & ALTA \\ \hline
+		AUTH-FR-008 & Secretario Ejecutivo & Debe de poder aprobar con acceso limitado el acceso a las solicitudes de registro de los alumnos. & MEDIA \\ \hline
+		AUTH-FR-009 & Secretario Ejecutivo & Debe de poder negar el acceso a las solicitudes de registro de los alumnos. & ALTA \\ \hline
+		PROT-FR-001 & Secretario Ejecutivo & Debe de poder revisar los protocolos registrados. & ALTA \\ \hline
+		PROT-FR-002 & Secretario Ejecutivo & Debe de poder aceptar o negar los protocolos registrados. & ALTA \\ \hline
+		PROT-FR-003 & Secretario Ejecutivo & Debe de poder asignar tres sinodales a cada protocolo. & ALTA \\ \hline
+		PROT-FR-004 & Secretario Ejecutivo & Debe de poder recibir las evaluaciones de los protocolos. & ALTA \\ \hline
+		AUTH-FR-009 & Profesor & Debe poder ingresar con la cuenta proporcionada por capital humano. & ALTA \\ \hline
+		PROT-FR-009 & Profesor & Debe de poder publicar, modificar y eliminar propuestas de protocolo. & MEDIA \\ \hline
+		PROT-FR-010 & Profesor & Debe de poder visualizar peticiones sobre sus propuestas por parte de los alumnos. & MEDIA \\ \hline
+		PROT-FR-011 & Profesor & Debe de poder comunicar una respuesta a los alumnos interesados en sus propuestas. & MEDIA \\ \hline
+		PROT-FR-012 & Profesor & Debe de poder autorizar a un alumno solicitante el uso de su propuesta. & MEDIA \\ \hline
+		AUTH-FR-011 & Director Externo & Debe de poder ingresar con la cuenta que le proporcione capital humano, una vez su participación en el protocolo sea aprobada. & ALTA \\ \hline
+		AUTH-FR-012 & Alumno & Debe poder solicitar acceso a la plataforma. & ALTA \\ \hline
+		AUTH-FR-013 & Alumno & Debe de poder ver el estado de la solicitud de acceso. & ALTA \\ \hline
+		PROT-FR-013 & Alumno & Debe poder visualizar las propuestas de los protocolos. & MEDIA \\ \hline
+		AUTH-FR-014 & Alumno & Debe poder comunicarse sobre el uso de una propuesta de protocolo solo si tiene acceso total. & MEDIA \\ \hline
+		PROT-FR-14 & Alumno & Debe poder mantenerse en contacto con los profesores que le den una respuesta a su petición. & MEDIA \\ \hline
+		PROT-FR-15 & Alumno & Debe de poder registrar el protocolo. & ALTA \\ \hline
+		PROT-FR-16 & Alumno & Debe de poder seleccionar integrantes de equipo en su protocolo. & ALTA \\ \hline
+		PROT-FR-17 & Alumno & Debe de poder seleccionar uno o dos profesores como directores. & ALTA \\ \hline
+		PROT-FR-18 & Alumno & Debe de poder especificar la inclusión de un director externo. & ALTA \\ \hline
+		PROT-FR-19 & Alumno & Debe de poder adjuntar el formato de protocolo. & ALTA \\ \hline
+		PROT-FR-20 & Alumno & Debe de poder confirmar su participación en un protocolo al que ha sido añadido como integrante. & ALTA \\ \hline
+		PROT-FR-21 & Alumno & Debe de poder visualizar el estado de su protocolo. & ALTA \\ \hline
+		PROT-FR-22 & Alumno & Debe de poder modificar el protocolo en caso de que no sea aprobado por primera vez. & ALTA \\ \hline
+		PROT-FR-23 & Alumno & Debe de ser notificado sobre el dictamen de su protocolo. & ALTA \\ \hline
+		PROT-FR-24 & Alumno & Debe poder realizar este proceso una vez por periodo académico. & ALTA \\ \hline
+		AUTH-FR-00 & \emph{Sin especificar} & El sistema debe de permitir la creación, modificación, y eliminación de Departamentos Académicos. & MEDIA \\ \hline
+		PROT-FR-** & \emph{Sin especificar} & El sistema debe de asignar un numero de trabajo terminal a los protocolos aceptados. & ALTA \\ \hline
+		PROT-FR-005 & \emph{Sin especificar} & El sistema debe de poder notificar a los alumnos y directores la evaluación de los protocolos. & ALTA \\ \hline
+	\end{longtable}
+	\arrayrulecolor{black}
+\endgroup
+
+En la tabla~\ref{tbl:reqFuncionales}, el identificador AUTH-FR-009 corresponde a dos requerimientos distintos, y los identificadores AUTH-FR-00 y PROT-FR-** son provisionales. La leyenda \emph{Sin especificar} señala los requerimientos que aún no tienen un usuario asignado.
+
+\paragraph{Requerimientos por confirmar}
+La tabla~\ref{tbl:reqFuncionalesPorConfirmar} reúne los requerimientos que el equipo registró con la marca \texttt{//}. Su inclusión en el alcance está pendiente de confirmación, por lo que no se consideran aprobados.
+
+\begingroup
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\renewcommand{\arraystretch}{1.2}
+	\arrayrulecolor{tblReqColor}
+	\begin{longtable}{%
+		|>{\raggedright\arraybackslash}p{\dimexpr 0.18\linewidth-2\tabcolsep-\arrayrulewidth}%
+		|>{\raggedright\arraybackslash}p{\dimexpr 0.19\linewidth-2\tabcolsep-\arrayrulewidth}%
+		|>{\raggedright\arraybackslash}p{\dimexpr 0.50\linewidth-2\tabcolsep-\arrayrulewidth}%
+		|>{\centering\arraybackslash}p{\dimexpr 0.13\linewidth-2\tabcolsep-2\arrayrulewidth}|}
+		\caption{Requerimientos funcionales por confirmar.}\label{tbl:reqFuncionalesPorConfirmar}\\
+		\hline
+		\rowcolor{tblReqColor}%
+		\color{white}\bf Id & \color{white}\bf Usuario & \color{white}\bf Descripción & \color{white}\bf Prioridad \\ \hline
+		\endfirsthead
+		\hline
+		\rowcolor{tblReqColor}%
+		\color{white}\bf Id & \color{white}\bf Usuario & \color{white}\bf Descripción & \color{white}\bf Prioridad \\ \hline
+		\endhead
+		// AUTH-FR-010 & Profesor (jefe de Academia) & Debe poder visualizar los profesores adscritos a la academia. & ALTA \\ \hline
+		// PROT-FR-006 & Profesor (jefe de academia) & Debe de poder recibir los protocolos asignados a su academia. & ALTA \\ \hline
+		// PROT-FR-008 & Profesor (jefe de academia) & Debe de poder remover un sinodal del protocolo, y asignar otro en su lugar. & ALTA \\ \hline
+	\end{longtable}
+	\arrayrulecolor{black}
+\endgroup

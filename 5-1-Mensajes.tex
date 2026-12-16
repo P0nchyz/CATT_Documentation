@@ -1,90 +1,1184 @@
-%!TEX root = ejemplo.tex
+% !TeX root = proyecto.tex
+% Los bloques samepage y filbreak evitan que una descripción se divida entre páginas.
 %=========================================================
 \section{Catálogo de mensajes}	
 \label{sec:mensajes}
 
-	En esta sección se describen todos los mensajes que aparecen en el sistema. Para cada mensaje se especifica:
+	El catálogo de mensajes del sistema CATT describe los mensajes que se presentan a los usuarios durante su interacción con las diferentes interfaces del sistema. Estos mensajes tienen como finalidad informar sobre el estado de los procesos, confirmar operaciones realizadas, advertir sobre situaciones que requieren atención y comunicar errores que impiden la ejecución de una acción.
+
+	Este catálogo presenta una selección de los mensajes más relevantes del sistema, conservando sus identificadores originales. Para cada mensaje se especifica:
 	 
 	\begin{description}\itemsep0em
-		\item[Id:] Identificador del mensaje de la forma ``MSG XX'' y descripción corta del mismo.
-		\item[Tipo:] Tipo del mensaje el cual puede ser: 
+		\item[Id:] Identificador del mensaje de la forma ``MSG-XXX'', donde XXX corresponde a un número que permite identificarlo y referenciarlo dentro de los casos de uso y las interfaces de usuario, seguido del nombre del mensaje.
+		\item[Tipo:] Tipo del mensaje, indicado mediante el color de su identificador y su nombre, el cual puede ser: 
 		\begin{description}
-			\item[Normal:] Mensaje que informa al usuario una instrucción o el estado interno que guarda el sistema, suele tener un color {\color{msgNormalColor}Azul}.
-			\item[Éxito:] Mensaje que informa al usuario sobre una acción realizada, sirve para confirmar el correcto funcionamiento del sistema. Se presentan con un color {\color{msgInfoColor}Verde}.
-			\item[Atención:] Mensaje que tiene como finalidad llamar la atención del usuario a una situación que requiere su intervención, por ejemplo cuando una actividad ha generado un efecto colateral o se realizará una acción destructiva y no reversible. Se presentan con un color {\color{msgWarningColor}Naranja}.
-			\item[Error:] Mensaje que informa al usuario un fallo en en una operación o un impedimento para realizarla, por ejemplo: cuando no se puede efectuar la acción solicitada, cuando un dato falta o tiene un formato no aceptado por el sistema. Se presentan con un color {\color{msgErrorColor}Rojo}.
+			\item[Normal:] Informa al usuario sobre instrucciones o estados del sistema. Se representa mediante el color {\color{msgNormalColor}azul}.
+			\item[Éxito:] Confirma que una operación se realizó correctamente. Se representa mediante el color {\color{msgInfoColor}verde}.
+			\item[Atención:] Advierte al usuario sobre situaciones que requieren su intervención o acciones que pueden generar consecuencias. Se representa mediante el color {\color{msgWarningColor}naranja}.
+			\item[Error:] Informa sobre fallos, restricciones o datos que no cumplen con las condiciones establecidas por el sistema. Se representa mediante el color {\color{msgErrorColor}rojo}.
 		\end{description}
 		\item[Propósito:] Explicación del propósito del mensaje.
 		\item[Redacción:] Redacción del mensaje.
-		\item[Parámetros:] En caso de que el mensaje pueda variar se especifican los casos y la forma en que debe adaptarse la redacción
-		\item[Ejemplos:] Ejemplos de como debe renderizarse el mensaje.
+		\item[Parámetros:] Datos que pueden variar en la redacción del mensaje, en caso de existir.
+		\item[Ejemplos:] Ejemplo de la presentación del mensaje. Cuando el mensaje solicita una confirmación se muestran los botones disponibles.
 	\end{description}
 
 
-\subsection{Lista de mensajes}
+\subsection{Mensajes de autenticación}
 
-%msgNormalColor
-%msgInfoColor
-%msgWarningColor
-%msgErrorColor
-\begin{cdtMessage}[msgInfoColor]{MSG-001}{Bienvenida al usuario}
-	\item[Propósito:] Indicar al usuario que ha ingresado satisfactoriamente al sistema.
-	\item[Redacción:] Bienvenido $<$nombre$>$.
-	\item[Parámetros:] \hspace{1cm}
-	\begin{itemize}
-		\item $<$nombre$>$ \hyperlink{Usuario.nombre}{Nombre completo} del Usuario.
-	\end{itemize}
-	\item[Ejemplos:] Bienvenido Juan Pérez.
-\end{cdtMessage}
-
-%msgNormalColor
-%msgInfoColor
-%msgWarninigColor
-%msgErrorColor
-\begin{cdtMessage}{MSG-002}{Usuario no registrado} 
-	\item[Propósito:] Indica que el usuario ingresado no existe en el sistema.
-	\item[Redacción:] El usuario $<$login$>$ no se encuentra registrado.
-	\item[Parámetros:] \hspace{1cm}
-	\begin{itemize}
-		\item $<$login$>$ \hyperlink{Usuario.login}{Login} del Usuario.
-	\end{itemize}
-	\item[Ejemplos:] El usuario juanP no se encuentra registrado.
-\end{cdtMessage}
-
-%msgNormalColor
-%msgInfoColor
-%msgWarninigColor
-%msgErrorColor
-
-
-%msgNormalColor
-%msgInfoColor
-%msgWarninigColor
-%msgErrorColor
-\begin{cdtMessage}[msgErrorColor]{MSG-004}{Error de inicio de sesión}
-	\item[Propósito:] Indica al usuario que la contraseña introducida es incorrecta.
-	\item[Redacción:] La contraseña ingresada es incorrecta.
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-001}{Credenciales incorrectas}
+	\item[Propósito:] Informar al usuario que las credenciales proporcionadas no son válidas y que no es posible iniciar sesión.
+	\item[Redacción:] Usuario o contraseña incorrectos.
 	\item[Parámetros:] No aplica.
-	\item[Ejemplos:] La contraseña ingresada es incorrecta.
+	\item[Ejemplos:] Usuario o contraseña incorrectos.
 \end{cdtMessage}
+\end{samepage}
 
-%msgNormalColor
-%msgInfoColor
-%msgWarninigColor
-%msgErrorColor
-
-
-\begin{cdtMessage}[msgInfoColor]{MSG-009}{Operación exitosa}
-	\item[Propósito:] Informar al usuario que la operación solicitada ha sido ejecutada con éxito.
-	\item[Redacción:] $<$Artículo$>$ $<$Operación$>$ del $<$Entidad$>$ $<$Identificador$>$ se realizó con éxito.
-	\item[Parámetros:]\hspace{1pt}
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-002}{Bloqueo temporal de cuenta}
+	\item[Propósito:] Informar al usuario que su cuenta se encuentra bloqueada temporalmente y especificar el tiempo que debe esperar antes de realizar otro intento de acceso.
+	\item[Redacción:] Cuenta bloqueada temporalmente. Intenta de nuevo en $<$segundos$>$ s.
+	\item[Parámetros:] \hspace{1pt}
 	\begin{itemize}
-		\item $<$Artículo$>$ $<$Operación$>$ se refiere a la operación realizada.
-		\item $<$Entidad$>$ $<$Identificador$>$ se refiere al elemento del negocio donde recayó la operación, indicando el tipo del objeto y un dato que el usuario pueda usar para identificarlo.
+		\item $<$segundos$>$: Tiempo restante del bloqueo, expresado en segundos.
 	\end{itemize}
-	\item[Ejemplo:] Algunos ejemplos son
-	\begin{itemize}
-		\item El registro del Alumno 342343 se realizó con éxito.
-		\item La eliminación de la Tarea ``documentar el proceso'' se ha realizado con éxito.
-	\end{itemize}
+	\item[Ejemplos:] Cuenta bloqueada temporalmente. Intenta de nuevo en 60 s.
 \end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-003}{Cuenta deshabilitada}
+	\item[Propósito:] Informar al usuario que su cuenta se encuentra deshabilitada, impidiendo su acceso a las funcionalidades del sistema.
+	\item[Redacción:] Tu cuenta está deshabilitada.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Tu cuenta está deshabilitada.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsection{Mensajes de registro de alumnos}
+
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-004}{Solicitud de registro enviada}
+	\item[Propósito:] Confirmar al alumno que su solicitud de registro fue enviada correctamente e informarle que deberá esperar la aprobación del personal CATT para ingresar al sistema.
+	\item[Redacción:] Solicitud enviada. Podrás entrar con tu boleta cuando el personal del CATT la apruebe.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Solicitud enviada. Podrás entrar con tu boleta cuando el personal del CATT la apruebe.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgNormalColor]{MSG-005}{Solicitud pendiente de revisión}
+	\item[Propósito:] Informar al alumno que su solicitud de registro todavía no ha sido resuelta por el personal CATT.
+	\item[Redacción:] Tu solicitud está en revisión.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Tu solicitud está en revisión.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-006}{Solicitud de registro rechazada}
+	\item[Propósito:] Informar al alumno que su solicitud de registro fue rechazada por el personal CATT, permitiéndole identificar la situación y realizar las correcciones necesarias para solicitar nuevamente su incorporación.
+	\item[Redacción:] Tu solicitud fue rechazada.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Tu solicitud fue rechazada.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsection{Mensajes de activación de cuenta}
+
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-007}{Invitación no válida}
+	\item[Propósito:] Informar al usuario que el enlace de invitación o restablecimiento de acceso no puede utilizarse debido a que no es válido o ha expirado.
+	\item[Redacción:] Este enlace no es válido o ya expiró. Pide uno nuevo al personal del CATT.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Este enlace no es válido o ya expiró. Pide uno nuevo al personal del CATT.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-008}{Finalización del proceso de invitación}
+	\item[Propósito:] Confirmar al usuario que el proceso de activación o restablecimiento de acceso ha finalizado correctamente y que puede iniciar sesión.
+	\item[Redacción:] Listo. Ya puedes iniciar sesión.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Listo. Ya puedes iniciar sesión.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsection{Mensajes de configuración de cuenta}
+
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-009}{Cambio obligatorio de contraseña}
+	\item[Propósito:] Informar al usuario que debe modificar su contraseña antes de acceder a las demás funcionalidades del sistema.
+	\item[Redacción:] Debes cambiar tu contraseña antes de continuar.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Debes cambiar tu contraseña antes de continuar.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-010}{Contraseña actualizada}
+	\item[Propósito:] Confirmar al usuario que su contraseña fue modificada correctamente e informarle que las demás sesiones asociadas a su cuenta fueron cerradas.
+	\item[Redacción:] Contraseña actualizada. Se cerraron tus demás sesiones.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Contraseña actualizada. Se cerraron tus demás sesiones.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsection{Mensajes generales y validaciones}
+
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-011}{Operación no autorizada}
+	\item[Propósito:] Informar al usuario que no cuenta con los permisos necesarios para realizar la operación solicitada, de acuerdo con su rol y los privilegios asignados dentro del sistema.
+	\item[Redacción:] No tienes permiso para esto.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] No tienes permiso para esto.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-012}{Registro duplicado}
+	\item[Propósito:] Informar al usuario que los datos proporcionados coinciden con un registro existente, impidiendo almacenar información duplicada que incumpla las restricciones de unicidad del sistema.
+	\item[Redacción:] Ya existe un registro con esos datos.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Ya existe un registro con esos datos.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-013}{Validación de campos incorrecta}
+	\item[Propósito:] Indicar al usuario que uno o más campos del formulario contienen información incorrecta, incompleta o que no cumple con las condiciones establecidas. El usuario deberá corregir los campos señalados antes de continuar con la operación.
+	\item[Redacción:] Revisa los campos marcados.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Revisa los campos marcados.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-014}{Error de conexión con el servidor}
+	\item[Propósito:] Informar al usuario que no fue posible establecer comunicación con el servidor, impidiendo completar la solicitud realizada desde la interfaz.
+	\item[Redacción:] Sin conexión con el servidor.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Sin conexión con el servidor.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-015}{Archivo no válido}
+	\item[Propósito:] Informar al usuario que el archivo seleccionado no cumple con las condiciones de validación establecidas por el sistema, impidiendo su incorporación al proceso correspondiente.
+	\item[Redacción:] El archivo no es válido.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] El archivo no es válido.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsection{Registro y gestión de protocolos}
+
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-016}{Participación en un protocolo existente}
+	\item[Propósito:] Informar al alumno que no puede incorporarse a otro protocolo debido a que ya participa en uno registrado en el sistema.
+	\item[Redacción:] Ya participas en un protocolo.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Ya participas en un protocolo.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-017}{Alumno perteneciente a otro protocolo}
+	\item[Propósito:] Informar al alumno que el compañero que desea incorporar a su equipo de trabajo ya participa en otro protocolo, impidiendo enviarle una invitación.
+	\item[Redacción:] Ese alumno ya participa en un protocolo.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Ese alumno ya participa en un protocolo.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-018}{Incompatibilidad entre vías de registro}
+	\item[Propósito:] Informar al alumno que todos los integrantes del protocolo deben pertenecer a la misma vía de registro, ya sea normal o de recuperación, para poder conformar un equipo de trabajo.
+	\item[Redacción:] Todos los integrantes deben estar en la misma vía (normal o recuperación).
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Todos los integrantes deben estar en la misma vía (normal o recuperación).
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-019}{Registro fuera del periodo permitido}
+	\item[Propósito:] Informar al alumno que la fecha actual se encuentra fuera del intervalo establecido para el registro de protocolos, impidiendo continuar con el proceso de envío.
+	\item[Redacción:] Hoy no está abierta la ventana de registro de protocolos.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Hoy no está abierta la ventana de registro de protocolos.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-020}{Invitaciones sin resolver}
+	\item[Propósito:] Informar al alumno que no puede enviar su protocolo mientras existan invitaciones pendientes de respuesta. Para continuar, deberá cancelar las invitaciones o esperar a que sean resueltas.
+	\item[Redacción:] Hay invitaciones pendientes: cancélalas o espera su respuesta.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Hay invitaciones pendientes: cancélalas o espera su respuesta.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-021}{Información incompleta del protocolo}
+	\item[Propósito:] Informar al alumno que el protocolo no cuenta con toda la información requerida para su envío. Deberá completar la descripción, adjuntar el formato correspondiente o incorporar un director, según los elementos faltantes.
+	\item[Redacción:] Faltan datos para enviar: descripción, formato o director.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Faltan datos para enviar: descripción, formato o director.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-022}{Eliminación del borrador del protocolo}
+	\item[Propósito:] Advertir al alumno que, al ser el último integrante del protocolo, su salida del equipo ocasionará la eliminación del borrador y del formato adjunto. El sistema solicita su confirmación antes de ejecutar la acción.
+	\item[Redacción:] Eres el último integrante: al salir, el borrador y su formato se eliminarán. ¿Continuar?
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Eres el último integrante: al salir, el borrador y su formato se eliminarán. ¿Continuar? \newline
+		\IUbutton{Cancelar} \IUbutton{Continuar}
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgNormalColor]{MSG-023}{Requisitos del formato del protocolo}
+	\item[Propósito:] Informar al alumno sobre el tipo de archivo y el tamaño máximo permitido para adjuntar el formato del protocolo.
+	\item[Redacción:] Subir formato (PDF, máx. 10 MB)
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Subir formato (PDF, máx. 10 MB)
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-024}{Envío del protocolo a revisión}
+	\item[Propósito:] Registrar en el historial que el protocolo fue enviado correctamente a la etapa de revisión de formato, en la cual el personal CATT realizará las acciones correspondientes para continuar con el proceso.
+	\item[Redacción:] Enviado a revisión de formato
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Enviado a revisión de formato
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsection{Directores internos y externos}
+
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-025}{Selección de directores incorrecta}
+	\item[Propósito:] Informar al alumno que la selección de directores no cumple con las reglas establecidas. Cada protocolo admite un máximo de dos directores, sin duplicados, y cuando se incorpora un director externo debe participar también un profesor.
+	\item[Redacción:] La selección de directores no es válida (máximo 2, sin repetir; un externo requiere un profesor).
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] La selección de directores no es válida (máximo 2, sin repetir; un externo requiere un profesor).
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-026}{Límite de protocolos por director}
+	\item[Propósito:] Informar al alumno que el profesor seleccionado ha alcanzado la cantidad máxima de protocolos que puede dirigir, de acuerdo con la configuración del periodo escolar.
+	\item[Redacción:] Ese profesor ya dirige el máximo de protocolos permitido.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Ese profesor ya dirige el máximo de protocolos permitido.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgNormalColor]{MSG-027}{Solicitud de registro de director externo}
+	\item[Propósito:] Informar al alumno sobre el procedimiento para incorporar a un director externo que todavía no cuenta con una cuenta en el sistema. Los datos personales y documentos proporcionados se enviarán junto con el protocolo para su aprobación por parte del personal CATT durante la revisión de formato.
+	\item[Redacción:] Este director aún no tiene cuenta: sus datos y archivos viajan con el protocolo y personal los aprueba en la revisión de formato.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Este director aún no tiene cuenta: sus datos y archivos viajan con el protocolo y personal los aprueba en la revisión de formato.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-028}{Solicitudes de directores externos pendientes}
+	\item[Propósito:] Informar al personal CATT que no puede aprobar el formato del protocolo mientras existan solicitudes de directores externos pendientes de aprobación. Para continuar con el proceso, deberá resolver previamente dichas solicitudes.
+	\item[Redacción:] Aprueba primero a los directores externos solicitados.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Aprueba primero a los directores externos solicitados.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-029}{Aprobación de director externo}
+	\item[Propósito:] Registrar en el historial del protocolo que el personal CATT aprobó correctamente la solicitud de incorporación de un director externo.
+	\item[Redacción:] Director externo aprobado
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Historial del protocolo \newline
+		Director externo aprobado
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-030}{Enlace de invitación del director externo}
+	\item[Propósito:] Informar al personal CATT que el enlace de invitación generado para el director externo se presenta una sola vez. El personal deberá conservarlo y proporcionárselo manualmente al director para que pueda activar su cuenta.
+	\item[Redacción:] Enlace de invitación del director externo (se muestra una sola vez; entrégalo manualmente):
+	\item[Parámetros:] Ninguno en la redacción. El enlace de invitación se genera dinámicamente y se presenta como un elemento adicional de la interfaz.
+	\item[Ejemplos:] Enlace de invitación del director externo (se muestra una sola vez; entrégalo manualmente): \newline
+		https://catt.example/invitacion/...
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-031}{Incompatibilidad de funciones del director}
+	\item[Propósito:] Informar al usuario que la persona seleccionada no puede incorporarse como director debido a que ya desempeña una función incompatible dentro del mismo protocolo, ya sea como sinodal, profesor titular o profesor de seguimiento.
+	\item[Redacción:] Esa persona es sinodal, titular o profesor de seguimiento de este protocolo.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Esa persona es sinodal, titular o profesor de seguimiento de este protocolo.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsection{Asignación de sinodales y evaluaciones}
+
+
+\subsubsection{Revisión de formato}
+
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-032}{Formato aprobado}
+	\item[Propósito:] Registrar en el historial del protocolo que el personal CATT aprobó su formato, permitiendo continuar con las etapas posteriores del proceso.
+	\item[Redacción:] Formato aprobado
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Formato aprobado
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-033}{Formato rechazado}
+	\item[Propósito:] Informar a los integrantes del protocolo, mediante su historial, que el formato presentado fue rechazado durante la revisión y que deberán realizar las correcciones correspondientes.
+	\item[Redacción:] Formato rechazado
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Formato rechazado
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Selección de academias y sinodales}
+
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-034}{Confirmación de academias}
+	\item[Propósito:] Registrar en el historial del protocolo que las academias seleccionadas para la asignación de sinodales fueron confirmadas correctamente.
+	\item[Redacción:] Academias confirmadas
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Academias confirmadas
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-035}{Lugares de sinodales incompletos}
+	\item[Propósito:] Informar al usuario responsable de la asignación de sinodales que todavía existen lugares pendientes de completar, impidiendo avanzar a la siguiente etapa del proceso.
+	\item[Redacción:] Faltan lugares por completar.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Faltan lugares por completar.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-036}{Profesor no elegible como sinodal}
+	\item[Propósito:] Informar que el profesor seleccionado no cumple con las condiciones necesarias para desempeñarse como sinodal. El profesor debe ser miembro activo de la academia correspondiente y no participar como director del mismo protocolo.
+	\item[Redacción:] El profesor no puede ser sinodal de este lugar (debe ser miembro activo de la academia y no director del protocolo).
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] El profesor no puede ser sinodal de este lugar (debe ser miembro activo de la academia y no director del \newline
+		protocolo).
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-037}{Asignación de sinodal}
+	\item[Propósito:] Registrar en el historial del protocolo que un profesor fue asignado correctamente como sinodal.
+	\item[Redacción:] Sinodal asignado
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Sinodal asignado
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Participación de profesores voluntarios}
+
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-038}{Lugar no disponible para voluntarios}
+	\item[Propósito:] Informar al profesor que el lugar de sinodal seleccionado no se encuentra abierto a la participación de voluntarios, impidiendo que se postule.
+	\item[Redacción:] El lugar no está abierto a voluntarios.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] El lugar no está abierto a voluntarios.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Evaluación de protocolos}
+
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-039}{Evaluación previamente registrada}
+	\item[Propósito:] Informar que el sinodal ya registró su evaluación del protocolo, impidiendo que se vuelva a enviar la evaluación correspondiente.
+	\item[Redacción:] El sinodal ya subió su evaluación.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] El sinodal ya subió su evaluación.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-040}{Instrucciones para enviar evaluación}
+	\item[Propósito:] Informar al sinodal que debe adjuntar su evaluación en formato PDF y seleccionar su veredicto. Asimismo, advierte que la evaluación no podrá modificarse después de enviarla.
+	\item[Redacción:] Sube tu evaluación en PDF y tu veredicto. No se puede cambiar después.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Sube tu evaluación en PDF y tu veredicto. No se puede cambiar después.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-041}{Vencimiento del plazo de evaluación}
+	\item[Propósito:] Advertir al usuario que la fecha límite establecida para la evaluación ha sido superada.
+	\item[Redacción:] ¡vencido!
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] límite: 10/12/2026 \newline
+		¡vencido!
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-042}{Evaluaciones completadas}
+	\item[Propósito:] Informar, mediante el historial del protocolo, que se han registrado todas las evaluaciones requeridas de los sinodales, permitiendo continuar con el proceso de dictamen.
+	\item[Redacción:] Evaluaciones completas
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Evaluaciones completas
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Dictamen del protocolo}
+
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-043}{Motivo de rechazo obligatorio}
+	\item[Propósito:] Informar al usuario responsable de registrar el rechazo que debe proporcionar el motivo correspondiente antes de completar la operación.
+	\item[Redacción:] El motivo es obligatorio al rechazar.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] El motivo es obligatorio al rechazar.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-044}{Dictamen aprobado}
+	\item[Propósito:] Informar a los integrantes y directores del protocolo, mediante su historial, que el resultado del dictamen fue aprobatorio.
+	\item[Redacción:] Dictamen: aprobado
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Dictamen: aprobado
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-045}{Dictamen rechazado}
+	\item[Propósito:] Informar a los integrantes y directores del protocolo, mediante su historial, que el resultado del dictamen fue de rechazo. Las acciones posteriores dependerán de la ronda de evaluación y del estado del protocolo.
+	\item[Redacción:] Dictamen: rechazado
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Dictamen: rechazado
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Reestructuración del protocolo}
+
+\begin{samepage}
+\begin{cdtMessage}[msgNormalColor]{MSG-046}{Instrucciones de reestructuración}
+	\item[Propósito:] Indicar al alumno las modificaciones que puede realizar durante la reestructuración del protocolo e informarle que la segunda ronda de evaluación se llevará a cabo con los mismos sinodales.
+	\item[Redacción:] Cambia el nombre, la descripción o el formato y envía a la segunda ronda con los mismos sinodales.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Cambia el nombre, la descripción o el formato y envía a la segunda ronda con los mismos sinodales.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-047}{Envío a segunda ronda de evaluación}
+	\item[Propósito:] Registrar en el historial del protocolo que el alumno realizó la reestructuración correspondiente y envió nuevamente el protocolo para su segunda ronda de evaluación.
+	\item[Redacción:] Enviado a segunda ronda
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Enviado a segunda ronda
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsection{Propuestas y consultas}
+
+
+\subsubsection{Gestión de propuestas}
+
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-048}{Propuesta no disponible}
+	\item[Propósito:] Informar al alumno que la propuesta seleccionada no se encuentra en estado abierto, impidiendo el envío de nuevas consultas para participar en su desarrollo.
+	\item[Redacción:] La propuesta no está abierta.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] La propuesta no está abierta.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Consultas de alumnos}
+
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-049}{Consulta previamente enviada}
+	\item[Propósito:] Informar al alumno que ya cuenta con una consulta vigente asociada a la propuesta seleccionada, evitando el registro de consultas duplicadas.
+	\item[Redacción:] Ya enviaste una consulta sobre esta propuesta.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Ya enviaste una consulta sobre esta propuesta.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-050}{Límite de consultas pendientes}
+	\item[Propósito:] Informar al alumno que ha alcanzado el máximo de diez consultas pendientes permitido por el sistema. Para realizar una nueva consulta deberá esperar la resolución de alguna de ellas o retirar una consulta existente.
+	\item[Redacción:] Tienes demasiadas consultas pendientes.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Tienes demasiadas consultas pendientes.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Selección de alumnos}
+
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-051}{Alumno no seleccionado}
+	\item[Propósito:] Informar al alumno que no fue seleccionado por el profesor para desarrollar la propuesta de trabajo terminal, impidiendo iniciar un borrador de protocolo a partir de dicha propuesta.
+	\item[Redacción:] No fuiste elegido para implementar esta propuesta.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] No fuiste elegido para implementar esta propuesta.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Notificaciones relacionadas con propuestas}
+
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-052}{Notificación de selección de alumno}
+	\item[Propósito:] Notificar al alumno que fue seleccionado por el profesor para desarrollar una propuesta de trabajo terminal.
+	\item[Redacción propuesta:] Has sido seleccionado para desarrollar esta propuesta.
+	\item[Parámetros:] Pendientes de verificar en el código.
+	\item[Ejemplos:] Has sido seleccionado para desarrollar esta propuesta.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsection{Grupos de trabajos terminales}
+
+
+\subsubsection{Creación y administración de grupos}
+
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-053}{Creación de grupo}
+	\item[Propósito:] Informar al personal CATT que el grupo de Trabajo Terminal fue registrado correctamente en el sistema y se encuentra disponible para su administración.
+	\item[Redacción:] Grupo creado correctamente.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Grupo creado correctamente.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Asignación de profesores titulares}
+
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-054}{Asignación de profesor titular}
+	\item[Propósito:] Informar al personal CATT que el profesor seleccionado fue asignado correctamente como titular del grupo de Trabajo Terminal.
+	\item[Redacción:] Profesor titular asignado correctamente.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Profesor titular asignado correctamente.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Incorporación de protocolos a grupos}
+
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-055}{Incorporación de protocolo al grupo}
+	\item[Propósito:] Informar al personal CATT que el protocolo seleccionado fue incorporado correctamente al grupo de Trabajo Terminal correspondiente.
+	\item[Redacción:] Protocolo asignado al grupo correctamente.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Protocolo asignado al grupo correctamente.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Asignación de profesores de seguimiento}
+
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-056}{Asignación de profesor de seguimiento}
+	\item[Propósito:] Informar al usuario responsable de la asignación que el profesor seleccionado fue incorporado correctamente como profesor de seguimiento del Trabajo Terminal.
+	\item[Redacción:] Profesor de seguimiento asignado correctamente.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Profesor de seguimiento asignado correctamente.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsection{Seguimiento de trabajos terminales}
+
+
+\subsubsection{Canales de seguimiento}
+
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-057}{Canal en modo de solo lectura}
+	\item[Propósito:] Informar al usuario que no puede realizar modificaciones ni nuevas publicaciones dentro del canal debido a que la etapa correspondiente todavía no inicia o ya finalizó.
+	\item[Redacción:] El canal está en modo de solo lectura: la etapa no está en curso o ya terminó.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] El canal está en modo de solo lectura: la etapa no está en curso o ya terminó.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Publicaciones y comentarios}
+
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-058}{Confirmación de eliminación de publicación}
+	\item[Propósito:] Solicitar al usuario la confirmación de la eliminación de una publicación del canal, evitando que la operación se realice accidentalmente.
+	\item[Redacción:] ¿Eliminar la publicación?
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] ¿Eliminar la publicación? \newline
+		\IUbutton{Cancelar} \IUbutton{Eliminar}
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Tareas, entregas y calificaciones}
+
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-059}{Entrega fuera de tiempo}
+	\item[Propósito:] Informar al usuario que la entrega de una tarea fue registrada después de la fecha límite establecida.
+	\item[Redacción:] tarde
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Avance del Trabajo Terminal.pdf \newline
+		tarde
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-060}{Tarea entregada}
+	\item[Propósito:] Informar al usuario que la entrega correspondiente a la tarea fue registrada en el sistema.
+	\item[Redacción:] Entregada
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Entregada
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-061}{Restricción de modificación de entrega}
+	\item[Propósito:] Informar al alumno que la entrega de una tarea no puede reemplazarse ni modificarse debido a que ya cuenta con una calificación registrada.
+	\item[Redacción:] La tarea ya fue calificada: la entrega no puede cambiar.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] La tarea ya fue calificada: la entrega no puede cambiar.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-062}{Tarea calificada}
+	\item[Propósito:] Informar al usuario que la evaluación de la tarea fue registrada y que esta cuenta con una calificación disponible.
+	\item[Redacción:] Calificada
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Calificada
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Reuniones y asistencia}
+
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-063}{Fecha fuera del periodo del grupo}
+	\item[Propósito:] Informar al usuario que la fecha seleccionada para una actividad no se encuentra dentro del intervalo de fechas establecido para el grupo de Trabajo Terminal.
+	\item[Redacción:] La fecha está fuera de las fechas del grupo.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] La fecha está fuera de las fechas del grupo.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-064}{Asistencia confirmada}
+	\item[Propósito:] Informar que el usuario invitado confirmó su participación en la reunión programada.
+	\item[Redacción:] asistirá
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] asistirá
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgNormalColor]{MSG-065}{Asistencia registrada como presente}
+	\item[Propósito:] Informar que el participante asistió a la reunión, de acuerdo con el registro de asistencia realizado por el usuario responsable.
+	\item[Redacción:] Presente
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Alumno participante \newline
+		Presente
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-066}{Asistencia registrada como ausente}
+	\item[Propósito:] Informar que el participante no asistió a la reunión, de acuerdo con el registro de asistencia correspondiente.
+	\item[Redacción:] Ausente
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Ausente
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Evaluación y finalización de etapas}
+
+\begin{samepage}
+\begin{cdtMessage}[msgNormalColor]{MSG-067}{Criterio de calificación final}
+	\item[Propósito:] Informar al usuario sobre la composición de la calificación final de la etapa del Trabajo Terminal y la calificación mínima necesaria para aprobar.
+	\item[Redacción:] Calificación final = seguimiento + presentación (0 a 10). Aprueba con $<$pass$>$ o más.
+	\item[Parámetros:] \hspace{1pt}
+	\begin{itemize}
+		\item $<$pass$>$: Calificación mínima aprobatoria establecida por el sistema.
+	\end{itemize}
+	\item[Ejemplos:] Calificación final = seguimiento + presentación (0 a 10). Aprueba con 6 o más.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-068}{Finalización con calificaciones incompletas}
+	\item[Propósito:] Informar al usuario que no es posible finalizar la etapa del Trabajo Terminal debido a que uno o más alumnos todavía no cuentan con todas sus calificaciones.
+	\item[Redacción:] Faltan calificaciones de algún alumno.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Faltan calificaciones de algún alumno.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-069}{Resultado aprobatorio}
+	\item[Propósito:] Informar que el alumno obtuvo una calificación final igual o superior a la calificación mínima aprobatoria de la etapa del Trabajo Terminal.
+	\item[Redacción:] Aprobó
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Resultado final \newline
+		9.0 \newline
+		Aprobó
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-070}{Resultado no aprobatorio}
+	\item[Propósito:] Informar que el alumno obtuvo una calificación final inferior a la calificación mínima requerida para aprobar la etapa del Trabajo Terminal.
+	\item[Redacción:] No aprobó
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Resultado final \newline
+		5.0 \newline
+		No aprobó
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-071}{Confirmación de finalización de etapa}
+	\item[Propósito:] Advertir al usuario responsable que la finalización de la etapa es una operación que impide realizar modificaciones posteriores en las calificaciones y ocasiona la salida del protocolo de los alumnos que no obtuvieron un resultado aprobatorio.
+	\item[Redacción:] Al finalizar ya no se podrán cambiar las calificaciones. Los alumnos que no aprueben saldrán del protocolo. ¿Continuar?
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Finalizar la etapa \newline
+		Al finalizar ya no se podrán cambiar las calificaciones. Los alumnos que no aprueben saldrán del protocolo. ¿Continuar? \newline
+		\IUbutton{Cancelar} \IUbutton{Continuar}
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgNormalColor]{MSG-072}{Etapa finalizada}
+	\item[Propósito:] Informar al usuario que la etapa correspondiente al Trabajo Terminal se encuentra finalizada y que sus resultados pueden consultarse.
+	\item[Redacción:] La etapa está finalizada.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] La etapa está finalizada.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsection{Conversaciones y mensajería}
+
+
+\subsubsection{Acceso a conversaciones}
+
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-073}{Usuario ajeno a la conversación}
+	\item[Propósito:] Informar al usuario que no forma parte de la conversación seleccionada, impidiendo realizar operaciones reservadas a sus participantes.
+	\item[Redacción:] No participas en esta conversación.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] No participas en esta conversación.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Estados de las conversaciones}
+
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-074}{Restricción de envío en conversación cerrada}
+	\item[Propósito:] Advertir a los participantes que la conversación fue cerrada y que únicamente podrán consultar los mensajes registrados anteriormente.
+	\item[Redacción:] Esta conversación está cerrada: ya no se pueden enviar mensajes.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Esta conversación está cerrada: ya no se pueden enviar mensajes.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Envío de mensajes y archivos adjuntos}
+
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-075}{Límite de envío de mensajes}
+	\item[Propósito:] Informar al usuario que ha enviado demasiados mensajes en un intervalo reducido de tiempo, por lo que deberá esperar antes de continuar utilizando la función de envío.
+	\item[Redacción:] Estás enviando demasiados mensajes: espera un momento.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Estás enviando demasiados mensajes: espera un momento.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Edición y eliminación de mensajes}
+
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-076}{Confirmación de eliminación de mensaje}
+	\item[Propósito:] Advertir al usuario que la eliminación de un mensaje también ocasionará la eliminación de sus archivos adjuntos para todos los participantes. Se conservará únicamente una marca que indique que el mensaje fue eliminado.
+	\item[Redacción:] El mensaje y sus archivos se eliminarán para todos. Quedará la marca \guillemotleft Mensaje eliminado\guillemotright{}.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Eliminar mensaje \newline
+		El mensaje y sus archivos se eliminarán para todos. Quedará la marca \guillemotleft Mensaje eliminado\guillemotright{}. \newline
+		\IUbutton{Cancelar} \IUbutton{Eliminar}
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsection{Calendario y academias}
+
+
+\subsubsection{Administración de periodos académicos}
+
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-077}{Confirmación de eliminación de periodo académico}
+	\item[Propósito:] Advertir al personal CATT que la eliminación de un periodo académico también implica eliminar sus eventos asociados y que dicha operación no podrá deshacerse.
+	\item[Redacción:] ¿Eliminar el periodo $<$label$>$ y sus $<$count$>$ evento(s)? No se puede deshacer.
+	\item[Parámetros:] \hspace{1pt}
+	\begin{itemize}
+		\item $<$label$>$: Identificador del periodo académico.
+		\item $<$count$>$: Cantidad de eventos asociados al periodo.
+	\end{itemize}
+	\item[Ejemplos:] Eliminar periodo \newline
+		¿Eliminar el periodo 2027-1 y sus 5 evento(s)? No se puede deshacer. \newline
+		\IUbutton{Cancelar} \IUbutton{Eliminar}
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgNormalColor]{MSG-078}{Configuración de límites por profesor}
+	\item[Propósito:] Informar al personal CATT que los límites de protocolos permitidos por profesor pueden heredarse del periodo anterior, mientras que para el primer periodo deben establecerse explícitamente.
+	\item[Redacción:] Déjalos vacíos para copiar los del periodo anterior; el primer periodo debe definirlos.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Límites por profesor \newline
+		Máx. protocolos como director \newline
+		Máx. protocolos como sinodal \newline
+		Déjalos vacíos para copiar los del periodo anterior; el primer periodo debe definirlos.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Administración de academias}
+
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-079}{Academia con sinodales asignados}
+	\item[Propósito:] Informar al personal CATT que la academia cuenta con sinodales asignados a protocolos, impidiendo realizar una operación que afecte dichas asignaciones.
+	\item[Redacción:] La academia tiene sinodales de protocolos asignados.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] La academia tiene sinodales de protocolos asignados.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Administración de jefes de academia}
+
+\begin{samepage}
+\begin{cdtMessage}[msgErrorColor]{MSG-080}{Profesor asignado como jefe de otra academia}
+	\item[Propósito:] Informar al personal CATT que el profesor seleccionado ya desempeña la función de jefe en otra academia, impidiendo asignarle nuevamente dicho cargo.
+	\item[Redacción:] Ese profesor ya es jefe de otra academia.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Ese profesor ya es jefe de otra academia.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsection{Administración de usuarios y avisos}
+
+
+\subsubsection{Administración de cuentas de usuario}
+
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-081}{Confirmación de deshabilitación de cuenta}
+	\item[Propósito:] Advertir al personal CATT que, al deshabilitar la cuenta de un alumno o profesor, se cerrarán las sesiones activas del usuario. Solicita confirmar la operación antes de ejecutarla.
+	\item[Redacción:] ¿Deshabilitar la cuenta de $<$name$>$? Se cerrarán sus sesiones.
+	\item[Parámetros:] \hspace{1pt}
+	\begin{itemize}
+		\item $<$name$>$: Nombre del usuario cuya cuenta se desea deshabilitar.
+	\end{itemize}
+	\item[Ejemplos:] Deshabilitar cuenta \newline
+		¿Deshabilitar la cuenta de Juan Pérez Hernández? Se cerrarán sus sesiones. \newline
+		\IUbutton{Cancelar} \IUbutton{Deshabilitar}
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-082}{Deshabilitación de profesor con responsabilidades asignadas}
+	\item[Propósito:] Advertir al personal CATT que el profesor cuya cuenta se desea deshabilitar todavía tiene responsabilidades académicas asignadas, las cuales permanecerán vigentes hasta que sean reasignadas.
+	\item[Redacción:] $<$name$>$ sigue siendo responsable de lo siguiente. Sus responsabilidades no cambian hasta que las reasignes. ¿Deshabilitar la cuenta de todos modos?
+	\item[Parámetros:] \hspace{1pt}
+	\begin{itemize}
+		\item $<$name$>$: Nombre del profesor cuya cuenta se desea deshabilitar.
+	\end{itemize}
+	\item[Ejemplos:] Deshabilitar cuenta \newline
+		Juan Pérez Hernández sigue siendo responsable de lo siguiente. Sus responsabilidades no cambian hasta que las reasignes. ¿Deshabilitar la cuenta de todos modos? \newline
+		Titular del grupo \newline
+		Profesor de seguimiento \newline
+		Director \newline
+		\IUbutton{Cancelar} \IUbutton{Deshabilitar}
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Administración de invitaciones y accesos}
+
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-083}{Advertencia de visualización única del enlace}
+	\item[Propósito:] Advertir al personal CATT que el enlace generado se muestra únicamente una vez y que deberá compartirlo directamente con el destinatario, debido a que el sistema no realiza su envío por correo electrónico.
+	\item[Redacción:] Se muestra solo una vez. Compártelo por tu propio medio; no se envía por correo.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Se muestra solo una vez. Compártelo por tu propio medio; no se envía por correo.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgNormalColor]{MSG-084}{Fecha de vencimiento del enlace}
+	\item[Propósito:] Informar al personal CATT sobre la fecha de vencimiento del enlace generado para la activación de una cuenta o el restablecimiento de su acceso.
+	\item[Redacción:] Vence el $<$date$>$
+	\item[Parámetros:] \hspace{1pt}
+	\begin{itemize}
+		\item $<$date$>$: Fecha de vencimiento del enlace generado.
+	\end{itemize}
+	\item[Ejemplos:] Vence el 2026-12-20
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Configuración de destinatarios y vigencia de avisos}
+
+\begin{samepage}
+\begin{cdtMessage}[msgNormalColor]{MSG-085}{Configuración de visibilidad de avisos}
+	\item[Propósito:] Informar al personal CATT que, si no selecciona ningún rol como destinatario, el aviso será visible para todos los usuarios. Asimismo, indica que el personal CATT puede visualizar todos los avisos.
+	\item[Redacción:] Sin marcar, lo ven todos. El personal siempre ve todos los avisos.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] Quién lo ve \newline
+		Alumnos \newline
+		Profesores \newline
+		Directores externos \newline
+		Sin marcar, lo ven todos. El personal siempre ve todos los avisos.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Archivos adjuntos y eliminación de avisos}
+
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-086}{Confirmación de eliminación de aviso}
+	\item[Propósito:] Advertir al personal CATT que la eliminación de un aviso también ocasionará la eliminación de sus archivos asociados y que dicha operación no podrá deshacerse.
+	\item[Redacción:] ¿Eliminar el aviso ``$<$title$>$'' y sus archivos? No se puede deshacer.
+	\item[Parámetros:] \hspace{1pt}
+	\begin{itemize}
+		\item $<$title$>$: Título del aviso que se desea eliminar.
+	\end{itemize}
+	\item[Ejemplos:] Eliminar aviso \newline
+		¿Eliminar el aviso ``Registro de protocolos'' y sus archivos? No se puede deshacer. \newline
+		\IUbutton{Cancelar} \IUbutton{Eliminar}
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsection{Notificaciones}
+
+
+\subsubsection{Avisos en el navegador}
+
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-087}{Permisos de notificación bloqueados}
+	\item[Propósito:] Advertir al usuario que el navegador bloqueó los permisos necesarios para recibir avisos e indicar cómo habilitarlos.
+	\item[Redacción:] El navegador bloqueó los avisos de este sitio. Permítelos en la configuración del navegador para activarlos.
+	\item[Parámetros:] No aplica.
+	\item[Ejemplos:] El navegador bloqueó los avisos de este sitio. Permítelos en la configuración del navegador para activarlos.
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Notificaciones de integración de protocolos}
+
+\begin{samepage}
+\begin{cdtMessage}[msgNormalColor]{MSG-088}{Invitación a un protocolo}
+	\item[Propósito:] Informar al alumno que recibió una invitación para integrarse a un protocolo de Trabajo Terminal.
+	\item[Redacción:] Te invitaron a un protocolo.
+	\item[Parámetros:] \hspace{1pt}
+	\begin{itemize}
+		\item $<$protocolo$>$: Título del protocolo, mostrado en el cuerpo de la notificación.
+	\end{itemize}
+	\item[Ejemplos:] Te invitaron a un protocolo \newline
+		Ahora
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Notificaciones de revisión de formato}
+
+\begin{samepage}
+\begin{cdtMessage}[msgNormalColor]{MSG-089}{Protocolo pendiente de revisión}
+	\item[Propósito:] Informar al personal CATT que un protocolo fue enviado para la revisión de su formato.
+	\item[Redacción:] Hay un protocolo por revisar
+	\item[Parámetros:] \hspace{1pt}
+	\begin{itemize}
+		\item $<$protocolo$>$: Título del protocolo.
+	\end{itemize}
+	\item[Ejemplos:] Hay un protocolo por revisar
+\end{cdtMessage}
+\end{samepage}
+
+
+\filbreak
+\subsubsection{Notificaciones de sinodales y evaluación}
+
+\begin{samepage}
+\begin{cdtMessage}[msgNormalColor]{MSG-090}{Asignación como sinodal}
+	\item[Propósito:] Informar al profesor que fue seleccionado como sinodal de un protocolo.
+	\item[Redacción:] Te asignaron como sinodal de un protocolo
+	\item[Parámetros:] \hspace{1pt}
+	\begin{itemize}
+		\item $<$protocolo$>$: Título del protocolo.
+	\end{itemize}
+	\item[Ejemplos:] Te asignaron como sinodal de un protocolo
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgNormalColor]{MSG-091}{Inicio de evaluación}
+	\item[Propósito:] Informar a los usuarios involucrados que comenzó el proceso de evaluación del protocolo.
+	\item[Redacción:] Comenzó la evaluación del protocolo
+	\item[Parámetros:] \hspace{1pt}
+	\begin{itemize}
+		\item $<$protocolo$>$: Título del protocolo.
+	\end{itemize}
+	\item[Ejemplos:] Comenzó la evaluación del protocolo
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgInfoColor]{MSG-092}{Dictamen aprobatorio}
+	\item[Propósito:] Informar a los integrantes, directores y sinodales que el protocolo obtuvo un dictamen aprobatorio.
+	\item[Redacción:] Dictamen: el protocolo fue aprobado
+	\item[Parámetros:] \hspace{1pt}
+	\begin{itemize}
+		\item $<$protocolo$>$: Título del protocolo.
+	\end{itemize}
+	\item[Ejemplos:] Dictamen: el protocolo fue aprobado
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-093}{Dictamen de reestructuración}
+	\item[Propósito:] Informar a los usuarios involucrados que el protocolo requiere modificaciones antes de continuar con una segunda evaluación.
+	\item[Redacción:] Dictamen: el protocolo debe reestructurarse
+	\item[Parámetros:] $<$protocolo$>$: Título del protocolo; $<$motivo$>$: Motivo del dictamen.
+	\item[Ejemplos:] Dictamen: el protocolo debe reestructurarse \newline
+		Motivo: Delimitar el alcance del proyecto.
+\end{cdtMessage}
+\end{samepage}
+
+\filbreak
+\begin{samepage}
+\begin{cdtMessage}[msgWarningColor]{MSG-094}{Dictamen de cancelación}
+	\item[Propósito:] Informar a los usuarios involucrados que el protocolo fue cancelado como resultado de su proceso de evaluación.
+	\item[Redacción:] Dictamen: el protocolo fue cancelado
+	\item[Parámetros:] $<$protocolo$>$: Título del protocolo; $<$motivo$>$: Motivo del dictamen.
+	\item[Ejemplos:] Dictamen: el protocolo fue cancelado \newline
+		Motivo: No cumple con los criterios de evaluación.
+\end{cdtMessage}
+\end{samepage}

@@ -1,0 +1,45 @@
+% !TeX root = ../proyecto.tex
+% Los bloques samepage y filbreak evitan que una descripción se divida entre páginas.
+%--------------------------------------
+\filbreak
+\subsection{Interfaces del módulo de comunicación}
+
+%--------------------------------------
+\begin{samepage}
+\subsubsection{IU20 Mensajes}
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite establecer comunicación entre los usuarios del sistema mediante conversaciones.
+	\item[Actores:] Alumno, Profesor, Director externo y Personal CATT.
+	\item[Diseño:] Esta interfaz se muestra en la figura~\ref{IU20}. Presenta un listado de las conversaciones disponibles y permite acceder al historial de mensajes de cada una.
+	\item[Acceso:] Esta interfaz se encuentra disponible para alumnos, profesores, directores externos y personal CATT.
+\end{description}
+\end{samepage}
+
+\IUfig[1]{modelo-interaccion/mensajes}{IU20}{Mensajes.}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU21 Conversación}
+\hypertarget{IU21}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite consultar y enviar mensajes dentro de una conversación específica, así como adjuntar archivos.
+	\item[Actores:] Usuarios que participan en la conversación.
+	\item[Diseño:] También permite modificar o eliminar mensajes propios, de acuerdo con las restricciones establecidas por el sistema.
+	\item[Acceso:] El acceso a una conversación se encuentra limitado a los usuarios que participan en ella.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU22 Notificaciones}
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite consultar las notificaciones generadas por acontecimientos relacionados con las actividades del usuario, como invitaciones, consultas, mensajes y actualizaciones de los procesos.
+	\item[Actores:] Alumno, Profesor, Director externo y Personal CATT.
+	\item[Diseño:] Esta interfaz se muestra en la figura~\ref{IU22}. El usuario puede marcar las notificaciones como leídas y acceder a la interfaz relacionada con el acontecimiento correspondiente.
+	\item[Acceso:] Se encuentra disponible para todos los roles.
+\end{description}
+\end{samepage}
+
+\IUfig[1]{modelo-interaccion/notificaciones}{IU22}{Notificaciones.}

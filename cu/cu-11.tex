@@ -1,0 +1,53 @@
+%!TEX root = ../proyecto.tex
+
+%-------------------------------------- COMIENZA CU11
+\begin{UseCase}{CU11}{Asignar profesor a academia}{%
+	Cuando el Personal de la CATT requiera vincular a un docente con una academia, accede a la función de asignación en el sistema, busca e identifica al profesor mediante su número de identificación y selecciona la academia correspondiente. Tras verificar y guardar la información de manera correcta, el sistema registra la relación oficial entre el profesor y la academia, permitiendo que el docente quede asignado formalmente a la misma.
+}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{Anayeli Bautista}
+	\UCitem{Supervisa}{José Alfonso Vergara}
+	\UCitem{Actor}{Jefe de academia}
+	\UCitem{Propósito}{\begin{Titemize}
+		\Titem Registrar y formalizar la asignación de un profesor a una academia específica dentro de la institución.
+		\Titem Mantener actualizada la estructura organizacional y académica.
+		\Titem Permitir que el profesor tenga acceso a las funciones y responsabilidades correspondientes a su academia asignada.
+	\end{Titemize}}
+	\UCitem{Entradas}{\begin{Titemize}
+		\Titem Selección de personal asignado con el cual accederá al sistema.
+		\Titem Selección de la academia a la cual será asignado.
+	\end{Titemize}}
+	\UCitem{Origen}{Elegido desde un listado del sistema (filtrado) con el mouse.}
+	\UCitem{Salidas}{\begin{Titemize}
+		\Titem Mensaje de confirmación cuando la asignación del profesor a la academia sea exitosa.
+		\Titem Mensaje de error cuando existan datos inválidos, campos vacíos o duplicidad en la asignación.
+		\Titem Notificación al profesor asignado.
+	\end{Titemize}}
+	\UCitem{Destino}{Se muestra en pantalla.}
+	\UCitem{Precondiciones}{\begin{Titemize}
+		\Titem El jefe de academia debe haber iniciado sesión previamente y contar con los permisos necesarios para realizar asignaciones.
+		\Titem El profesor debe estar previamente registrado en el sistema como usuario activo.
+		\Titem La academia debe estar previamente creada y dada de alta en el sistema.
+	\end{Titemize}}
+	\UCitem{Postcondiciones}{\begin{Titemize}
+		\Titem La asignación del profesor a la academia queda registrada en el sistema.
+		\Titem El perfil del profesor queda vinculado a la academia seleccionada para efectos académicos y administrativos.
+	\end{Titemize}}
+	\UCitem{Errores}{\begin{Titemize}
+		\Titem \textbf{\hypertarget{CU11.E1}{E1}}: Si el jefe de academia no selecciona un profesor/academia válidos, el sistema detiene el proceso y le solicita que complete o corrija la información faltante.
+		\Titem \textbf{\hypertarget{CU11.E2}{E2}}: Cuando el Personal de la CATT intente asignar a un profesor a una academia a la cual ya se encuentra vinculado activamente para el mismo periodo, el sistema detiene la operación y le informa que dicha asignación ya existe.
+	\end{Titemize}}
+	\UCitem{Tipo}{Caso de uso primario.}
+	\UCitem{Observaciones}{Un profesor puede pertenecer a varias academias.}
+\end{UseCase}
+
+\begin{UCtrayectoria}
+	\UCpaso[\UCactor] Selecciona la opción de ``Asignar profesor a academia'' en el listado.
+	\UCpaso[\UCsist] Muestra el formulario con los campos de búsqueda de profesor y el listado de academias disponibles.
+	\UCpaso[\UCactor] Ingresa el número de personal del profesor y selecciona la academia correspondiente.
+	\UCpaso[\UCactor] Presiona el botón de guardar o confirmar asignación.
+	\UCpaso[\UCsist] Valida que los datos estén completos, que las entidades existan y que no exista un registro duplicado previo.
+	\UCpaso[\UCsist] Almacena la relación en la base de datos y muestra un mensaje de confirmación de éxito en pantalla.
+	\UCpaso[\UCsist] Envía una notificación de recibido.
+\end{UCtrayectoria}
+%-------------------------------------- TERMINA CU11

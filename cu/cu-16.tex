@@ -1,0 +1,62 @@
+%!TEX root = ../proyecto.tex
+
+%-------------------------------------- COMIENZA CU16
+\begin{UseCase}{CU16}{Comunicarse estudiante y profesor por protocolo}{%
+	Una vez que el protocolo del estudiante ha sido aceptado formalmente, tanto el estudiante como el profesor pueden establecer contacto directo por motivos académicos a través del módulo de mensajería del sistema. El usuario emisor accede a la bandeja, redacta un mensaje especificando el destinatario, el asunto y el contenido, y opcionalmente adjunta archivos. Al presionar el botón de enviar, el sistema procesa la solicitud, entrega el mensaje en la bandeja correspondiente del receptor y almacena el registro de la comunicación.
+}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{Anayeli Bautista}
+	\UCitem{Supervisa}{Alan Gael Jiménez}
+	\UCitem{Actor}{\begin{Titemize}
+		\Titem \hyperlink{profesor}{Profesor}
+		\Titem \hyperlink{estudiante}{Estudiante}
+	\end{Titemize}}
+	\UCitem{Propósito}{\begin{Titemize}
+		\Titem Permitir el intercambio de mensajes, dudas académicas o avisos importantes entre los estudiantes y los profesores a través del sistema.
+		\Titem Mantener un canal de comunicación formal y registrado dentro del ámbito escolar.
+	\end{Titemize}}
+	\UCitem{Entradas}{\begin{Titemize}
+		\Titem Selección del destinatario.
+		\Titem Asunto del mensaje.
+		\Titem Cuerpo o contenido del mensaje.
+		\Titem Archivos adjuntos opcionales (documentos o imágenes de apoyo).
+	\end{Titemize}}
+	\UCitem{Origen}{\begin{Titemize}
+		\Titem Se introduce desde el teclado.
+		\Titem Interfaz de mensajería del sistema.
+	\end{Titemize}}
+	\UCitem{Salidas}{\begin{Titemize}
+		\Titem Mensaje de confirmación cuando el mensaje haya sido enviado exitosamente.
+		\Titem Notificación en la bandeja de entrada del receptor.
+		\Titem Mensaje de error si el mensaje no puede enviarse o si hay campos obligatorios vacíos.
+	\end{Titemize}}
+	\UCitem{Destino}{\begin{Titemize}
+		\Titem Se muestra en pantalla.
+		\Titem Bandeja de entrada del receptor.
+	\end{Titemize}}
+	\UCitem{Precondiciones}{\begin{Titemize}
+		\Titem El profesor y el estudiante deben estar registrados, contar con una cuenta activa en el sistema y haber iniciado sesión con sus respectivos permisos.
+		\Titem Debe existir un protocolo previamente aceptado y asignado que vincule formalmente al estudiante con el profesor.
+	\end{Titemize}}
+	\UCitem{Postcondiciones}{\begin{Titemize}
+		\Titem El mensaje queda entregado en la bandeja correspondiente del receptor.
+		\Titem El registro de la comunicación queda almacenado en el sistema.
+	\end{Titemize}}
+	\UCitem{Errores}{\begin{Titemize}
+		\Titem \textbf{\hypertarget{CU16.E1}{E1}}: Si el emisor deja el campo de asunto o mensaje en blanco, o intenta enviar sin un destinatario válido, el sistema detiene el envío y solicita completar los datos obligatorios.
+		\Titem \textbf{\hypertarget{CU16.E2}{E2}}: Si el servicio de mensajería o el servidor presentan fallas de disponibilidad, el sistema notifica al usuario que el mensaje no pudo ser enviado y le permite reintentar más tarde.
+	\end{Titemize}}
+	\UCitem{Tipo}{Caso de uso primario.}
+	\UCitem{Observaciones}{Ninguna.}
+\end{UseCase}
+
+\begin{UCtrayectoria}
+	\UCpaso[\UCactor] Selecciona la opción de ``Mensajería'' o ``Comunicación'' en el menú del sistema.
+	\UCpaso[\UCsist] Muestra la interfaz de la bandeja de entrada y la opción para redactar un ``Nuevo mensaje''.
+	\UCpaso[\UCactor] Selecciona al destinatario correspondiente de su lista de contactos vinculados por el protocolo aceptado.
+	\UCpaso[\UCactor] Redacta el asunto, el cuerpo del mensaje y adjunta archivos de avance si es necesario.
+	\UCpaso[\UCactor] Presiona el botón de enviar.
+	\UCpaso[\UCsist] Valida que la información requerida esté completa y que el destinatario sea válido dentro del protocolo aceptado.
+	\UCpaso[\UCsist] Almacena el mensaje en la base de datos, actualiza la bandeja del receptor y muestra un mensaje de confirmación de envío exitoso en pantalla.
+\end{UCtrayectoria}
+%-------------------------------------- TERMINA CU16

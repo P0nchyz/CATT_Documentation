@@ -1,0 +1,54 @@
+% !TeX root = ../proyecto.tex
+% Los bloques samepage y filbreak evitan que una descripción se divida entre páginas.
+%--------------------------------------
+\clearpage
+\subsection{Interfaces de acceso al sistema}
+
+%--------------------------------------
+\begin{samepage}
+\subsubsection{IU1 Iniciar sesión}
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite al usuario ingresar al sistema mediante sus credenciales de acceso.
+	\item[Actores:] Alumno, Profesor, Director externo y Personal CATT.
+	\item[Diseño:] Esta interfaz se muestra en la figura~\ref{IU1}. En el caso de los alumnos, se utiliza el número de boleta, mientras que los profesores, directores externos y personal CATT utilizan su nombre de usuario. Una vez autenticado, el sistema presenta las opciones de navegación correspondientes a su rol.
+\end{description}
+\end{samepage}
+
+\IUfig[1]{modelo-interaccion/iniciar-sesion}{IU1}{Iniciar sesión.}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU2 Registro de alumno}
+\hypertarget{IU2}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite a los alumnos solicitar su incorporación al sistema mediante el registro de sus datos.
+	\item[Actores:] Alumno.
+	\item[Diseño:] La solicitud queda pendiente de revisión por parte del personal CATT, quien determina su aprobación o rechazo.
+	\item[Acceso:] Esta interfaz está destinada exclusivamente a los alumnos.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU3 Estado de solicitud}
+\hypertarget{IU3}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite al alumno conocer el estado de su solicitud de registro, indicando si se encuentra pendiente de revisión o si fue rechazada.
+	\item[Actores:] Alumno.
+	\item[Acceso:] Mientras la cuenta no sea aprobada, el alumno no podrá acceder a los módulos principales del sistema.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU4 Invitación}
+\hypertarget{IU4}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite activar una cuenta mediante un enlace de invitación proporcionado por el personal CATT.
+	\item[Actores:] Usuario con un enlace proporcionado por el personal CATT.
+	\item[Diseño:] También permite utilizar enlaces de restablecimiento de acceso, de acuerdo con el proceso correspondiente.
+\end{description}
+\end{samepage}

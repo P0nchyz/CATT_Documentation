@@ -1,0 +1,53 @@
+% !TeX root = ../proyecto.tex
+% Los bloques samepage y filbreak evitan que una descripción se divida entre páginas.
+%--------------------------------------
+\filbreak
+\subsection{Interfaces del módulo de calendario y academias}
+
+%--------------------------------------
+\begin{samepage}
+\subsubsection{IU23 Calendario}
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite consultar los periodos escolares y las fechas relevantes relacionadas con los procesos de registro, evaluación y seguimiento de los trabajos terminales.
+	\item[Actores:] Alumno, Profesor, Director externo y Personal CATT.
+	\item[Diseño:] Esta interfaz se muestra en la figura~\ref{IU23}.
+	\item[Acceso:] Esta interfaz está disponible para todos los usuarios, mientras que las acciones administrativas dependen de los permisos correspondientes.
+\end{description}
+\end{samepage}
+
+\IUfig[1]{modelo-interaccion/calendario}{IU23}{Calendario.}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU24 Detalle del periodo escolar}
+\hypertarget{IU24}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Presenta la información particular de un periodo escolar, incluyendo las fechas y eventos asociados a los procesos de trabajos terminales.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU25 Academias}
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite consultar las academias registradas en el sistema y acceder a su información particular.
+	\item[Actores:] Alumno, Profesor, Director externo y Personal CATT.
+	\item[Diseño:] Esta interfaz se muestra en la figura~\ref{IU25}.
+	\item[Acceso:] Esta interfaz se encuentra disponible para todos los roles.
+\end{description}
+\end{samepage}
+
+\IUfig[1]{modelo-interaccion/academias}{IU25}{Academias.}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU26 Detalle de academia}
+\hypertarget{IU26}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Presenta la información correspondiente a una academia, incluyendo sus integrantes y responsables.
+	\item[Acceso:] Las acciones de gestión disponibles dependen de los permisos del usuario, considerando los privilegios adicionales de los profesores que desempeñan el cargo de jefe de academia.
+\end{description}
+\end{samepage}

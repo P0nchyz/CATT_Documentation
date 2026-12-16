@@ -1,0 +1,58 @@
+%!TEX root = ../proyecto.tex
+
+%-------------------------------------- COMIENZA CU4
+\begin{UseCase}{CU4}{Solicitar cuenta de estudiante}{%
+	Cuando el alumno requiera una cuenta para comenzar con su proceso de inscripción de TT, solicita la creación de su cuenta mediante el formulario de Solicitar acceso. Tras llenar correctamente el formulario, el sistema envía la información al personal de la CATT para que valide los datos y autorice el acceso al sistema.
+}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{Alan Gael Jiménez Rodríguez}
+	\UCitem{Supervisa}{Anayeli Bautista Quijano}
+	\UCitem{Actor}{\hyperlink{estudiante}{Estudiante}}
+	\UCitem{Propósito}{\begin{Titemize}
+		\Titem Solicitar el acceso al sistema.
+		\Titem Mantener identificados a los usuarios del sistema.
+		\Titem Guardar el perfil y los datos del alumno.
+		\Titem Verificar que el estudiante tenga los créditos necesarios para comenzar su proceso de TT.
+	\end{Titemize}}
+	\UCitem{Entradas}{\begin{Titemize}
+		\Titem Nombre del alumno.
+		\Titem Correo institucional.
+		\Titem Número de boleta.
+		\Titem Teléfono personal.
+		\Titem Contraseña.
+		\Titem Confirmar contraseña.
+	\end{Titemize}}
+	\UCitem{Origen}{\begin{Titemize}
+		\Titem Se introduce desde el teclado.
+		\Titem Seleccionando con el mouse.
+	\end{Titemize}}
+	\UCitem{Salidas}{\begin{Titemize}
+		\Titem Alerta con mensaje de éxito.
+		\Titem Alerta con mensaje de error.
+	\end{Titemize}}
+	\UCitem{Destino}{Se muestra en la pantalla ICU4.}
+	\UCitem{Precondiciones}{No debe existir una cuenta registrada con el mismo número de boleta o correo institucional.}
+	\UCitem{Postcondiciones}{\begin{Titemize}
+		\Titem Se requiere la verificación del personal de la CATT para autorizar la creación de la cuenta de estudiante.
+		\Titem Después de autorizar la cuenta, el estudiante podrá realizar las funciones y responsabilidades establecidas para los estudiantes.
+	\end{Titemize}}
+	\UCitem{Errores}{\begin{Titemize}
+		\Titem \textbf{\hypertarget{CU4.E1}{E1}}: Si el estudiante deja uno de los campos obligatorios en blanco, o el dato proporcionado no corresponde al tipo, formato o longitud especificada, el sistema detiene la creación de la cuenta y solicita llenar o corregir los datos correspondientes.
+		\Titem \textbf{\hypertarget{CU4.E2}{E2}}: Si el estudiante introduce una contraseña distinta en el campo de confirmar contraseña, el sistema detiene la creación de la cuenta y solicita que ambas contraseñas sean iguales.
+		\Titem \textbf{\hypertarget{CU4.E3}{E3}}: Cuando el estudiante intenta crear su cuenta utilizando un correo institucional o número de boleta que ya se encuentra registrado, el sistema detiene la operación e informa que dichos datos ya están vinculados a una cuenta.
+	\end{Titemize}}
+	\UCitem{Tipo}{Caso de uso primario.}
+	\UCitem{Observaciones}{\begin{Titemize}
+		\Titem No se contempla el uso del sistema para estudiantes externos a ESCOM, por lo que no se les dará acceso.
+		\Titem Si el estudiante aún no cuenta con los créditos necesarios, no se creará su cuenta.
+	\end{Titemize}}
+\end{UseCase}
+
+\begin{UCtrayectoria}
+	\UCpaso[\UCactor] Accede al apartado de crear cuenta.
+	\UCpaso[\UCactor] Ingresa los datos correspondientes para la solicitud de la cuenta de estudiante (nombre, correo institucional, número de boleta, teléfono, contraseña y confirmar contraseña).
+	\UCpaso[\UCsist] Valida en la base de datos que la información esté completa, cumpla con los formatos establecidos y que no existan datos duplicados.
+	\UCpaso[\UCsist] Registra la nueva solicitud y la envía al personal de la CATT.
+	\UCpaso[\UCsist] Muestra un mensaje de confirmación de registro de solicitud exitoso.
+\end{UCtrayectoria}
+%-------------------------------------- TERMINA CU4

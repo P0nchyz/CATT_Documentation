@@ -1,0 +1,52 @@
+%!TEX root = ../proyecto.tex
+
+%-------------------------------------- COMIENZA CU6
+\begin{UseCase}{CU6}{Iniciar sesión}{%
+	Cuando un usuario (estudiante, personal de CATT, profesor o director externo) requiere acceder al sistema, ingresa a la interfaz de inicio de sesión y proporciona su nombre de usuario y contraseña. El sistema verifica que las credenciales existan y sean correctas en la base de datos; si la validación es exitosa, se le otorga acceso a la plataforma de acuerdo con los privilegios asignados a su tipo de cuenta.
+}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{Anayeli Bautista}
+	\UCitem{Supervisa}{Alan José Chávez}
+	\UCitem{Actor}{\begin{Titemize}
+		\Titem \hyperlink{estudiante}{Estudiante}
+		\Titem \hyperlink{APersonalDeLaCATT}{Personal de la CATT}
+		\Titem \hyperlink{profesor}{Profesor}
+		\Titem \hyperlink{ADirectorExterno}{Director externo}
+	\end{Titemize}}
+	\UCitem{Propósito}{\begin{Titemize}
+		\Titem Controlar el acceso al sistema para todos los usuarios autorizados.
+		\Titem Permitir que cada actor ingrese a las funciones y módulos correspondientes a su perfil.
+	\end{Titemize}}
+	\UCitem{Entradas}{\begin{Titemize}
+		\Titem Nombre de usuario con el cual accederá al sistema.
+		\Titem Número de boleta en caso de ser alumno.
+		\Titem Contraseña.
+	\end{Titemize}}
+	\UCitem{Origen}{\begin{Titemize}
+		\Titem Los datos son proporcionados a través de un formulario de inicio de sesión.
+		\Titem Se introduce desde el teclado.
+	\end{Titemize}}
+	\UCitem{Salidas}{\begin{Titemize}
+		\Titem Mensaje de bienvenida.
+		\Titem Mensajes de error de inicio de sesión.
+	\end{Titemize}}
+	\UCitem{Destino}{Se muestra en pantalla del usuario.}
+	\UCitem{Precondiciones}{El usuario debe estar previamente registrado en el sistema.}
+	\UCitem{Postcondiciones}{El sistema otorgará acceso al usuario solo a las funciones y la información que le correspondan de acuerdo con su rol y permisos asignados.}
+	\UCitem{Errores}{\begin{Titemize}
+		\Titem \textbf{\hypertarget{CU6.E1}{E1}}: En caso de que el usuario no haya introducido alguno de los datos solicitados, el sistema muestra el mensaje ``Debe capturar todos los datos'' y continúa en el paso 3.
+		\Titem \textbf{\hypertarget{CU6.E2}{E2}}: En caso de que el usuario no esté registrado, el sistema muestra el mensaje ``No se encuentra registrado el usuario'' y continúa en el paso 3.
+		\Titem \textbf{\hypertarget{CU6.E3}{E3}}: En caso de que la contraseña no sea la correcta, el sistema muestra el mensaje ``La contraseña no es correcta'' y continúa en el paso 3.
+	\end{Titemize}}
+	\UCitem{Tipo}{Caso de uso primario.}
+	\UCitem{Observaciones}{Cuando un usuario (estudiante, personal de CATT, profesor o director externo) requiere acceder al sistema, ingresa a la interfaz de inicio de sesión y proporciona su número de personal o boleta y contraseña. El sistema verifica que sean correctas en la base de datos; si la validación es exitosa, se le otorga acceso a la plataforma de acuerdo con los privilegios asignados a su tipo de cuenta.}
+\end{UseCase}
+
+\begin{UCtrayectoria}
+	\UCpaso[\UCactor] Accede a la pantalla de inicio de sesión del sistema.
+	\UCpaso[\UCsist] Muestra el formulario solicitando el correo y la contraseña.
+	\UCpaso[\UCactor] Ingresa sus datos de acceso a través del formulario y presiona el botón de iniciar sesión.
+	\UCpaso[\UCsist] Valida que los campos no estén vacíos y que las credenciales coincidan con un registro activo.
+	\UCpaso[\UCsist] Autentica al usuario, muestra un mensaje de bienvenida y redirige a la interfaz correspondiente según su rol.
+\end{UCtrayectoria}
+%-------------------------------------- TERMINA CU6

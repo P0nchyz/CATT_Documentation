@@ -1,0 +1,45 @@
+%!TEX root = ../proyecto.tex
+
+%-------------------------------------- COMIENZA CU7
+\UCsaltotrue
+\begin{UseCase}{CU7}{Eliminar cuenta del personal de la CATT}{%
+	Cuando el admin lo solicite, podrá eliminar al personal de la CATT del sistema, eliminando la cuenta y privilegios que tenga en el sistema, sin eliminar los datos de la persona de la que se elimine la cuenta.
+}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{Alan Jose Chavez Estrada}
+	\UCitem{Supervisa}{Jose Alfonso Vergara Gamboa}
+	\UCitem{Actor}{Admin del sistema}
+	\UCitem{Propósito}{\begin{Titemize}
+		\Titem Eliminar las cuentas del personal de la CATT.
+		\Titem Mantener los datos de la cuenta que se va a eliminar.
+		\Titem Retirar los permisos del rol de las cuentas del personal de la CATT.
+	\end{Titemize}}
+	\UCitem{Entradas}{Número de personal de la cuenta a eliminar.}
+	\UCitem{Origen}{Se introduce desde el teclado.}
+	\UCitem{Salidas}{\begin{Titemize}
+		\Titem Mensaje de confirmación cuando la cuenta sea eliminada.
+		\Titem Mensaje de error cuando el número de personal sea incorrecto.
+	\end{Titemize}}
+	\UCitem{Destino}{Se muestra en pantalla.}
+	\UCitem{Precondiciones}{\begin{Titemize}
+		\Titem El actor debe tener autorización para eliminar una cuenta.
+		\Titem El sistema debe estar disponible.
+		\Titem Debe confirmar con su contraseña que eliminará la cuenta.
+	\end{Titemize}}
+	\UCitem{Postcondiciones}{La información de la cuenta eliminada queda registrada en la base de datos.}
+	\UCitem{Errores}{\begin{Titemize}
+		\Titem \textbf{\hypertarget{CU7.E1}{E1}}: Que el número de personal de la cuenta a eliminar no pertenezca a un personal de la CATT.
+	\end{Titemize}}
+	\UCitem{Tipo}{Caso de uso primario.}
+	\UCitem{Observaciones}{No se contempla el uso del sistema para personal no autorizado.}
+\end{UseCase}
+
+\begin{UCtrayectoria}
+	\UCpaso[\UCactor] Accede a la interfaz del sistema para realizar la eliminación de una cuenta de personal.
+	\UCpaso[\UCactor] Introduce desde el teclado el número de personal de la cuenta que desea eliminar.
+	\UCpaso[\UCactor] Confirma la acción ingresando su contraseña para autorizar la eliminación.
+	\UCpaso[\UCsist] Valida que se cumplan las precondiciones (autorización del actor, disponibilidad del sistema y confirmación de la contraseña).
+	\UCpaso[\UCsist] Procesa la solicitud, retira los permisos del rol asociados y registra la información de la cuenta eliminada en la base de datos.
+	\UCpaso[\UCsist] Muestra en pantalla un mensaje de confirmación indicando que la cuenta ha sido eliminada exitosamente.
+\end{UCtrayectoria}
+%-------------------------------------- TERMINA CU7

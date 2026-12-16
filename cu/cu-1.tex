@@ -1,141 +1,59 @@
 %!TEX root = ../proyecto.tex
 
-% Plantilla para caso de uso sencillo con ejemplos de comandos e intrucciones.
-%-------------------------------------- COMIENZA descripción del caso de uso.
-
-\begin{UseCase}{CU1}{Crear cuenta de personal de la CATT}{
-		% La descripción debe describir el evento de inicio del caso de uso, Breve descripción de la trayectoria y estado final del caso de uso.
-		Cuando el Admin del sistema requiera dar de alta una cuenta para el personal de la CATT,
-		utiliza la terminal para insertar los datos requeridos directamente en el sistema y supervisar la base
-		de datos. Tras procesar de manera correcta la información, el sistema crea la cuenta, permitiendo
-		que el personal de la CATT comience a ejercer sus funciones de supervisión y gestión de protocolos.
-	}
-	\UCitem{Versión}{\color{Gray}
-		0.1 % Ponga un número de versión, 
-	}\UCitem{Autor}{\color{Gray}
-		Anayeli Bautista. % Analista responsable de especificar el CU
-	}\UCitem{Supervisa}{\color{Gray}
-		José Alfonso Vergara. % Analista responsable de verificar que está correcto.
-		% TODO: Dar de alta al actor Usuario
-	}\UCitem{Actor}{
-		\hyperlink{Admin del sistema}{Admin del sistema} % No olvide dar de alta el actor.
-	}\UCitem{Propósito}{\begin{Titemize}%Indique los fines, objetivos, propósitos o valores agregados del Caso de uso.
-			\Titem Registrar las cuentas del personal de la CATT directamente en el
-			sistema.
-			\Titem Mantener identificados a los usuarios autorizados en las bases de datos.
-			\Titem Que el sistema sepa que información mostrarle a cada usuario.
-			\Titem Permitir que el personal de la CATT asuma posteriormente sus roles
-			y funciones.
-		\end{Titemize}
-	}\UCitem{Entradas}{\begin{Titemize}
-			% TODO: Dar de alta las entidades que se listan.
-			\Titem Número de personal con el cual accederá al sistema. % El identificador no acepta acentos, espacios ni eñes.
-
-			\Titem Correo de personal. % El identificador no acepta acentos, espacios ni eñes.
-			
-			\Titem Contraseña del personal. % Liste todos los datos de entrada
-			
-			\Titem Nombre personal. % Liste todos los datos de entrada
-
-			\Titem Primer apellido personal.
-
-			\Titem Segundo apellido personal.
-
-			\Titem Teléfono personal.
-
-			\Titem CURP personal.
-
-			\Titem RFC personal.
-			
-		\end{Titemize}
-	}\UCitem{Origen}{\begin{Titemize}
-			\Titem Se introduce desde el teclado. % Indique por qué medio se introducen los datos, 
-			\Titem Se introduce desde la terminal del sistema por el Administrador. % Si es más de uno, indique qué datos corresponden a cada medio de entrada.
-		\end{Titemize}
-	}\UCitem{Salidas}{\begin{Titemize}
-			% TODO: Dar de alta las entidades que se listan.
-			\Titem Mensaje de confirmación en la terminal cuando el registro en la base
-			de datos sea exitoso.
-			\Titem Mensaje de error cuando existan datos inválidos o duplicados.
-		\end{Titemize}
-	}\UCitem{Destino}{\begin{Titemize}
-			\Titem Se almacena en la base de datos del sistema y se confirma en la terminal. % Indique por qué medio se muestran los datos,
-			
-		\end{Titemize}
-	}\UCitem{Precondiciones}{\begin{Titemize}
-			% Incluya precondiciones lógicas, de negocio e incluso las que debe atender el usuario. 
-			% Muchas precondiciones provienen de reglas de negocios, otras estarán asociadas a manejo de errores.
-			% Otras están relacionadas con casos de uso que deben ejecutarse previamente, como registrar un producto.
-			\Titem El sistema debe estar disponible.
-			\Titem No debe existir una cuenta con el número de personal o el correo electrónico que deban ser únicos.
-		\end{Titemize}
-	}\UCitem{Postcondiciones}{\begin{Titemize}
-			% Indique todas las postcondiciones.
-			% Por ejemplo, Cambios en el sistema.
-			% Cambios en la BD una vez terminado el CU.
-			% Efectos colaterales.
-			% Condiciones de término.
-			\Titem La información del personal de la CATT queda registrada en la base de datos del sistema.
-			\Titem La cuenta queda activa para que el usuario pueda desempeñar sus roles y funciones asignadas.
-		\end{Titemize}
-	}\UCitem{Errores}{\begin{Titemize}
-			% Escriba todos los errores que puedan ocurrir en el sistema, para cada error recuerde:
-			% Ponerle un identificador.
-			% Describir la condición o escenario que detona el error.
-			% Describir la forma en que debe reaccionar el sistema: si la reacción corresponde a varios pasos, use mejor una trayectoria alternativa.
-			% Relacione el error con la trayectoria principal.
-			\Titem {\bf \hypertarget{CU1.E1}{E1}}: Si el admin del sistema deja uno de los campos obligatorios en blanco, o el dato proporcionado no corresponde al tipo, formato o longitud especificada, el sistema detiene la operación en la terminal y solicita corregir los datos.
-			\Titem {\bf \hypertarget{CU1.E2}{E2}}: Cuando el administrador intente registrar un número de personal, CURP o correo que ya se encuentre vinculado a otra cuenta en la base de datos, el sistema rechaza la operación e informa de la duplicidad.
-		\end{Titemize}
-	}\UCitem{Tipo}{
-		% Especifique el tipo de caso de uso, puede ser: "Caso de uso primario" o 
-		% "Viene de \\hyperref{CUY}{CUY nombre del CU}" cuando se desprende desde otro caso de uso mediante un extends.
-		Caso de uso primario.
-	}\UCitem{Observaciones}{
-		% Indique las observaciones al caso de uso, las cuales pueden ser:
-		% - Ninguna
-		% - Dudas sobre el procedimiento o la especificación.
-		% - Issues detectados.
-		% - Suposiciones realizadas.
-		% - Cualquier otra especificación que considere pertinente que no pudo colocarse en los demás atributos del Caso de uso.
-		% - Aclaraciones.
-		% - Notas para el usuario o desarrollador.
-		% - Pendientes (TODO's) en caso de no usar los comentarios.
-		El Administrador del sistema opera directamente desde la terminal con privilegios de base de datos, por lo que no requiere una autorización externa para realizar esta alta inicial.
-	}
+%-------------------------------------- COMIENZA CU1
+\begin{UseCase}{CU1}{Crear cuenta de personal de la CATT}{%
+	Cuando el Admin del sistema requiera dar de alta una cuenta para el personal de la CATT, utiliza la terminal para insertar los datos requeridos directamente en el sistema y supervisar la base de datos. Tras procesar de manera correcta la información, el sistema crea la cuenta, permitiendo que el personal de la CATT comience a ejercer sus funciones de supervisión y gestión de protocolos.
+}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{Anayeli Bautista}
+	\UCitem{Supervisa}{José Alfonso Vergara}
+	\UCitem{Actor}{Admin del sistema}
+	\UCitem{Propósito}{\begin{Titemize}
+		\Titem Registrar las cuentas del personal de la CATT directamente en el sistema.
+		\Titem Mantener identificados a los usuarios autorizados en las bases de datos.
+		\Titem Permitir que el personal de la CATT asuma posteriormente sus roles y funciones.
+	\end{Titemize}}
+	\UCitem{Entradas}{\begin{Titemize}
+		\Titem Número de personal con el cual accederá al sistema.
+		\Titem Correo de personal.
+		\Titem Contraseña del personal.
+		\Titem Nombre personal.
+		\Titem Primer apellido personal.
+		\Titem Segundo apellido personal.
+		\Titem Teléfono personal.
+		\Titem CURP personal.
+		\Titem RFC personal.
+	\end{Titemize}}
+	\UCitem{Origen}{\begin{Titemize}
+		\Titem Se introduce desde el teclado.
+		\Titem Se introduce desde la terminal del sistema por el Administrador.
+	\end{Titemize}}
+	\UCitem{Salidas}{\begin{Titemize}
+		\Titem Mensaje de confirmación en la terminal cuando el registro en la base de datos sea exitoso.
+		\Titem Mensaje de error cuando existan datos inválidos o duplicados.
+	\end{Titemize}}
+	\UCitem{Destino}{Se almacena en la base de datos del sistema y se confirma en la terminal.}
+	\UCitem{Precondiciones}{\begin{Titemize}
+		\Titem El sistema debe estar disponible.
+		\Titem No debe existir una cuenta con el número de personal o el correo electrónico que deban ser únicos.
+	\end{Titemize}}
+	\UCitem{Postcondiciones}{\begin{Titemize}
+		\Titem La información del personal de la CATT queda registrada en la base de datos del sistema.
+		\Titem La cuenta queda activa para que el usuario pueda desempeñar sus roles y funciones asignadas.
+	\end{Titemize}}
+	\UCitem{Errores}{\begin{Titemize}
+		\Titem \textbf{\hypertarget{CU1.E1}{E1}}: Si el Admin del sistema deja uno de los campos obligatorios en blanco, o el dato proporcionado no corresponde al tipo, formato o longitud especificada, el sistema detiene la operación en la terminal y solicita corregir los datos.
+		\Titem \textbf{\hypertarget{CU1.E2}{E2}}: Cuando el administrador intente registrar un número de personal, CURP o correo que ya se encuentre vinculado a otra cuenta en la base de datos, el sistema rechaza la operación e informa de la duplicidad.
+	\end{Titemize}}
+	\UCitem{Tipo}{Caso de uso primario.}
+	\UCitem{Observaciones}{El Administrador del sistema opera directamente desde la terminal con privilegios de base de datos, por lo que no requiere una autorización externa para realizar esta alta inicial.}
 \end{UseCase}
 
-%--------------------------------------
 \begin{UCtrayectoria}
-	% Cada paso debe iniciar con un verbo en infinitivo, siempre especificando el objetivo del paso más la acción en concreto.
-	% \UCpaso[\UCactor] se refiere al actor y \UCpaso se refiere al sistema.
-	% A continuación vienen ejemplos de pasos:
-	% En el siguiente paso: "Ingresa al sistema" es el objetivo del paso y "escribiendo la URL de la aplicación" es la acción en concreto.
-	
-	% En el siguiente paso se referencia una interfaz:
-
-	% En el siguiente paso está etiquetado para ser referenciado por un error o trayectoria alternativa:
-
-	% En el siguiente paso se referencia un error.
-	
-	\UCpaso [\UCactor] Accede a la terminal de administración del sistema.
-	\UCpaso [\UCactor] Ingresa los comandos y datos correspondientes para el registro de la cuenta del personal de la CATT (número de personal, nombre, apellidos, CURP, RFC, correo, teléfono y contraseña).
-	\UCpaso [\UCsist] Valida en la base de datos que la información esté completa, cumpla con los formatos establecidos y que no existan datos duplicados.
-	\UCpaso [\UCsist] Registra formalmente la nueva cuenta en la base de datos.
-	\UCpaso [\UCsist] Muestra en la terminal un mensaje de confirmación de registro exitoso.
+	\UCpaso[\UCactor] Accede a la terminal de administración del sistema.
+	\UCpaso[\UCactor] Ingresa los comandos y datos correspondientes para el registro de la cuenta del personal de la CATT (número de personal, nombre, apellidos, CURP, RFC, correo, teléfono y contraseña).
+	\UCpaso[\UCsist] Valida en la base de datos que la información esté completa, cumpla con los formatos establecidos y que no existan datos duplicados.
+	\UCpaso[\UCsist] Registra formalmente la nueva cuenta en la base de datos.
+	\UCpaso[\UCsist] Muestra en la terminal un mensaje de confirmación de registro exitoso.
 \end{UCtrayectoria}
-
-%--------------------------------------
-% Las trayectorias alternativas se identifican con letras: A, B, C, etc.
-	% Se puede desprender otra trayectoria alternativa si es necesario.
-	% Finalice la trayectoria indicando si la ejecución se integra a la trayectoria anterior o si termina la ejecución del CU.
-	% Verifique que la redacción de la trayectoria deje en claro si el objetivo del CU se alcanzó o no.
-
-%--------------------------------------
-% Puntos de extensión
-
-	% Se puede desprender otra trayectoria alternativa si es necesario.
-	% Finalice la trayectoria indicando si la ejecución se integra a la trayectoria anterior o si termina la ejecución del CU.
-	% Verifique que la redacción de la trayectoria deje en claro si el objetivo del CU se alcanzó o no.
-
-%-------------------------------------- TERMINA descripción del caso de uso.
+%-------------------------------------- TERMINA CU1

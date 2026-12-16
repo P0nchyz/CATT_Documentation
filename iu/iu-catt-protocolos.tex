@@ -1,0 +1,116 @@
+% !TeX root = ../proyecto.tex
+% Los bloques samepage y filbreak evitan que una descripción se divida entre páginas.
+%--------------------------------------
+\filbreak
+\subsection{Interfaces del módulo de protocolos}
+
+%--------------------------------------
+\begin{samepage}
+\subsubsection{IU7 Mi protocolo}
+\hypertarget{IU7}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite a los alumnos gestionar su propuesta de trabajo terminal.
+	\item[Actores:] Alumno.
+	\item[Diseño:] Desde esta sección, el alumno puede integrar su equipo de trabajo, invitar compañeros, incorporar directores, registrar la descripción del proyecto, adjuntar el formato correspondiente y enviar el protocolo para su revisión.
+	\item[Acceso:] Interfaz exclusiva para los alumnos.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU8 Protocolos que dirijo}
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite a los profesores y directores externos consultar los protocolos en los que participan como directores.
+	\item[Actores:] Profesor y Director externo.
+	\item[Diseño:] La lista de protocolos se muestra en la figura~\ref{IU8} y la información particular de un protocolo en la figura~\ref{IU8.1}. Desde esta interfaz pueden acceder a la información particular de cada proyecto, conocer a sus integrantes y consultar su documentación y estado.
+	\item[Acceso:] Esta opción no aparece en el menú de los alumnos ni con esta denominación en el del personal CATT.
+\end{description}
+\end{samepage}
+
+\IUfig[1]{modelo-interaccion/protocolos-que-dirijo}{IU8}{Protocolos que dirijo.}
+
+\IUfig[1]{modelo-interaccion/detalle-protocolo}{IU8.1}{Protocolos que dirijo: información particular de un protocolo.}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU9 Todos los protocolos}
+\hypertarget{IU9}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite consultar los protocolos registrados en el sistema, independientemente de sus integrantes o directores.
+	\item[Actores:] Personal CATT.
+	\item[Diseño:] Facilita la revisión de la información y la realización de las acciones administrativas correspondientes al proceso de evaluación de protocolos.
+	\item[Acceso:] Interfaz exclusiva del personal CATT.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU10 Evaluaciones}
+\hypertarget{IU10}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite consultar las convocatorias relacionadas con la participación como sinodal y las evaluaciones que les corresponden a los profesores.
+	\item[Actores:] Profesor.
+	\item[Diseño:] Facilita el acceso a los protocolos involucrados en dichos procesos.
+	\item[Acceso:] Interfaz exclusiva de los profesores.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU11 Propuestas}
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite consultar las propuestas de trabajos terminales registradas en el sistema.
+	\item[Actores:] Alumno, Profesor y Personal CATT.
+	\item[Diseño:] Esta interfaz se muestra en la figura~\ref{IU11}. Su funcionamiento depende del rol del usuario:
+	\begin{itemize}\itemsep0em
+		\item \textbf{Alumno:} consulta las propuestas disponibles y envía consultas sobre aquellas que sean de su interés.
+		\item \textbf{Profesor:} registra propuestas, consulta las solicitudes recibidas y selecciona alumnos para participar en ellas.
+		\item \textbf{Personal CATT:} consulta las propuestas registradas.
+	\end{itemize}
+	\item[Acceso:] Para el director externo, esta opción no aparece en su menú de navegación.
+\end{description}
+\end{samepage}
+
+\IUfig[1]{modelo-interaccion/propuestas}{IU11}{Propuestas.}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU12 Nueva propuesta}
+\hypertarget{IU12}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite registrar una propuesta de trabajo terminal.
+	\item[Actores:] Profesor.
+	\item[Acceso:] Interfaz exclusiva de los profesores.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU13 Detalle de propuesta}
+\hypertarget{IU13}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Presenta la información particular de una propuesta de trabajo terminal.
+	\item[Actores:] Usuario con acceso a la propuesta, de acuerdo con su rol.
+	\item[Diseño:] Permite consultar su contenido, enviar consultas o gestionar la participación de los alumnos.
+	\item[Acceso:] Las acciones disponibles dependen del rol y de la relación del usuario con la propuesta.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU14 Mis consultas}
+\hypertarget{IU14}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite consultar y dar seguimiento a las consultas realizadas sobre las propuestas de trabajos terminales.
+	\item[Actores:] Alumno.
+	\item[Diseño:] Permite acceder a la información de las propuestas correspondientes.
+	\item[Acceso:] Interfaz exclusiva de los alumnos.
+\end{description}
+\end{samepage}

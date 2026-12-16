@@ -1,0 +1,31 @@
+%!TEX root = ../proyecto.tex
+
+%-------------------------------------- COMIENZA CU19
+\begin{UseCase}{CU19}{Visualizar el estado del protocolo}{%
+	Cuando un estudiante quiera revisar el estado de la revisión de su protocolo, podrá visualizarlo mediante un punto de color que indique su estado (en revisión, aprobado o rechazado).
+}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{Alan Gael Jiménez Rodríguez}
+	\UCitem{Supervisa}{Vergara Gamboa José Alfonso}
+	\UCitem{Actor}{\hyperlink{estudiante}{Estudiante}}
+	\UCitem{Propósito}{Ver el estatus actual de la revisión del protocolo.}
+	\UCitem{Entradas}{Estatus del protocolo.}
+	\UCitem{Origen}{\begin{Titemize}
+		\Titem Se refleja en el detalle del protocolo.
+		\Titem Se visualizan más especificaciones al pasar el mouse.
+	\end{Titemize}}
+	\UCitem{Salidas}{Círculo de color indicando el estatus del protocolo.}
+	\UCitem{Destino}{Se muestra en la pantalla ICU19.}
+	\UCitem{Precondiciones}{Debe existir la propuesta del protocolo.}
+	\UCitem{Postcondiciones}{Se requiere la verificación del personal de la CATT para que indique el estatus del protocolo.}
+	\UCitem{Errores}{No se especifican errores en el requerimiento.}
+	\UCitem{Tipo}{Caso de uso primario.}
+	\UCitem{Observaciones}{Si aún no se termina el proceso de revisión, solamente se visualizará un círculo amarillo.}
+\end{UseCase}
+
+\begin{UCtrayectoria}
+	\UCpaso[\UCactor] Ingresa al detalle de su protocolo.
+	\UCpaso[\UCsist] Muestra mediante un círculo de color el estado de su protocolo.
+	\UCpaso[\UCactor] Consulta el detalle del estatus pasando el mouse por el círculo correspondiente.
+\end{UCtrayectoria}
+%-------------------------------------- TERMINA CU19

@@ -1,0 +1,68 @@
+% !TeX root = ../proyecto.tex
+% Los bloques samepage y filbreak evitan que una descripción se divida entre páginas.
+%--------------------------------------
+\filbreak
+\subsection{Interfaces del módulo de seguimiento}
+
+%--------------------------------------
+\begin{samepage}
+\subsubsection{IU15 Mis grupos}
+\hypertarget{IU15}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite consultar los grupos de trabajos terminales con los que se encuentran relacionados los profesores.
+	\item[Actores:] Profesor.
+	\item[Diseño:] Desde esta sección pueden acceder a la información de los proyectos y a sus respectivos canales de seguimiento.
+	\item[Acceso:] Interfaz exclusiva de los profesores.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU16 Grupos}
+\hypertarget{IU16}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite consultar y administrar los grupos registrados en el sistema, acceder a su información particular y dar seguimiento a los trabajos terminales asociados.
+	\item[Actores:] Personal CATT.
+	\item[Acceso:] Interfaz destinada al personal CATT. A diferencia de la interfaz \IUref{IU15}{Mis grupos}, esta sección tiene un alcance administrativo.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU17 Mis canales}
+\hypertarget{IU17}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite a los alumnos, profesores y directores externos consultar los canales de seguimiento de los trabajos terminales en los que participan.
+	\item[Actores:] Alumno, Profesor y Director externo.
+	\item[Diseño:] Desde estos canales se puede acceder a publicaciones, actividades, reuniones y resultados, de acuerdo con los permisos correspondientes.
+	\item[Acceso:] Esta opción no aparece en el menú principal del personal CATT, aunque dicho personal puede acceder a canales específicos desde otras interfaces administrativas en modalidad de consulta.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU18 Detalle del canal}
+\hypertarget{IU18}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite consultar la información y los elementos de seguimiento de un trabajo terminal específico.
+	\item[Actores:] Alumno, Profesor y Director externo; Personal CATT en modalidad de consulta.
+	\item[Diseño:] Facilita la comunicación y el seguimiento de las actividades del proyecto.
+	\item[Acceso:] Las acciones disponibles dentro del canal dependen de la participación y los permisos del usuario.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU19 Mi agenda}
+\hypertarget{IU19}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite a los alumnos, profesores y directores externos consultar las reuniones relacionadas con los trabajos terminales en los que participan.
+	\item[Actores:] Alumno, Profesor y Director externo.
+	\item[Diseño:] Permite acceder al canal correspondiente.
+	\item[Acceso:] Esta interfaz no aparece en el menú de navegación del personal CATT.
+\end{description}
+\end{samepage}

@@ -1,0 +1,49 @@
+%!TEX root = ../proyecto.tex
+
+%-------------------------------------- COMIENZA CU10
+\UCsaltotrue
+\begin{UseCase}{CU10}{Asignar jefe de academia}{%
+	Cuando se requiera modificar o asignar el profesor designado como jefe de academia, el personal de la CATT selecciona una de las academias registradas y asigna a alguno de los profesores en el sistema. Una vez asignado como jefe de academia, la cuenta de profesor tendrá acceso a las operaciones de dicha academia.
+}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{José Alfonso Vergara Gamboa}
+	\UCitem{Supervisa}{Ana Bauq}
+	\UCitem{Actor}{\hyperlink{APersonalDeLaCATT}{Personal de la CATT}}
+	\UCitem{Propósito}{Permitir al usuario correspondiente el acceso a las funciones de una academia.}
+	\UCitem{Entradas}{Cuenta de profesor a asignar.}
+	\UCitem{Origen}{Es elegida de una lista de profesores en el sistema.}
+	\UCitem{Salidas}{\begin{Titemize}
+		\Titem Mensaje de confirmación cuando la asignación sea exitosa.
+		\Titem Notificación push a profesor designado.
+		\Titem Mensaje de error cuando el profesor ya sea jefe de otra academia.
+	\end{Titemize}}
+	\UCitem{Destino}{Se actualiza el registro de jefe de academia de la academia correspondiente.}
+	\UCitem{Precondiciones}{El personal de la CATT debe haber iniciado sesión previamente.}
+	\UCitem{Postcondiciones}{\begin{Titemize}
+		\Titem El profesor queda registrado como jefe de la academia seleccionada.
+		\Titem La cuenta del profesor tendrá acceso a las operaciones de dicha academia.
+	\end{Titemize}}
+	\UCitem{Errores}{\begin{Titemize}
+		\Titem \textbf{\hypertarget{CU10.E1}{E1}}: Si el profesor ya tiene un registro como jefe de otra de las academias registradas, el sistema detiene el registro de ese profesor como jefe de academia, y se le informa la academia con la que entra en conflicto.
+	\end{Titemize}}
+	\UCitem{Tipo}{Caso de uso primario.}
+	\UCitem{Observaciones}{Si un profesor no es miembro de una academia al momento de ser asignado como jefe de academia, inmediatamente al momento de su correcta asignación como jefe de academia el sistema lo registra como miembro de dicha academia.}
+\end{UseCase}
+
+\begin{UCtrayectoria}
+	\UCpaso[\UCactor] Accede a la pantalla de academias del sistema.
+	\UCpaso[\UCsist] Muestra un listado de las academias registradas.
+	\UCpaso[\UCactor] Da clic con el mouse en una de las academias.
+	\UCpaso[\UCsist] Muestra la pantalla de información de academia.
+	\UCpaso[\UCactor] Da clic en el botón ``asignar jefe de academia''.
+	\UCpaso[\UCsist] Muestra una pantalla de selección y búsqueda de profesores.
+	\UCpaso[\UCactor] Ingresa con el teclado el nombre del profesor a asignar.
+	\UCpaso[\UCsist] Muestra una lista de los profesores que corresponden a la búsqueda.
+	\UCpaso[\UCactor] Selecciona uno de los profesores en la lista.
+	\UCpaso[\UCsist] Muestra una marca en el profesor seleccionado, e impide la selección de algún otro profesor.
+	\UCpaso[\UCactor] Da clic con el mouse en ``Asignar''.
+	\UCpaso[\UCsist] Verifica que el profesor no sea jefe de otra academia. \ErrorRef{CU10}{E1}{El profesor ya es jefe de otra academia}
+	\UCpaso[\UCsist] Actualiza el registro de jefe de academia para la academia correspondiente.
+	\UCpaso[\UCsist] Envía una notificación push al profesor asignado como jefe de academia.
+\end{UCtrayectoria}
+%-------------------------------------- TERMINA CU10

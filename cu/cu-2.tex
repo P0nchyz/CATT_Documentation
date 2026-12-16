@@ -1,220 +1,59 @@
 %!TEX root = ../proyecto.tex
 
-% Plantilla para caso de uso sencillo con ejemplos de comandos e intrucciones.
-%-------------------------------------- COMIENZA descripción del caso de uso.
-
-%\begin{UseCase}[archivo de imágen]{UCX}{Nombre del Caso de uso}{
-%--------------------------------------
-\begin{UseCase}{CU2}{CREAR TERAPISTA}{
-	% La descripción debe describir el evento de inicio del caso de uso, Breve descripción de la trayectoria y estado final del caso de uso.
-	Cuando un persona quiera crear una cuenta cómo terapista para dar consultas a pacientes dentro del sitio, dá de alta su cuenta insertando los datos que se le piden en el formulario de crear terapista, tras llenar de manera correctar el formulario, el sistema crea su cuenta y podra acceder a las funciones de la página.
+%-------------------------------------- COMIENZA CU2
+\begin{UseCase}{CU2}{Crear cuenta de profesor}{%
+	El sistema permitirá a los profesores crear una cuenta en el sistema. Con base en su correo institucional se sabrá si la cuenta será de profesor o de alumno; si la cuenta es de profesor se pedirá el número de trabajador, datos personales y a qué academia pertenece.
 }
-	\UCitem{Versión}{\color{Gray}
-		0.1	% Ponga un número de versión, 
-	}\UCitem{Autor}{\color{Gray}
-		Pedro Daniel Ugalde Derbez. % Analista responsable de especificar el CU
-	}\UCitem{Supervisa}{\color{Gray}
-		Vicente. % Analista responsable de verificar que está correcto.
-	% TODO: Dar de alta al actor Usuario
-	}\UCitem{Actor}{
-		\hyperlink{ATerapista}{Terapista} % No olvide dar de alta el actor.
-	}\UCitem{Propósito}{\begin{Titemize}%Indique los fines, objetivos, propósitos o valores agregados del Caso de uso.
-		\Titem Que los Terapistas puedan tener su perfil.
-		\Titem Que los Terapistas puedan usar el perfil para dar consultas a Pacientes.
-	\end{Titemize}
-	}\UCitem{Entradas}{\begin{Titemize}
-		% TODO: Dar de alta las entidades que se listan.
-		\Titem \hyperlink{TerapistaT.nombre }{Nombre del terapista}. % El identificador no acepta acentos, espacios ni eñes.
-		 
-		\Titem \hyperlink{TerapistaT.primerApellido}{Primer apellido del terapista}. % Liste todos los datos de entrada
-		
-		\Titem \hyperlink{TerapistaT.segundoApellido}{Segundo apellido del terapista}. % Liste todos los datos de entrada
-		
-		\Titem \hyperlink{TerapistaT.genero}{Genero del terapista}. % Liste todos los datos de entrada
-		
-		\Titem \hyperlink{TerapistaT.rfc}{RFC del terapista}. % Liste todos los datos de entrada
-		
-		\Titem \hyperlink{TerapistaT.experiencia}{años de experiencia del terapista}. % Liste todos los datos de entrada				
-		
-		\Titem \hyperlink{TerapistaT.nacimiento}{Fecha de Nacimiento del terapista}. % Liste todos los datos de entrada
-		\Titem \hyperlink{Telefono.numero}{telefono del terapeuta}. % Liste todos los datos de entrada
-
-		\Titem \hyperlink{TerapistaT.correo}{Correo del terapista} con el cual accedera a su cuenta. % Liste todos los datos de entradas
-		
-		\Titem \hyperlink{TerapistaT.password}{Contraseña del terapista} La cual debera ingresar dos veces. % Liste todos los datos de entrada
-		
-		\Titem \hyperlink{TerapistaT.password}{Confirmar Contraseña del Terapista} La cual debera ingresar dos veces.
-		
-		\Titem \hyperlink{CodigoPostal.id}{Codigo postal del consultorio del terapista}.
-
-		\Titem \hyperlink{Delegacion.nombre}{Delegacion del consultorio del terapista}.	
-		
-		\Titem \hyperlink{Colonia.nombre} {Colonia del consultorio del Terapista}.
-		
-		\Titem \hyperlink{Municipio.nombre} {Municipio del consultorio del terapista}.
-		
-		\Titem \hyperlink{Consultorio.nombre}{nombre del consultorio del terapista}.
-				
-		\Titem \hyperlink{Consultorio.calle}{Calle del consultorio del terapista}.
-		
-		\Titem \hyperlink{Consultorio.exterior}{Numero exterior de la calle del consultorio del terapista}.	
-		\Titem \hyperlink{Certificacion.nombre}{nombre de la certificación del terapista}.	
-		\Titem \hyperlink{Certificacion.descripcion}{descripcion de la certificación del terapista}.		
-		\Titem \hyperlink{Certificacion.fecha}{fecha de adquicisión de la certificación del terapista}.		
-		\Titem \hyperlink{Certificacion.documento}{docuemnto en formato pdf de la certificación del terapista}.
-		\Titem \hyperlink{Clasificacion.nombre}{nombre de la clasificacion de la certificación del terapista}.			
-		\end{Titemize}
-	}\UCitem{Origen}{\begin{Titemize}
-		\Titem Se introducen desde el teclado. % Indique por que medio se introducen los datos, 
-		\Titem Seleccionando con el mouse.   
-		\Titem Selecciona la ubicacion del usuario desde un mapa de google maps.         % Si es ḿas de uno indique que datos corresponden en cada medio de entrada.
-	\end{Titemize}
-	}\UCitem{Salidas}{\begin{Titemize}
-		% TODO: Dar de alta las entidades que se listan.
-		\Titem Alert con Mensaje de exito
-		\Titem Campo para agregar número de teléfono extra
-		\Titem Campo para agregar certificación
-		\Titem Ubicación de un consultorio en mapa de google maps
-		\Titem Campo para agregar consultorio
-		\Titem continua en otro caso de uso
-	\end{Titemize}
-	}\UCitem{Destino}{\begin{Titemize}
-		\Titem Se muestra en la pantalla \IUref{IU11}{Pagina principal Terapista}. % Indique por que medio se muestran los datos, 
-
-	\end{Titemize}
-	}\UCitem{Precondiciones}{\begin{Titemize}
-		% Incluya Precondiciones lógicas, de negocio e incluso las que debe atender el usuario. 
-		% Muchas precondiciones provienen de reglas de negocios, otras estarán asociadas a manejo de errores
-		% Otras están relacionadas con casos de uso que deben ejecutarse previamente, como registrar un producto.
-		\Titem El terapista debe contar con una cuenta no registrada.
-	\end{Titemize}
-	}\UCitem{Postcondiciones}{\begin{Titemize}
-		% Indique todas las postcondiciones
-		% por ejemplo, Cambios en el sistema
-		% Cambios en la BD una vez terminado el CU
-		% Efectos colaterales
-		% Condiciones de término.
-		\Titem Creacion del terapista en la tabla \hyperlink{Terapista}{Terapista}.
-		\Titem Registro de los consultorios del terapista en la tabla de \hyperlink{Consultorio}{Consultorio}.
-		\Titem Registro de las certificaciones del terapista en la tabla de \hyperlink{Certificacion}{Certificacion}.
-		\Titem Dar acceso a la página de consultas.
-		\Titem Inicio de Sesión. 
-	\end{Titemize}
-	}\UCitem{Errores}{\begin{Titemize}
-		% Escriba todos los errores que puedan ocurrir en el sistema, para cada error recuerde:
-		% Punerle un identificador
-		% Describir la condición o escenario que detona el error
-		% Describa la forma en que debe reaccionar el sitema: si la reaccion corresponde a varios pasos use mejor una trayectoria alternativa.
-		% Relacione el error con la trayectoria principal.
-		\Titem {\bf \hypertarget{CU2.E1}{E1}}: Si el Terapista deja uno de los campos obligatorios en blanco, el sistema regresa mensaje pidiendo llenar todos los campos y señala los campos obligatorios que no se llenaron \ref{CU2introduceDatos}
-		\Titem {\bf \hypertarget{CU2.E2}{E2}}: Si en el campo de confirmar contraseña el paciente introduce una contraseña distinta de la que agrego escribio en el campo de contraseña, el sistema regresa un mensaje pidiendo que las dos contraseñas introducidas sean iguales y señala el campo que se debe modificar \ref{CU2introduceDatos}. 
-		\Titem {\bf \hypertarget{CU2.E3}{E3}}:Si el terapista introduce un correo que no lleva el formato correo@correo.com, el manda un mensaje pidiendo introducir un correo valido con el formato correo@correo.com.\ref{CU2introduceDatos}
-		\Titem {\bf \hypertarget{CU2.E4}{E4}}:Cuando el terapista presione el boton de crear cuenta y halla introducido un correo que ya tiene una cuenta vinculada,el sistema Regresa el mensaje pidiendo al terapista introducir un correo que no tenga una cuenta asociada.\ref{CU2introduceDatos}
-		\Titem {\bf \hypertarget{CU2.E5}{E5}}:Cuando el terapista ingrese una fecha de nacimiento que no se posible (mas de 100 años), el sistema regresa un mensaje de error pidiendo al usuario que ingrese una fecha de nacimiento valida e indica el campo que se debe modificar.\ref{CU2introduceDatos}
-		\Titem {\bf \hypertarget{CU2.E6}{E6}}:Cuando el terapista ingrese un numero telefonico que no tenga 10 digitos, el sistema muestra al usuario un mensaje de error pidiendo ingresar un número telefonico válido.\ref{CU2introduceDatos}
-		\Titem {\bf \hypertarget{CU2.E7}{E7}}:Cuando el terapista ingrese un codigo postal que no tenga 5 digitos o que no exista en el sistema, el sistema no le va a permitir crear su cuenta y le va a pedir que ingrese un codigo postal valido.
-		%\Titem {\bf \hypertarget{CU2.E8}{E8}}:Cuando el terapista ingrese una cedula profesional no valida, manda un mensaje de erro pidiendo al usuario que introduzca uan cedula profesional válida y señalando el campo que se debe modificar.\ref{cu2.introduceDatosDomicilio}
-		
-	\end{Titemize}
-	}\UCitem{Tipo}{
-		% Especifique el tipo de caso de us, puede ser: "Caso de uso primario" o 
-		% "Viene de \\hyperref{CUY}{CUY nombre del CU}" cuando se desprende desde otro caso de uso mediante un extends.
-		Caso de uso primario
-	}\UCitem{Observaciones}{
-		% Indique las observaciones al caso de uso, las cuales pueden ser:
-		% - Ninguna
-		% - Dudas sobre el procedimiento o la especificación.
-		% - Issues detectados
-		% - Suposiciones realizadas.
-		% - Cualquier otra especificacion que considere pertinente que no pudo colocarse en los demás atributos del Caso de uso
-		% - Aclaraciones.
-		% - Notas para el usuario o desarrollador.
-		% - Pendientes (TODO's) en caso de no usar los comentarios.
-	El terapista debe tener al menos una certificacion
-	El terapista deber tener al menos un consultorio para hacer citas
-	}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{Alan Jose Chavez Estrada}
+	\UCitem{Supervisa}{Anayeli Bautista Quijano}
+	\UCitem{Actor}{\hyperlink{profesor}{Profesor}}
+	\UCitem{Propósito}{\begin{Titemize}
+		\Titem Registrar las cuentas de profesores.
+		\Titem Mantener identificados a los usuarios del sistema.
+		\Titem Permitir que los permisos de acceso se administren de acuerdo con el rol asignado.
+	\end{Titemize}}
+	\UCitem{Entradas}{\begin{Titemize}
+		\Titem Número de personal con el cual accederá al sistema.
+		\Titem Correo de personal (Institucional).
+		\Titem Contraseña del personal.
+		\Titem Nombre personal.
+		\Titem Primer apellido personal.
+		\Titem Segundo apellido personal.
+		\Titem Teléfono personal.
+		\Titem CURP del personal.
+		\Titem RFC del personal.
+	\end{Titemize}}
+	\UCitem{Origen}{Se introduce desde el teclado.}
+	\UCitem{Salidas}{\begin{Titemize}
+		\Titem Mensaje de confirmación cuando el registro sea exitoso.
+		\Titem Mensaje de error cuando existan datos inválidos o duplicados.
+	\end{Titemize}}
+	\UCitem{Destino}{Se muestra en pantalla.}
+	\UCitem{Precondiciones}{\begin{Titemize}
+		\Titem El actor debe tener autorización para crear una cuenta.
+		\Titem El sistema debe estar disponible.
+		\Titem No debe existir una cuenta con el número de personal o el correo electrónico que deban ser únicos.
+	\end{Titemize}}
+	\UCitem{Postcondiciones}{\begin{Titemize}
+		\Titem La información del personal queda registrada en el sistema.
+		\Titem La cuenta queda en el estado definido por los requisitos del sistema.
+		\Titem El acceso a las funciones protegidas depende del rol y de las autorizaciones asignadas.
+	\end{Titemize}}
+	\UCitem{Errores}{\begin{Titemize}
+		\Titem \textbf{\hypertarget{CU2.E1}{E1}}: Si el personal deja uno de los campos obligatorios en blanco, o el dato proporcionado no corresponde al tipo, formato o longitud especificada, el sistema detiene al personal de crear su cuenta y le pide que llene o corrija los datos correspondientes.
+		\Titem \textbf{\hypertarget{CU2.E2}{E2}}: Cuando el personal presione crear cuenta y haya introducido su número de personal que ya tiene una cuenta vinculada, el sistema detiene al personal de crear su cuenta y le informa que no puede registrarse utilizando dicho número, ya que está registrado.
+	\end{Titemize}}
+	\UCitem{Tipo}{Caso de uso primario.}
+	\UCitem{Observaciones}{No se contempla el uso del sistema para personal no autorizado.}
 \end{UseCase}
 
-%--------------------------------------
 \begin{UCtrayectoria}
-	% Cada paso debe inicair con un Verbo en infinitivo, siempre especificando el objetivo del paso mas la accion en concreto.
-	% \UCpaso[\UCactor] se refiere al actor y \UCpaso se refiere al sistema.
-	% A continuación viene ejemplos de pasos:
-	% En el siguiente paso: "Ingresa al sistema" es el objetivo del paso y "escribiendo la URL de la aplicación" es la acción en concreto.
-
-	% En el siguiente paso: "Ingresa al sistema" es el objetivo del paso y "escribiendo la URL de la aplicación" es la acción en concreto.
-
-		\UCpaso [\UCactor] Ingresa al sistema escribiendo la URL de la aplicación.
-		\UCpaso [\UCsist] El sistema inicia la página de inicio.
-		\UCpaso [\UCactor] Ingresa a la pantalla de crear terapista \IUref{IU10}{Crear Cuenta} presionando el boton de crear terapista.
-		\UCpaso [\UCsist] El sistema lleva al usuario a la pantalla con el formulario de crear terapista.
-		% En el siguinte paso se referencia una Interfaz:
-		\UCpaso [\UCactor] \label{CU2introduceDatos}El terapista llena los campos de informacion personal del formulario de acuerdo a lo que pide la tabla de \hyperlink{Terapista}{Terapista}. \Trayref{CU2}{A}
-		
-		
-		\UCpaso [\UCactor] \label{CU2introduceDatosConsultorio}El terapista llena los campos del Consultorio que esta inscribiendo dentro del formulario de acuerdo a lo que pide la tabla de \hyperlink{Consultorio}{Consultorio}. \Trayref{CU2}{B}
-		
-		
-		\UCpaso [\UCactor] \label{CU2introduceDatosCertificación}El terapista llena los campos de la certificación que esta inscribiendo dentro del formulario de acuerdo a lo que pide la tabla de \hyperlink{Certificacion}{Certificacion}. \Trayref{CU2}{C}
-			
-		
-		\UCpaso [\UCsist] ubica en el mapa la direccion del consultorio del Terapista 
-		
-		\UCpaso [\UCactor]El paciente presiona el boton de crear cuenta \label{CU2CrearCuenta}.
-		% En el siguiente paso está etiquetado para ser referenciado por un error o trayectoria alternativa:
-		\UCpaso [\UCsist] Verifica que todos los campos obligatorios esten llenos \ErrorRef{CU2}{E2}{Llenar campos vacíos}
-		\UCpaso [\UCsist] Verifica que la confirmacion de contraseña sea igual a la contraseña \ErrorRef{CU2}{E2}{Campos de confirmar contraseña y contraseña no son iguales}
-		\UCpaso [\UCsist] Verifica el correo sea valido \ErrorRef{CU2}{E3}{Correo no valido}
-		\UCpaso [\UCsist] que el terapista haya introducido una fecha de nacimiento valida  \ErrorRef{CU2}{E4}{fecha de nacimiento invalida}
-		\UCpaso [\UCsist] que el terapista haya introducido un codigo postal valido  \ErrorRef{CU2}{E5}{codigo postal invalido}
-		\UCpaso [\UCsist] que el terapista haya introducido un telefono valido \ErrorRef{CU2}{E6}{telefono invalido}
-		% En el siguiente paso se usa el comando \IUbutton 
-		\UCpaso [\UCsist] Manda mensaje de cuenta creada con exito y manda al usuario a la pantalla de \IUref{IU3}{Inicio Terapista}
-		\UCpaso [\UCsist] Registra los datos personales del terapista en la tabla \hyperlink{Terapista}{Terapista}.
-		\UCpaso [\UCsist] Registra los datos de los consultorios que haya registrado el terapista dentro de la tabla \hyperlink{Consultorio}{Consultorio}.
-		\UCpaso [\UCsist] Registra los datos de las certificaciones que haya registrado el terapista dentro de la tabla \hyperlink{Certificacion}{Certificación}.
-		\UCpaso [\UCsist] concede al terapista su sesion y lo manda al su página de inicio		
-		% En el siguiente paso se referencía un error.
-	
+	\UCpaso[\UCactor] Accede a la interfaz del sistema para realizar el registro de su cuenta.
+	\UCpaso[\UCactor] Introduce desde el teclado las entradas requeridas: número de personal, correo institucional, contraseña, nombre, primer apellido, segundo apellido, teléfono, CURP y RFC.
+	\UCpaso[\UCactor] Confirma la acción para crear la cuenta.
+	\UCpaso[\UCsist] Valida que todas las precondiciones se cumplan (autorización, disponibilidad y que el número de personal o correo no existan previamente).
+	\UCpaso[\UCsist] Registra la información del personal y establece el estado de la cuenta según los requisitos y permisos correspondientes.
+	\UCpaso[\UCsist] Muestra en pantalla un mensaje de confirmación indicando que el registro ha sido exitoso.
 \end{UCtrayectoria}
-
-
-%--------------------------------------
-% Las trayectorias alternativas se identifican con Letras: A, B, C, etc.
-\begin{UCtrayectoriaA}{CU2}{A}{El terapista decide agregar un número de telefono adicional}
-
-	\UCpaso [\UCactor]El terapista selecciona el boton "+" a lado del campo de telefono para agregar un teléfono de trabajo extra.  
-	\UCpaso [\UCsist]El sistema crea un nuevo campo donde el usuario pueda escribir el nuevo número de trabajo.
-	\UCpaso [\UCactor]El Terapista llena el campo de telefono 
-	% Se puede desprender otra trayectria alternativa si es necesario.
-	% Finalice la trayectoria indicando si la ejecución se integra a la trayectoria anterior o si termina la ejecución del CU.
-	% Verifique que la redacción de la trayectoria deje en claro si el objetivo del CU se alcanzó o no.
-	\UCpaso[] El Caso de Uso continúa en el paso  \ref{CU2introduceDatosConsultorio}.
-\end{UCtrayectoriaA}
-
-%--------------------------------------
-% Puntos de extensión
-\begin{UCtrayectoriaA}{CU2}{B}{El terapista decide agregar un domicilio adicional}
-	
-	\UCpaso [\UCactor]El terapista selecciona el boton "+" a lado de la sección de consultorio para agregar un consultorio de trabajo extra.  
-	\UCpaso [\UCsist]El sistema crea una nueva area con los campos necesarios para registrar un nuevo consultorio.
-	\UCpaso [\UCactor]El Terapista llena los campos del consultorio. 
-	% Se puede desprender otra trayectria alternativa si es necesario.
-	% Finalice la trayectoria indicando si la ejecución se integra a la trayectoria anterior o si termina la ejecución del CU.
-	% Verifique que la redacción de la trayectoria deje en claro si el objetivo del CU se alcanzó o no.
-	\UCpaso[] El Caso de Uso continúa en el paso  \ref{CU2introduceDatosCertificación}.
-\end{UCtrayectoriaA}
-%--------------------------------------
-% Puntos de extensión
-\begin{UCtrayectoriaA}{CU2}{C}{El terapista decide agregar una certificación adicional}
-	
-	\UCpaso [\UCactor]El terapista selecciona el boton "+" a lado de la sección de certificación para agregar una certificación extra a su perfil.  
-	\UCpaso [\UCsist]El sistema crea una nueva area con los campos necesarios para registrar una nueva certificación.
-	\UCpaso [\UCactor]El Terapista llena los campos de la certificación. 
-	% Se puede desprender otra trayectria alternativa si es necesario.
-	% Finalice la trayectoria indicando si la ejecución se integra a la trayectoria anterior o si termina la ejecución del CU.
-	% Verifique que la redacción de la trayectoria deje en claro si el objetivo del CU se alcanzó o no.
-	\UCpaso[] El Caso de Uso continúa en el paso  \ref{CU2CrearCuenta}.
-\end{UCtrayectoriaA}
-		
-%-------------------------------------- TERMINA descripción del caso de uso.
+%-------------------------------------- TERMINA CU2

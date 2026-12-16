@@ -1,0 +1,44 @@
+%!TEX root = ../proyecto.tex
+
+%-------------------------------------- COMIENZA CU9
+\begin{UseCase}{CU9}{Registrar academias}{%
+	El sistema requiere tener academias identificadas con su ámbito académico, para poder incluir profesores y repartir protocolos según su academia correspondiente.
+}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{Alan Gael Jiménez Rodríguez}
+	\UCitem{Supervisa}{Alan Jose Chavez Estrada}
+	\UCitem{Actor}{\hyperlink{APersonalDeLaCATT}{Personal de la CATT}}
+	\UCitem{Propósito}{\begin{Titemize}
+		\Titem Crear un espacio en el sistema para cada academia.
+		\Titem Informar al sistema que existe un apartado para los miembros de cada academia.
+		\Titem Permitir que los profesores utilicen el espacio para discutir temas relacionados con la repartición de los protocolos.
+		\Titem Tener un espacio para la repartición de protocolos.
+	\end{Titemize}}
+	\UCitem{Entradas}{Nombre de la academia.}
+	\UCitem{Origen}{\begin{Titemize}
+		\Titem Se introduce desde el teclado.
+		\Titem Seleccionando con el mouse.
+	\end{Titemize}}
+	\UCitem{Salidas}{Alerta con mensaje de éxito.}
+	\UCitem{Destino}{Se muestra en la pantalla ICU9.}
+	\UCitem{Precondiciones}{No debe haber una academia registrada con el mismo nombre.}
+	\UCitem{Postcondiciones}{\begin{Titemize}
+		\Titem Se crea la academia en la tabla de academia.
+		\Titem Después de crear la academia, se podrán incluir en ella a sus integrantes.
+	\end{Titemize}}
+	\UCitem{Errores}{\begin{Titemize}
+		\Titem \textbf{\hypertarget{CU9.E1}{E1}}: Si el personal de la CATT deja el campo en blanco, o el dato proporcionado no corresponde al tipo, formato o longitud especificada, el sistema detiene la creación de la academia y solicita llenar o corregir los datos correspondientes.
+		\Titem \textbf{\hypertarget{CU9.E2}{E2}}: Cuando el personal de la CATT intenta registrar una academia cuyo nombre ya existe, el sistema detiene la operación e informa que dicho nombre ya se encuentra registrado.
+	\end{Titemize}}
+	\UCitem{Tipo}{Caso de uso primario.}
+	\UCitem{Observaciones}{La academia debe ser real o existente en el plan de estudios.}
+\end{UseCase}
+
+\begin{UCtrayectoria}
+	\UCpaso[\UCactor] Accede al apartado de registrar academias.
+	\UCpaso[\UCactor] Ingresa el nombre correspondiente de la academia que va a crear.
+	\UCpaso[\UCsist] Valida en la base de datos que la información esté completa, cumpla con los formatos establecidos y que no existan datos duplicados.
+	\UCpaso[\UCsist] Registra la nueva academia.
+	\UCpaso[\UCsist] Muestra un mensaje de confirmación de registro de academia exitoso.
+\end{UCtrayectoria}
+%-------------------------------------- TERMINA CU9

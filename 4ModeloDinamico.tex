@@ -20,6 +20,44 @@ A continuación se detallan los casos de uso.
 
 %\input{cu/cu-template-corto}
 %\input{cu/cu-template-largo}
+
+% Ajustes de distribución de las tablas y trayectorias, válidos solo en este apartado.
+\begingroup
+\newif\ifUCprimerItem
+\newif\ifUCsalto % Indica que la trayectoria debe iniciar en la página siguiente.
+\def\endUseCase{\end{longtable}\ifUCsalto\newpage\global\UCsaltofalse\fi\subsection{Trayectorias del Caso de Uso}}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.2}
+\renewcommand{\UCitem}[2]{\textbf{#1:} & \raggedright\arraybackslash\leavevmode #2 \\ \hline}
+\newcommand{\UCsangria}{\hangindent=1.1em\hangafter=1\relax}
+\renewenvironment{Titemize}{\UCprimerItemtrue\ignorespaces}{\aftergroup\UCsangria}
+\renewcommand{\Titem}[1][\textbullet]{%
+	\ifUCprimerItem\UCprimerItemfalse\else\par\fi
+	\UCsangria\noindent\makebox[1.1em][l]{\color{colorPrincipal}#1}\ignorespaces}
+\renewcommand{\UCpaso}[1][\UCsist]{\item #1\hspace{.4em}\ignorespaces}
+\renewcommand{\UCactor}{\makebox[18pt][c]{\includegraphics[height=11pt]{cdt/images/actor}}}
+\renewcommand{\UCsist}{\makebox[18pt][c]{\includegraphics[height=11pt]{cdt/images/usecase}}}
+
 \input{cu/cu-1}
+\input{cu/cu-2}
+\input{cu/cu-3}
+\input{cu/cu-4}
+\input{cu/cu-5}
+\input{cu/cu-6}
+\input{cu/cu-7}
+\input{cu/cu-8}
+\input{cu/cu-9}
+\input{cu/cu-10}
+\input{cu/cu-11}
+\input{cu/cu-13}
+\input{cu/cu-14}
+\input{cu/cu-15}
+\input{cu/cu-16}
+\input{cu/cu-17}
+\input{cu/cu-18}
+\input{cu/cu-19}
+\input{cu/cu-20}
+
+\endgroup
 
 

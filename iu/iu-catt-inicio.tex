@@ -1,0 +1,29 @@
+% !TeX root = ../proyecto.tex
+% Los bloques samepage y filbreak evitan que una descripción se divida entre páginas.
+%--------------------------------------
+\filbreak
+\subsection{Interfaces del módulo de inicio}
+
+%--------------------------------------
+\begin{samepage}
+\subsubsection{IU5 Inicio}
+\hypertarget{IU5}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Es la interfaz principal que se presenta después de iniciar sesión.
+	\item[Actores:] Alumno, Profesor, Director externo y Personal CATT.
+	\item[Diseño:] Muestra información de bienvenida, el periodo escolar vigente y accesos a diferentes funcionalidades.
+	\item[Acceso:] Las opciones del menú se adaptan al rol del usuario autenticado.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU6 Avisos}
+\hypertarget{IU6}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite consultar los comunicados publicados por el personal CATT, así como acceder al contenido detallado de cada aviso.
+	\item[Actores:] Alumno, Profesor, Director externo y Personal CATT.
+	\item[Acceso:] Esta interfaz está disponible para todos los usuarios; sin embargo, únicamente el personal CATT cuenta con una sección administrativa para gestionar las publicaciones (véase \IUref{IU31}{Administrar avisos}).
+\end{description}
+\end{samepage}

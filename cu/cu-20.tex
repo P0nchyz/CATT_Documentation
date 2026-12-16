@@ -1,0 +1,55 @@
+%!TEX root = ../proyecto.tex
+
+%-------------------------------------- COMIENZA CU20
+\begin{UseCase}{CU20}{Revisar protocolo}{%
+	Cuando el personal de la CATT requiera revisar los protocolos enviados por los alumnos, debe poder visualizar una lista con los protocolos que han sido recibidos. Debe poder acceder a la información proporcionada en cada uno de ellos y debe tener la capacidad de marcarlo como revisado para el siguiente proceso, o negarlo con una razón y regresarlo al estudiante.
+}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{José Alfonso Vergara Gamboa}
+	\UCitem{Supervisa}{Ana Bauq}
+	\UCitem{Actor}{\hyperlink{APersonalDeLaCATT}{Personal de la CATT}}
+	\UCitem{Propósito}{Permitir al personal de la CATT cumplir con el proceso de revisión.}
+	\UCitem{Entradas}{Protocolo enviado por alumno.}
+	\UCitem{Origen}{Es elegido de una lista de protocolos recibidos en el sistema.}
+	\UCitem{Salidas}{\begin{Titemize}
+		\Titem Lista de protocolos recibidos e información de cada uno.
+		\Titem Mensaje de confirmación cuando la decisión sea registrada.
+		\Titem Notificación a los participantes del protocolo con la decisión.
+		\Titem Mensaje de error cuando no se indique la razón del rechazo.
+	\end{Titemize}}
+	\UCitem{Destino}{Pantalla con el listado de protocolos recibidos.}
+	\UCitem{Precondiciones}{El personal de la CATT debe haber iniciado sesión previamente.}
+	\UCitem{Postcondiciones}{\begin{Titemize}
+		\Titem Si el protocolo es aceptado, queda marcado como revisado y continúa al siguiente proceso.
+		\Titem Si el protocolo es negado, la razón queda registrada y el protocolo regresa al estudiante para su corrección.
+	\end{Titemize}}
+	\UCitem{Errores}{\begin{Titemize}
+		\Titem \textbf{\hypertarget{CU20.E1}{E1}}: Si el personal de la CATT niega el protocolo sin indicar la razón, el sistema detiene la operación y solicita capturarla.
+	\end{Titemize}}
+	\UCitem{Tipo}{Caso de uso primario.}
+	\UCitem{Observaciones}{\begin{Titemize}
+		\Titem El sistema no contempla la verificación de los datos proporcionados por el alumno con ningún sistema interno de la institución.
+		\Titem En el sistema desarrollado, aceptar el protocolo corresponde a aprobar su formato. Para ello se asigna un número de protocolo que no esté en uso y no debe haber directores externos pendientes de aprobación.
+	\end{Titemize}}
+\end{UseCase}
+
+\begin{UCtrayectoria}
+	\UCpaso[\UCactor] Accede a la sección de protocolos del sistema.
+	\UCpaso[\UCsist] Muestra la lista de los protocolos recibidos.
+	\UCpaso[\UCactor] Selecciona el protocolo que desea revisar.
+	\UCpaso[\UCsist] Muestra la información proporcionada en el protocolo.
+	\UCpaso[\UCactor] Revisa la información del protocolo.
+	\UCpaso[\UCactor] Marca el protocolo como revisado. \Trayref{CU20}{A}
+	\UCpaso[\UCsist] Registra la decisión y actualiza el estado del protocolo para el siguiente proceso.
+	\UCpaso[\UCsist] Envía una notificación con la decisión a los participantes del protocolo.
+	\UCpaso[\UCsist] Muestra un mensaje de confirmación.
+\end{UCtrayectoria}
+
+\begin{UCtrayectoriaA}{CU20}{A}{El personal de la CATT niega el protocolo.}
+	\UCpaso[\UCactor] Selecciona la opción para rechazar el protocolo e indica la razón.
+	\UCpaso[\UCsist] Verifica que se haya indicado la razón del rechazo. \ErrorRef{CU20}{E1}{Razón del rechazo no indicada}
+	\UCpaso[\UCsist] Registra la razón y regresa el protocolo al estudiante.
+	\UCpaso[\UCsist] Envía una notificación con la decisión y su razón a los participantes del protocolo.
+	\UCpaso[\UCsist] Muestra un mensaje de confirmación.
+\end{UCtrayectoriaA}
+%-------------------------------------- TERMINA CU20

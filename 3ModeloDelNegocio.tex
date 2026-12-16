@@ -4,7 +4,7 @@
 \chapter{Modelo del Negocio}	
 \label{cap:reqSist}
 
-\cdtInstrucciones{El sistema CATT está diseñado para ser utilizado por cuatro tipos de actores, cada uno con funciones y permisos específicos de acuerdo con su participación en el proceso de Trabajos Terminales..}
+El sistema CATT está diseñado para ser utilizado por cuatro tipos de actores, cada uno con funciones y permisos específicos de acuerdo con su participación en el proceso de Trabajos Terminales.
 
 %----------------------------------------------------------
 \section{Actores del sistema}
@@ -171,24 +171,34 @@
 		% ==========================================
 		
 		\item[\hypertarget{tIPN}{IPN:}]
-		Instituto Politécnico Nacional.
+		Instituto Politécnico Nacional, institución de la que forma
+		parte la \hyperlink{tESCOM}{ESCOM}.
 		
 		\item[\hypertarget{tESCOM}{ESCOM:}]
 		Escuela Superior de Cómputo del \hyperlink{tIPN}{IPN}.
 		
 		\item[\hypertarget{tCATT}{CATT:}]
-		Comisión Académica de Trabajos Terminales.
-		Cuerpo colegiado encargado de planificar y coordinar
-		las actividades relacionadas con los
-		\hyperlink{tTT}{Trabajos Terminales} de la
-		\hyperlink{tESCOM}{ESCOM}.
+		Comisión Académica de Trabajos Terminales. Cuerpo colegiado de
+		la \hyperlink{tESCOM}{ESCOM} encargado de planear las
+		actividades relacionadas con los \hyperlink{tTT}{Trabajos
+		Terminales}, asignar a los \hyperlink{tSinodal}{sinodales},
+		dictaminar las solicitudes de cambios en los protocolos y
+		aplicar el \hyperlink{tCalendarioCATT}{Calendario de
+		Actividades}.
+		
+		\item[\hypertarget{tDocumentoRector}{Documento Rector:}]
+		Documento Rector de Operación y Evaluación para los Trabajos
+		Terminales en la Escuela Superior de Cómputo. Norma la
+		operación y evaluación de las Unidades de Aprendizaje
+		\hyperlink{tTTI}{TT-I} y \hyperlink{tTTII}{TT-II}.
 		
 		\item[\hypertarget{tISC}{ISC:}]
-		Programa académico de Ingeniería en Sistemas
-		Computacionales.
+		Programa académico de Ingeniería en Sistemas Computacionales de
+		la \hyperlink{tESCOM}{ESCOM}.
 		
 		\item[\hypertarget{tUA}{UA:}]
-		Unidad de Aprendizaje.
+		Unidad de Aprendizaje del plan de estudios de un
+		programa académico.
 		
 		\item[\hypertarget{tPeriodoEscolar}{Periodo escolar:}]
 		Semestre escolar que comprende el equivalente a
@@ -206,19 +216,22 @@
 		adquiridas durante su formación académica.
 		
 		\item[\hypertarget{tTTI}{TT-I:}]
-		({\em es una \hyperlink{tUA}{UA}})
-		Trabajo Terminal I.
+		({\em es una \hyperlink{tUA}{UA}}) Trabajo Terminal I. Para
+		cursarla, el alumno debe contar con un
+		\hyperlink{tProtocolo}{Protocolo} aprobado, entre otros
+		requisitos.
 		
 		\item[\hypertarget{tTTII}{TT-II:}]
-		({\em es una \hyperlink{tUA}{UA}})
-		Trabajo Terminal II.
+		({\em es una \hyperlink{tUA}{UA}}) Trabajo Terminal II. Unidad
+		de Aprendizaje en la que se da continuidad al
+		\hyperlink{tTT}{TT} desarrollado en \hyperlink{tTTI}{TT-I}.
 		
 		\item[\hypertarget{tTTR}{TTR:}]
-		({\em es un tipo de \hyperlink{tTT}{TT}})
-		Trabajo Terminal remedial. Proyecto desarrollado
-		por los alumnos que no hayan aprobado
-		\hyperlink{tTTII}{TT-II}, con la finalidad de
-		acreditar dicha Unidad de Aprendizaje.
+		({\em es un tipo de \hyperlink{tTT}{TT}}) Trabajo Terminal
+		remedial. Proyecto que desarrollan en un semestre,
+		preferentemente en equipo, los alumnos que no hayan aprobado
+		\hyperlink{tTTII}{TT-II}, con la finalidad de acreditar dicha
+		Unidad de Aprendizaje.
 		
 		
 		% ==========================================
@@ -237,64 +250,73 @@
 		
 		\item[\hypertarget{tDepartamentoAcademico}{Departamento Académico:}]
 		Unidad de la estructura académica de la
-		\hyperlink{tESCOM}{ESCOM}.
+		\hyperlink{tESCOM}{ESCOM}, cuyo jefe forma parte de la
+		\hyperlink{tCATT}{CATT}.
 		
 		\item[\hypertarget{tAcademia}{Academia:}]
-		Agrupación académica de la \hyperlink{tESCOM}{ESCOM}
-		que participa en la asignación y evaluación de
-		protocolos de acuerdo con su área de conocimiento.
+		Agrupación de profesores de la \hyperlink{tESCOM}{ESCOM},
+		organizada por área de conocimiento, que participa en la
+		asignación de \hyperlink{tSinodal}{sinodales} y en la
+		evaluación de los protocolos.
 		
 		\item[\hypertarget{tAcademiaTT}{Academia de Trabajo Terminal:}]
-		({\em es un tipo de \hyperlink{tAcademia}{Academia}})
-		Academia que participa en la planeación de las
-		actividades inherentes a los
-		\hyperlink{tTT}{Trabajos Terminales}, en coordinación
-		con la \hyperlink{tCATT}{CATT}.
+		({\em es un tipo de \hyperlink{tAcademia}{Academia}}) Academia
+		que participa en la planeación de las actividades inherentes a
+		los \hyperlink{tTT}{Trabajos Terminales}, en coordinación con
+		la \hyperlink{tCATT}{CATT}, y que determina el número máximo de
+		\hyperlink{tTT}{TT} que puede dirigir o evaluar cada profesor
+		por \hyperlink{tPeriodoEscolar}{periodo escolar}.
 		
 		\item[\hypertarget{tPresidenteAcademia}{Presidente de Academia:}]
-		Profesor encargado de coordinar con los miembros
-		de su \hyperlink{tAcademia}{Academia} la asignación
-		y evaluación de los protocolos que les correspondan.
+		({\em es un \hyperlink{tProfesor}{Profesor}}) Integrante de la
+		\hyperlink{tCATT}{CATT} encargado de coordinar con los miembros
+		de su \hyperlink{tAcademia}{Academia} la asignación y
+		evaluación de los protocolos que les correspondan. En el
+		sistema se le denomina jefe de academia.
+		
+		\item[\hypertarget{tPresidenteCATT}{Presidente de la CATT:}]
+		Director de la \hyperlink{tESCOM}{ESCOM}, quien preside la
+		\hyperlink{tCATT}{CATT}.
 		
 		\item[\hypertarget{tSecretarioEjecutivo}{Secretario Ejecutivo de la CATT:}]
-		Integrante de la \hyperlink{tCATT}{CATT} encargado,
-		entre otras funciones, de recibir, registrar y
-		turnar las propuestas y asuntos relacionados con
-		los \hyperlink{tTT}{Trabajos Terminales}.
+		Jefe del \hyperlink{tDepartamentoAcademico}{Departamento
+		Académico} al que pertenece la \hyperlink{tAcademiaTT}{Academia
+		de Trabajo Terminal}. Entre otras funciones, recibe, registra y
+		turna a la \hyperlink{tCATT}{CATT} las propuestas de los
+		\hyperlink{tTT}{Trabajos Terminales}, notifica los dictámenes y
+		coordina las evaluaciones.
 		
 		\item[\hypertarget{tSecretarioTecnico}{Secretario Técnico de la CATT:}]
-		Integrante de la \hyperlink{tCATT}{CATT} encargado
-		de coordinar las actividades académicas orientadas
-		a que los alumnos acrediten las Unidades de
-		Aprendizaje \hyperlink{tTTI}{TT-I} y
+		Subdirector Académico de la \hyperlink{tESCOM}{ESCOM}. Coordina
+		las actividades académicas orientadas a que los alumnos
+		acrediten las Unidades de Aprendizaje \hyperlink{tTTI}{TT-I} y
 		\hyperlink{tTTII}{TT-II}.
 		
 		\item[\hypertarget{tPersonalCATT}{Personal de la CATT:}]
-		Personal que participa en las actividades
-		administrativas relacionadas con los
-		\hyperlink{tTT}{Trabajos Terminales} de la
-		\hyperlink{tCATT}{CATT}.
+		Personal que realiza las actividades administrativas de la
+		\hyperlink{tCATT}{CATT} relacionadas con los
+		\hyperlink{tTT}{Trabajos Terminales}.
 		
 		\item[\hypertarget{tDirectorTT}{Director de TT:}]
-		Persona responsable de dirigir y dar seguimiento
-		al alumno durante el desarrollo de su
-		\hyperlink{tTT}{TT}.
+		Persona con título de licenciatura y cédula profesional,
+		responsable de dirigir al alumno y dar seguimiento al
+		desarrollo de su \hyperlink{tTT}{TT}. Cada \hyperlink{tTT}{TT}
+		cuenta con uno o dos directores.
 		
 		\item[\hypertarget{tDirectorExterno}{Director externo:}]
-		({\em es un tipo de
-			\hyperlink{tDirectorTT}{Director de TT}})
-		Director de Trabajo Terminal que no se encuentra
-		adscrito como profesor a la
-		\hyperlink{tESCOM}{ESCOM}.
+		({\em es un tipo de \hyperlink{tDirectorTT}{Director de TT}})
+		Director que no está adscrito como profesor a la
+		\hyperlink{tESCOM}{ESCOM}. Debe presentar su currículum y copia
+		de su cédula profesional, y el \hyperlink{tTT}{TT} debe contar
+		además con un director adscrito a la \hyperlink{tESCOM}{ESCOM}.
 		
 		\item[\hypertarget{tSinodal}{Sinodal:}]
-		({\em es un \hyperlink{tProfesor}{Profesor}})
-		Miembro de una \hyperlink{tAcademia}{Academia}
-		de la \hyperlink{tESCOM}{ESCOM} encargado de
-		evaluar el \hyperlink{tProtocolo}{Protocolo},
-		dar seguimiento al desarrollo del
-		\hyperlink{tTT}{TT} y participar en su jurado
-		evaluador.
+		({\em es un \hyperlink{tProfesor}{Profesor}}) Miembro de una
+		\hyperlink{tAcademia}{Academia} de la \hyperlink{tESCOM}{ESCOM}
+		encargado de evaluar el \hyperlink{tProtocolo}{Protocolo}, dar
+		seguimiento al desarrollo del \hyperlink{tTT}{TT} y formar
+		parte de su \hyperlink{tJurado}{jurado}. A cada
+		\hyperlink{tTT}{TT} se le asignan tres sinodales.
 		
 		\item[\hypertarget{tProfesorSeguimiento}{Profesor de Seguimiento:}]
 		({\em es un \hyperlink{tProfesor}{Profesor}})
@@ -302,6 +324,24 @@
 		evolución de los alumnos en cuanto al desarrollo
 		de su \hyperlink{tTT}{TT} por
 		\hyperlink{tPeriodoEscolar}{periodo escolar}.
+		
+		\item[\hypertarget{tProfesorTitular}{Profesor Titular:}]
+		({\em es un \hyperlink{tProfesor}{Profesor}}) Profesor que
+		tiene a su cargo un grupo de la \hyperlink{tUA}{UA} de
+		\hyperlink{tTTI}{TT-I} o \hyperlink{tTTII}{TT-II} y recibe las
+		calificaciones que reporta el
+		\hyperlink{tProfesorSeguimiento}{Profesor de Seguimiento}.
+		
+		\item[\hypertarget{tJurado}{Jurado:}]
+		Cuerpo colegiado que realiza la evaluación de un
+		\hyperlink{tTT}{TT}, integrado por su director o directores y
+		tres \hyperlink{tSinodal}{sinodales}.
+		
+		\item[\hypertarget{tModerador}{Moderador:}]
+		({\em es un \hyperlink{tSinodal}{Sinodal}}) Integrante del
+		\hyperlink{tJurado}{jurado} que dirige el desarrollo de la
+		evaluación del \hyperlink{tTT}{TT} y registra la calificación
+		resultante.
 		
 		\item[\hypertarget{tEquipoTT}{Equipo de TT:}]
 		Conjunto de alumnos que participan en la
@@ -343,15 +383,15 @@
 		ante la \hyperlink{tCATT}{CATT}.
 		
 		\item[\hypertarget{tRevisionProtocolo}{Revisión de protocolo:}]
-		Actividad mediante la cual la
-		\hyperlink{tCATT}{CATT} verifica que el protocolo
-		presentado cumpla con los requisitos establecidos.
+		Actividad mediante la cual la \hyperlink{tCATT}{CATT} revisa
+		los protocolos registrados y determina, de acuerdo con su área
+		de conocimiento, las \hyperlink{tAcademia}{Academias} que los
+		evaluarán.
 		
 		\item[\hypertarget{tEvaluacionProtocolo}{Evaluación de protocolo:}]
-		Valoración académica realizada por los
-		\hyperlink{tSinodal}{sinodales} para determinar
-		si un \hyperlink{tProtocolo}{Protocolo}
-		es aprobado o no aprobado.
+		Valoración académica que realiza cada
+		\hyperlink{tSinodal}{Sinodal} para determinar si un
+		\hyperlink{tProtocolo}{Protocolo} es aprobado o no aprobado.
 		
 		\item[\hypertarget{tFormatoEvaluacion}{Formato de evaluación:}]
 		Documento establecido por la
@@ -361,10 +401,12 @@
 		respecto a un protocolo.
 		
 		\item[\hypertarget{tDictamen}{Dictamen:}]
-		Resultado formal del proceso de
-		\hyperlink{tEvaluacionProtocolo}{evaluación del protocolo},
-		mediante el cual se comunica si este ha sido
-		aprobado o no aprobado.
+		Resultado formal de la
+		\hyperlink{tEvaluacionProtocolo}{evaluación del protocolo}, que
+		la \hyperlink{tCATT}{CATT} notifica a los alumnos y directores.
+		Es aprobado cuando los tres \hyperlink{tSinodal}{sinodales}
+		aprueban el protocolo, y no aprobado cuando al menos uno no lo
+		aprueba.
 		
 		\item[\hypertarget{tObservaciones}{Observaciones:}]
 		Indicaciones realizadas por los
@@ -372,20 +414,64 @@
 		contenido de un \hyperlink{tProtocolo}{Protocolo}.
 		
 		\item[\hypertarget{tReestructuracionProtocolo}{Reestructuración de protocolo:}]
-		Modificación del \hyperlink{tProtocolo}{Protocolo}
-		realizada por los alumnos para atender las
-		\hyperlink{tObservaciones}{observaciones}
-		emitidas por los sinodales.
+		Modificación del \hyperlink{tProtocolo}{Protocolo} que realizan
+		los alumnos para atender las
+		\hyperlink{tObservaciones}{observaciones} de los sinodales
+		cuando el \hyperlink{tDictamen}{Dictamen} es no aprobado.
+		
+		\item[\hypertarget{tSegundaEvaluacion}{Segunda evaluación:}]
+		Nueva \hyperlink{tEvaluacionProtocolo}{evaluación} de un
+		\hyperlink{tProtocolo}{Protocolo} cuyo primer dictamen fue no
+		aprobado, una vez atendidas las observaciones. Si no se
+		aprueba, el protocolo causa baja y los alumnos deben registrar
+		uno nuevo.
 		
 		\item[\hypertarget{tVistoBueno}{Visto bueno:}]
-		Manifestación de conformidad de los participantes
-		correspondientes respecto a un documento
-		relacionado con un \hyperlink{tTT}{TT}.
+		Manifestación de conformidad de los directores, sinodales o
+		profesores correspondientes respecto a un documento relacionado
+		con un \hyperlink{tTT}{TT}.
 		
 		\item[\hypertarget{tCalendarioCATT}{Calendario de Actividades de la CATT:}]
-		Documento en el que se establecen las fechas
-		correspondientes a las actividades relacionadas
-		con los \hyperlink{tTT}{Trabajos Terminales}.
+		Documento elaborado y aprobado por la \hyperlink{tCATT}{CATT}
+		en el que se establecen las fechas de las actividades
+		relacionadas con los \hyperlink{tTT}{Trabajos Terminales}.
+		
+		
+		% ==========================================
+		% Evaluación de Trabajo Terminal
+		% ==========================================
+		
+		\item[\hypertarget{tReporteTecnico}{Reporte técnico:}]
+		Documento final de \hyperlink{tTTI}{TT-I},
+		\hyperlink{tTTII}{TT-II} o \hyperlink{tTTR}{TTR}, firmado por
+		los directores, que los alumnos entregan al
+		\hyperlink{tJurado}{jurado} y al
+		\hyperlink{tProfesorSeguimiento}{Profesor de Seguimiento} para
+		tener derecho a la evaluación.
+		
+		\item[\hypertarget{tAcuseRecibo}{Acuse de recibo:}]
+		Formato firmado por los miembros del
+		\hyperlink{tJurado}{jurado} y el
+		\hyperlink{tProfesorSeguimiento}{Profesor de Seguimiento} que
+		hace constar la entrega del \hyperlink{tReporteTecnico}{reporte
+		técnico}.
+		
+		\item[\hypertarget{tEvaluacionOrdinaria}{Evaluación ordinaria:}]
+		Evaluación del \hyperlink{tTT}{TT} que realiza el
+		\hyperlink{tJurado}{jurado} al final del semestre, conforme al
+		protocolo aprobado y al \hyperlink{tCalendarioCATT}{Calendario
+		de Actividades de la CATT}.
+		
+		\item[\hypertarget{tEvaluacionExtraordinaria}{Evaluación extraordinaria:}]
+		Evaluación que los alumnos pueden solicitar cuando no acreditan
+		la \hyperlink{tEvaluacionOrdinaria}{evaluación ordinaria}.
+		
+		\item[\hypertarget{tCalificacionSemestral}{Calificación semestral:}]
+		Calificación de \hyperlink{tTTI}{TT-I} o
+		\hyperlink{tTTII}{TT-II}, en escala de 0 a 10. Se integra con
+		20\,\% de la calificación del
+		\hyperlink{tProfesorSeguimiento}{Profesor de Seguimiento} y
+		80\,\% de la calificación del \hyperlink{tJurado}{jurado}.
 		
 		
 		% ==========================================
@@ -403,8 +489,8 @@
 		\hyperlink{tTT}{Trabajo Terminal}.
 		
 		\item[\hypertarget{tAltaAlumno}{Alta de alumno:}]
-		Incorporación de un \hyperlink{tAlumno}{Alumno}
-		a un Trabajo Terminal.
+		Incorporación de un \hyperlink{tAlumno}{Alumno} a un Trabajo
+		Terminal. Solo procede en \hyperlink{tTTI}{TT-I}.
 		
 		\item[\hypertarget{tBajaAlumno}{Baja de alumno:}]
 		Retiro de un \hyperlink{tAlumno}{Alumno}
@@ -429,8 +515,9 @@
 		por otro director.
 		
 		\item[\hypertarget{tAplazamientoTT}{Aplazamiento de TT:}]
-		Postergación de la realización de un
-		\hyperlink{tTT}{Trabajo Terminal}.
+		Postergación de un \hyperlink{tTT}{Trabajo Terminal} a un ciclo
+		posterior, solicitada por los alumnos a la
+		\hyperlink{tCATT}{CATT}.
 		
 		\item[\hypertarget{tReactivacionTT}{Reactivación de TT:}]
 		Reanudación de un \hyperlink{tTT}{Trabajo Terminal}
@@ -523,36 +610,38 @@ El modelo del dominio del problema se presenta primero como una vista general (f
 \end{figure}
 
 \input{diccionario_datos_CATT_formato_CDT}
-\section{Modelado de Reglas de negocio}
+
+% Apartados de la plantilla sin desarrollar; se retiran del documento compilado.
+% \section{Modelado de Reglas de negocio}
 
 
-\input{3-1-reglas}
+% \input{3-1-reglas}
 
 
-\section{Máquinas de estado}
+% \section{Máquinas de estado}
 
-\input{3-2-estados.tex}
+% \input{3-2-estados.tex}
 
-%---------------------------------------------------------
-\section{Modelo de Procesos AS-IS}
+% %---------------------------------------------------------
+% \section{Modelo de Procesos AS-IS}
 
-\cdtInstrucciones{En esta seccion describa todos los procesos tal cual son antesd e desarrollar el proyecto.}
+% \cdtInstrucciones{En esta seccion describa todos los procesos tal cual son antesd e desarrollar el proyecto.}
 
-En esta sección se describen los procesos a mejorar con el sistema.
+% En esta sección se describen los procesos a mejorar con el sistema.
 
-\input{proc/proc01.tex}
-%\input{proc/proc02.tex}
-%\input{proc/proc03.tex}
-%\input{proc/proc04.tex}
+% \input{proc/proc01.tex}
+% %\input{proc/proc02.tex}
+% %\input{proc/proc03.tex}
+% %\input{proc/proc04.tex}
 
-%---------------------------------------------------------
-\section{Modelo de procesos TO-BE}
+% %---------------------------------------------------------
+% \section{Modelo de procesos TO-BE}
 
-\cdtInstrucciones{En esta seccion describa todos los procesos modificados una vez que se adopte el sistema.}
+% \cdtInstrucciones{En esta seccion describa todos los procesos modificados una vez que se adopte el sistema.}
 
-Los nuevos procesos se presentan en esta sección.
+% Los nuevos procesos se presentan en esta sección.
 
 
-\input{proc/proc-m01.tex}
-%\input{proc/proc-m02.tex}
-%\input{proc/proc-m03.tex}
+% \input{proc/proc-m01.tex}
+% %\input{proc/proc-m02.tex}
+% %\input{proc/proc-m03.tex}

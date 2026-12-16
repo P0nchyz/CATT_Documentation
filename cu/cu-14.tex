@@ -1,76 +1,65 @@
-% Plantilla para caso de uso sencillo con ejemplos de comandos e instrucciones.
-%-------------------------------------- COMIENZA descripción del caso de uso.
+%!TEX root = ../proyecto.tex
 
-\begin{UseCase}{CU1.14}{Calificar Profesionista}{
-		Un Cliente puede calificar la calidad de servicio de un profesionista dándole entre 1 y 5 estrellas.
-	}
+%-------------------------------------- COMIENZA CU14
+\begin{UseCase}{CU14}{Solicitar el uso de una propuesta}{%
+	Cuando un estudiante interesado visualice los protocolos subidos por los profesores en la plataforma, sin necesidad de tener una cuenta activa, accede al detalle del protocolo de su interés. A través de la opción de contacto, el estudiante redacta un mensaje manifestando su interés en trabajar en dicho protocolo y proporciona sus datos de contacto. El sistema procesa la solicitud, envía la notificación al profesor correspondiente y almacena el registro de la interacción para que el profesor pueda evaluarla.
+}
 	\UCitem{Versión}{0.1}
-	\UCitem{Autor}{Pedro Daniel Ugalde Derbez}
-	\UCitem{Supervisa}{Vicente David Jimenez Hernández}
-	\UCitem{Actor}{\hyperlink{Cliente}{Cliente}}
-	\UCitem{Propósito}{
-		\begin{Titemize}
-			\Titem Permitir a los clientes calificar la calidad de servicio de los profesionistas.
-		\end{Titemize}
-	}
-	\UCitem{Entradas}{
-		\begin{Titemize}
-			\Titem  \hyperlink{Calificacion.estrellas}{calificacion entre 1-5 estrellas indicando la calidad de servicio de un profesionista}.
-		\end{Titemize}
-	}
-	\UCitem{Origen}{
-		dando clic a la cantidad de estrellas de un profesionista
-	}
-	\UCitem{Salidas}{
-		\begin{Titemize}
-			\Titem Cambio de color en las estrellas dadas al profesionista.
-			
-		\end{Titemize}
-	}
-	\UCitem{Destino}{
-		\Titem Se muestra en la pantalla \IUref{IU1}{Pagina Principal Paciente}.
-	}
-	\UCitem{Precondiciones}{
-		\begin{Titemize}
-			\Titem El cliente debe haber recibido un servicio del profesionista.
-			\Titem El cliente debe estar autenticado en el sistema(debe tener una cuenta).
-		\end{Titemize}
-	}
-	\UCitem{Postcondiciones}{
-		\begin{Titemize}
-			\Titem Registro de la calificación en la base de datos.
-			\Titem Actualización del promedio de calificaciones del profesionista.
-		\end{Titemize}
-	}
-	\UCitem{Errores}{
-		\begin{Titemize}
-			\Titem \textbf{E1}:Si el paciente nunca ah generado una cita con el profesionista no se le va a permitir calificarlo \ref{cu14.No ah tenido experiencia}.
-			
-		\end{Titemize}
-	}
-	\UCitem{Tipo}{
-	\Titem	Despues de Inicio de Sesion
-	\Titem	Despues de Crear cuenta de paciente / familiar
-	}
-	\UCitem{Observaciones}{
-		La calificación es importante para mantener la calidad del servicio en la plataforma.
-	}
+	\UCitem{Autor}{Alan Gael Jiménez Rodríguez}
+	\UCitem{Supervisa}{Valeria Hernández}
+	\UCitem{Actor}{\begin{Titemize}
+		\Titem \hyperlink{profesor}{Profesor}
+		\Titem Estudiante sin cuenta
+	\end{Titemize}}
+	\UCitem{Propósito}{\begin{Titemize}
+		\Titem Permitir que el estudiante visualice los protocolos publicados por los profesores y establezca un primer contacto para manifestar su interés en colaborar en uno.
+		\Titem Facilitar la comunicación inicial entre el alumno y el docente respecto a la postulación de protocolos antes de formalizar una cuenta o la aprobación definitiva.
+	\end{Titemize}}
+	\UCitem{Entradas}{\begin{Titemize}
+		\Titem Búsqueda o selección del protocolo de interés del profesor.
+		\Titem Nombre del estudiante.
+		\Titem Correo o mensaje introductorio.
+		\Titem Mensaje o solicitud de interés para trabajar con el protocolo seleccionado.
+	\end{Titemize}}
+	\UCitem{Origen}{\begin{Titemize}
+		\Titem Se introduce desde el teclado.
+		\Titem Se introduce mediante el formulario de consulta pública de protocolos en la interfaz del sistema.
+	\end{Titemize}}
+	\UCitem{Salidas}{\begin{Titemize}
+		\Titem Mensaje de confirmación en pantalla cuando el aviso de interés haya sido enviado al profesor.
+		\Titem Notificación en la bandeja del profesor indicando que un estudiante está interesado en su protocolo.
+		\Titem Mensaje de error si faltan datos obligatorios en el formulario de contacto.
+	\end{Titemize}}
+	\UCitem{Destino}{\begin{Titemize}
+		\Titem Se muestra en pantalla.
+		\Titem Bandeja de notificaciones del profesor.
+	\end{Titemize}}
+	\UCitem{Precondiciones}{\begin{Titemize}
+		\Titem El profesor debe haber publicado y dado de alta previamente su protocolo en el sistema.
+		\Titem El estudiante debe tener acceso a la vista pública o de consulta de protocolos sin requerir una cuenta de inicio de sesión previa.
+	\end{Titemize}}
+	\UCitem{Postcondiciones}{\begin{Titemize}
+		\Titem La solicitud o mensaje de interés del estudiante queda registrado y vinculado al protocolo del profesor.
+		\Titem El profesor recibe el aviso para revisar el perfil o mensaje del estudiante interesado.
+	\end{Titemize}}
+	\UCitem{Errores}{\begin{Titemize}
+		\Titem \textbf{\hypertarget{CU14.E1}{E1}}: Si el estudiante deja campos obligatorios vacíos, como su nombre, correo o mensaje de interés, el sistema detiene el envío y solicita completar la información.
+		\Titem \textbf{\hypertarget{CU14.E2}{E2}}: Si el protocolo seleccionado ya no se encuentra disponible o activo en la plataforma, el sistema notifica al estudiante que la postulación no puede proceder.
+	\end{Titemize}}
+	\UCitem{Tipo}{Caso de uso primario.}
+	\UCitem{Observaciones}{\begin{Titemize}
+		\Titem Este caso de uso aplica para estudiantes que aún no cuentan con un registro de usuario o un protocolo aprobado en el sistema.
+		\Titem Sirve únicamente como canal de enlace e interés académico con el profesor.
+	\end{Titemize}}
 \end{UseCase}
 
-%--------------------------------------
 \begin{UCtrayectoria}
-	% Cada paso debe iniciar con un Verbo en infinitivo, siempre especificando el objetivo del paso más la acción en concreto.
-	% \UCpaso[\UCactor] se refiere al actor y \UCpaso se refiere al sistema.
-	% A continuación vienen ejemplos de pasos:
-	% En el siguiente paso: "Ingresa al sistema" es el objetivo del paso y "escribiendo la URL de la aplicación" es la acción en concreto.
-	
-	\UCpaso [\UCactor] El paciente Selecciona el perfil de un profesionista con el cual ah tenido citas\label{cu14.No ah tenido experiencia}.
-	\UCpaso [\UCsist] Lo lleva a la vista del perfil del profesionista seleccionado
-	\UCpaso [\UCactor]  Selecciona una calificación entre 1 y 5 estrellas.
-	\UCpaso [\UCsist] Guarda la calificación dada en la tabla de Calificaciones.
-	\UCpaso [\UCsist] Actualiza el promedio de calificaciones del profesionista.
+	\UCpaso[\UCactor] Ingresa al módulo de consulta de protocolos públicos del sistema.
+	\UCpaso[\UCsist] Muestra la lista de protocolos disponibles subidos por los profesores.
+	\UCpaso[\UCactor] Selecciona un protocolo para ver sus detalles y elige la opción de ``Me interesa'' o ``Contactar profesor''.
+	\UCpaso[\UCsist] Muestra un formulario solicitando los datos básicos del estudiante y el mensaje de interés.
+	\UCpaso[\UCactor] Llena el formulario y presiona el botón de enviar.
+	\UCpaso[\UCsist] Valida que los campos requeridos estén completos y que el protocolo siga activo.
+	\UCpaso[\UCsist] Registra la solicitud, envía la notificación al profesor y muestra un mensaje de confirmación de envío exitoso al estudiante.
 \end{UCtrayectoria}
-
-%--------------------------------------
-% Las trayectorias alternativas se identifican con Letras: A, B, C, etc.
-
+%-------------------------------------- TERMINA CU14

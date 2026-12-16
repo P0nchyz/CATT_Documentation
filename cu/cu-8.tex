@@ -1,0 +1,55 @@
+%!TEX root = ../proyecto.tex
+
+%-------------------------------------- COMIENZA CU8
+\begin{UseCase}{CU8}{Eliminar cuenta de profesor}{%
+	Cuando el personal de la CATT necesite eliminar una cuenta de profesor del sistema, accede a la función correspondiente y busca al profesor. El sistema muestra la información del profesor identificado para que el personal de la CATT verifique que se trata de la cuenta que desea eliminar. Tras confirmar la operación, el sistema verifica que se pueda realizar la eliminación y procesa la solicitud. Si la operación se realiza correctamente, el sistema muestra un mensaje de confirmación.
+}
+	\UCitem{Versión}{0.1}
+	\UCitem{Autor}{Valeria Hernández}
+	\UCitem{Supervisa}{Alan José Chávez}
+	\UCitem{Actor}{\hyperlink{APersonalDeLaCATT}{Personal CATT}}
+	\UCitem{Propósito}{\begin{Titemize}
+		\Titem Eliminar una cuenta correspondiente a un profesor.
+		\Titem Permitir que el personal de la CATT administre las cuentas de los profesores.
+		\Titem Evitar que una cuenta que ya no deba utilizarse continúe teniendo acceso al sistema.
+	\end{Titemize}}
+	\UCitem{Entradas}{\begin{Titemize}
+		\Titem Nombre de usuario.
+		\Titem Confirmación de la eliminación de la cuenta.
+	\end{Titemize}}
+	\UCitem{Origen}{Se introduce desde el teclado.}
+	\UCitem{Salidas}{\begin{Titemize}
+		\Titem Mensaje de confirmación cuando la eliminación sea exitosa.
+		\Titem Mensaje de error cuando la cuenta no exista o no se pueda realizar la operación.
+	\end{Titemize}}
+	\UCitem{Destino}{Se muestra en pantalla y se actualiza la información correspondiente en el sistema.}
+	\UCitem{Precondiciones}{La cuenta del profesor debe estar previamente registrada en el sistema.}
+	\UCitem{Postcondiciones}{\begin{Titemize}
+		\Titem La cuenta del profesor queda marcada como eliminada o inactiva en el sistema, siempre que la operación esté permitida.
+		\Titem La cuenta eliminada deja de estar disponible para iniciar sesión.
+		\Titem La información del profesor se conserva en la base de datos.
+	\end{Titemize}}
+	\UCitem{Errores}{\begin{Titemize}
+		\Titem \textbf{\hypertarget{CU8.E1}{E1}}: Si el personal de la CATT busca un profesor cuya cuenta no se encuentra registrada en el sistema, este muestra un mensaje indicando que no se encontró la cuenta.
+	\end{Titemize}}
+	\UCitem{Tipo}{Caso de uso primario.}
+	\UCitem{Observaciones}{\begin{Titemize}
+		\Titem La eliminación de la cuenta se realiza mediante un borrado suave (soft delete). El registro del profesor no se elimina físicamente de la base de datos: se marca como eliminado o inactivo para impedir que utilice la cuenta para iniciar sesión, conservando la información relacionada con sus protocolos y trabajos terminales.
+		\Titem La eliminación de la cuenta del profesor está sujeta a que no existan participaciones o asignaciones relacionadas con protocolos o trabajos terminales que impidan realizar la operación. En estos casos, el registro del profesor se conserva en el sistema.
+	\end{Titemize}}
+\end{UseCase}
+
+\begin{UCtrayectoria}
+	\UCpaso[\UCactor] Ingresa al sistema.
+	\UCpaso[\UCsist] Muestra la pantalla principal.
+	\UCpaso[\UCactor] Selecciona la opción para eliminar una cuenta de profesor.
+	\UCpaso[\UCsist] Muestra el listado de profesores registrados.
+	\UCpaso[\UCactor] Identifica y selecciona al profesor cuya cuenta desea eliminar.
+	\UCpaso[\UCsist] Muestra la información de la cuenta del profesor seleccionado.
+	\UCpaso[\UCactor] Solicita eliminar la cuenta.
+	\UCpaso[\UCsist] Solicita confirmar la eliminación.
+	\UCpaso[\UCactor] Confirma la operación.
+	\UCpaso[\UCsist] Marca la cuenta del profesor como eliminada o inactiva, sin eliminar físicamente su registro de la base de datos.
+	\UCpaso[\UCsist] Muestra un mensaje de cuenta eliminada con éxito.
+\end{UCtrayectoria}
+%-------------------------------------- TERMINA CU8

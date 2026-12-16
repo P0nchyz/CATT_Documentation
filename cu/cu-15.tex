@@ -1,91 +1,39 @@
-% Plantilla para caso de uso sencillo con ejemplos de comandos e instrucciones.
-%-------------------------------------- COMIENZA descripción del caso de uso.
+%!TEX root = ../proyecto.tex
 
-\begin{UseCase}{CU1.15}{Comentar Profesionista}{
-		Un Cliente puede dejar un comentario sobre el servicio recibido de un profesionista.
-		\label{cu1.15}
-	}
+%-------------------------------------- COMIENZA CU15
+\begin{UseCase}{CU15}{Ver consultas sobre propuesta de protocolo}{%
+	Cuando un alumno realice una consulta en una propuesta de protocolo, el profesor correspondiente debe ser notificado, y debe poder acceder al mensaje e información del alumno que realizó la consulta. Si el profesor decide aceptar la consulta, se debe abrir el canal de comunicación entre el alumno y el profesor.
+}
 	\UCitem{Versión}{0.1}
-	\UCitem{Autor}{Hariel Padilla Sanchez}
-	\UCitem{Supervisa}{Vicente David Jimenez Hernández}
-	\UCitem{Actor}{\hyperlink{Cliente}{Cliente}}
-	\UCitem{Propósito}{
-		\begin{Titemize}
-			\Titem Permitir a los clientes dejar comentarios sobre el servicio de los profesionistas.
-		\end{Titemize}
-	}
-	\UCitem{Entradas}{
-		\begin{Titemize}
-			\Titem Comentario sobre el servicio recibido.
-		\end{Titemize}
-	}
-	\UCitem{Origen}{
-		Los datos son proporcionados por el cliente a través de un formulario en la interfaz de usuario.
-	}
-	\UCitem{Salidas}{
-		\begin{Titemize}
-			\Titem Confirmación de que el comentario se ha registrado correctamente.
-		\end{Titemize}
-	}
-	\UCitem{Destino}{
-		Interfaz de perfil del profesionista o página de confirmación de comentario.
-	}
-	\UCitem{Precondiciones}{
-		\begin{Titemize}
-			\Titem El cliente debe haber recibido un servicio del profesionista.
-			\Titem El cliente debe estar autenticado en el sistema.
-		\end{Titemize}
-	}
-	\UCitem{Postcondiciones}{
-		\begin{Titemize}
-			\Titem Registro del comentario en la base de datos.
-		\end{Titemize}
-	}
-	\UCitem{Errores}{
-		\begin{Titemize}
-			\Titem \textbf{E1}: Si el cliente no escribe un comentario, el sistema muestra un mensaje de error y solicita que escriba un comentario. Continúa en el paso \ref{cu1.15.introduceComentario}.
-			\Titem \textbf{E2}: Si el cliente no está autenticado, el sistema redirige al cliente a la pantalla de inicio de sesión.
-		\end{Titemize}
-	}
-	\UCitem{Tipo}{
-		Caso de uso primario
-	}
-	\UCitem{Observaciones}{
-		Los comentarios son importantes para mantener la calidad del servicio en la plataforma.
-	}
+	\UCitem{Autor}{José Alfonso Vergara Gamboa}
+	\UCitem{Supervisa}{Ana Bauq}
+	\UCitem{Actor}{\hyperlink{profesor}{Profesor}}
+	\UCitem{Propósito}{\begin{Titemize}
+		\Titem Permitir al profesor conocer los alumnos interesados en sus propuestas de protocolo.
+		\Titem Facilitar un canal de comunicación entre posibles directores y los alumnos.
+	\end{Titemize}}
+	\UCitem{Entradas}{Solicitud de consulta realizada por un alumno.}
+	\UCitem{Origen}{\begin{Titemize}
+		\Titem Se muestra una lista de las consultas realizadas a cada propuesta.
+		\Titem Seleccionando con el mouse.
+	\end{Titemize}}
+	\UCitem{Salidas}{\begin{Titemize}
+		\Titem Mensaje de confirmación al aceptar la consulta.
+		\Titem Notificación push a alumno si fue aceptada la consulta.
+	\end{Titemize}}
+	\UCitem{Destino}{Se muestra en la pantalla ``propuestas'' como ``en consulta''.}
+	\UCitem{Precondiciones}{Un alumno con cuenta debe haber realizado una consulta en la propuesta.}
+	\UCitem{Postcondiciones}{\begin{Titemize}
+		\Titem La propuesta se mostrará al profesor como ``en consulta'', junto con la información de los alumnos que han consultado.
+		\Titem El profesor tendrá acceso al sistema de comunicación interno con el alumno que ha realizado la consulta.
+		\Titem El alumno tendrá acceso al sistema de comunicación con el profesor que ha aceptado su consulta.
+	\end{Titemize}}
+	\UCitem{Errores}{Pendiente de especificar.}
+	\UCitem{Tipo}{Caso de uso primario.}
+	\UCitem{Observaciones}{Pendiente de especificar.}
 \end{UseCase}
 
-%--------------------------------------
-\begin{UCtrayectoria}
-	% Cada paso debe iniciar con un Verbo en infinitivo, siempre especificando el objetivo del paso más la acción en concreto.
-	% \UCpaso[\UCactor] se refiere al actor y \UCpaso se refiere al sistema.
-	% A continuación vienen ejemplos de pasos:
-	% En el siguiente paso: "Ingresa al sistema" es el objetivo del paso y "escribiendo la URL de la aplicación" es la acción en concreto.
-	
-	\UCpaso [\UCactor] Ingresa al sistema escribiendo la URL de la aplicación.
-	\UCpaso [\UCactor] Se autentica en la plataforma ingresando su nombre de usuario y contraseña.
-	\UCpaso [\UCactor] Navega hasta el perfil del profesionista al que desea comentar.\IUref{IU53}{Perfil Profesionista}
-	\UCpaso [\UCactor] Selecciona la opción de ''Comentar Profesionista''.
-	\UCpaso [\UCactor] \label{cu1.15.introduceComentario} Escribe un comentario sobre el servicio recibido.
-	\UCpaso [\UCactor] Presiona el botón de ''Comentar''.
-	% En el siguiente paso está etiquetado para ser referenciado por un error o trayectoria alternativa:
-	\UCpaso [\UCsist] Verifica que se haya escrito un comentario \ErrorRef{CU1.15}{E1}{Escribir comentario}.
-	\UCpaso [\UCsist] Registra el comentario en la base de datos.
-	\UCpaso [\UCsist] Muestra un mensaje de éxito indicando que el comentario se ha registrado correctamente.
-\end{UCtrayectoria}
+\bigskip\noindent{\large\textbf{Trayectoria principal}}
 
-%--------------------------------------
-% Las trayectorias alternativas se identifican con Letras: A, B, C, etc.
-\begin{UCtrayectoriaA}{CU1.15}{A}{El cliente no está autenticado}
-	\UCpaso [\UCsist] Redirige al cliente a la pantalla de inicio de sesión.
-\end{UCtrayectoriaA}
-
-\subsection{Puntos de extensión}
-\subsubsection{Extensión X: Recuperación de contraseña}
-\begin{itemize}
-	\item \textbf{Descripción:} El cliente no recuerda su contraseña o sospecha que su cuenta está bloqueada.
-	\item \textbf{Puntos de entrada:} Desde el paso \ref{cu1.15.introduceComentario} hasta el paso \ref{cu1.15.introduceComentario}.
-	\item \textbf{Casos de uso relacionados:} \UCref{CUZ}{Nombre del caso de uso}.
-\end{itemize}
-
-%-------------------------------------- TERMINA descripción del caso de uso.
+\noindent Pendiente de especificar.
+%-------------------------------------- TERMINA CU15

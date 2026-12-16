@@ -3,19 +3,46 @@
 \chapter{Modelo de la interacción}	
 \label{cap:modInteraccion}
 
-\cdtInstrucciones{Introduzca el capítulo indicando su contenido y organización.}	
+\section{Introducción}
 
-\cdtInstrucciones{Utilice este capítulo para describir todos los detalles de la interacción con el usuario, describiendo elementos d eusabilidad, ergonomía, psicología,  arqjuitectura de información y repreentación.}
+En este capítulo se describe la interacción de los usuarios con CATT System, considerando la organización de las interfaces, los elementos de navegación y la presentación de la información. Se incluye el modelo de navegación, la descripción de las interfaces de usuario que conforman el sistema y el catálogo de mensajes.
 
-Este capítulo describe ...
-
+%=========================================================
 \section{Modelo de navegación}
+\label{sec:modNavegacion}
 
-\cdtInstrucciones{Describa de acuerdo al tipo de aplicación como es la interacción con el usuario, destacando los elementos de ubicación dentro de la aplicación. Si las interfaces tiene elementos comunes más allá de los que son comunes a todas las aplicaciones describalos ampliamente así como los encabezados, pies de página, menús y otros elementos que aparecen repetitivamente entre las pantallas.}
+El modelo de navegación del sistema CATT representa la organización de las interfaces y las rutas de acceso a sus diferentes funcionalidades, considerando los permisos asociados a cada tipo de usuario.
 
+La navegación se estructura mediante un menú principal ubicado en la parte superior de la interfaz y un menú secundario que permite acceder a las funcionalidades de cada módulo.
 
+Respecto a los prototipos iniciales, se modificó la ubicación del menú de navegación, trasladándolo a la parte superior de la pantalla. Asimismo, se incorporaron funcionalidades adicionales durante la implementación del sistema.
 
-\cdtInstrucciones{A continuación describa cada una de las pantallas.}
+\subsection{Mapa de navegación general}
 
+La figura~\ref{fig:mapaNavegacion} representa la estructura del menú implementado, agrupando las funcionalidades de los cuatro roles. Adicionalmente, en la barra superior se encuentran los accesos a Notificaciones, Mi cuenta y Cerrar sesión.
 
+\begin{figure}[ht!]
+	\begin{center}
+		\includegraphics[width=.6\textwidth]{images/modelo-interaccion/mapa-navegacion}
+		\caption{Mapa general de navegación del sistema CATT. Las opciones visibles dependen del rol del usuario.}
+		\label{fig:mapaNavegacion}
+	\end{center}
+\end{figure}
+
+%=========================================================
+\section{Descripción de las interfaces}
+\label{sec:interfaces}
+
+A continuación se describen las interfaces del sistema, agrupadas por módulo. Para cada una se indica su objetivo y, cuando corresponde, los actores que la utilizan, su diseño o funcionamiento y sus restricciones de acceso.
+
+\input{iu/iu-catt-acceso}
+\input{iu/iu-catt-inicio}
+\input{iu/iu-catt-protocolos}
+\input{iu/iu-catt-seguimiento}
+\input{iu/iu-catt-comunicacion}
+\input{iu/iu-catt-calendario-academias}
+\input{iu/iu-catt-administracion}
+\input{iu/iu-catt-cuenta}
+
+%=========================================================
 \input{5-1-Mensajes}

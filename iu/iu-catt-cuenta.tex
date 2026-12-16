@@ -1,0 +1,77 @@
+% !TeX root = ../proyecto.tex
+% Los bloques samepage y filbreak evitan que una descripción se divida entre páginas.
+%--------------------------------------
+\filbreak
+\subsection{Interfaces de configuración de cuenta}
+
+%--------------------------------------
+\begin{samepage}
+\subsubsection{IU34 Mi perfil}
+\hypertarget{IU34}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite al usuario consultar su información personal y actualizar los datos que el sistema le autoriza modificar, como su fotografía de perfil, correos electrónicos, números telefónicos y redes sociales.
+	\item[Actores:] Alumno, Profesor, Director externo y Personal CATT.
+	\item[Diseño:] Los alumnos pueden visualizar su número de boleta, mientras que los demás usuarios pueden visualizar su nombre de usuario.
+	\item[Acceso:] Esta interfaz está disponible para todos los roles. La modificación de determinados datos personales está sujeta a las restricciones establecidas por el sistema.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU35 Contraseña}
+\hypertarget{IU35}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite al usuario modificar su contraseña de acceso mediante la validación de su contraseña actual y el registro de una nueva.
+	\item[Actores:] Alumno, Profesor, Director externo y Personal CATT.
+	\item[Diseño:] También puede presentarse de manera obligatoria cuando el sistema requiere actualizar la contraseña antes de continuar.
+	\item[Acceso:] Esta interfaz está disponible para alumnos, profesores, directores externos y personal CATT.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU36 Nombre de usuario}
+\hypertarget{IU36}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite a los profesores, directores externos y personal CATT consultar su nombre de usuario actual y modificarlo mediante la validación de su contraseña.
+	\item[Actores:] Profesor, Director externo y Personal CATT.
+	\item[Acceso:] Esta interfaz no aparece para los alumnos, debido a que utilizan su número de boleta como identificador de acceso al sistema.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU37 Sesiones}
+\hypertarget{IU37}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite consultar las sesiones de acceso activas asociadas a la cuenta del usuario y cerrar otras sesiones, proporcionando un mayor control sobre el acceso a su cuenta.
+	\item[Actores:] Alumno, Profesor, Director externo y Personal CATT.
+	\item[Acceso:] Esta interfaz se encuentra disponible para todos los roles.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU38 Perfil de otro usuario}
+\hypertarget{IU38}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite consultar la información de otro usuario del sistema mediante los enlaces disponibles en diferentes módulos.
+	\item[Acceso:] La información presentada depende de los permisos de acceso y de la configuración de privacidad del perfil consultado.
+\end{description}
+\end{samepage}
+
+%--------------------------------------
+\filbreak
+\begin{samepage}
+\subsubsection{IU39 Cerrar sesión}
+\hypertarget{IU39}{}%
+\begin{description}\itemsep0em
+	\item[Objetivo:] Permite finalizar la sesión activa del usuario y regresar a la interfaz de inicio de sesión (\IUref{IU1}{Iniciar sesión}).
+	\item[Actores:] Alumno, Profesor, Director externo y Personal CATT.
+	\item[Acceso:] Esta opción se encuentra disponible para todos los roles.
+\end{description}
+\end{samepage}
