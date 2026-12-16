@@ -15,6 +15,71 @@ relaciones y dependencias.
 
 \input{diseno_arquitectura_CATT}
 
+\section{Diseño de alto nivel}
+El sistema CATT System está diseñado bajo una arquitectura cliente-servidor, organizada en componentes independientes que colaboran para gestionar los procesos relacionados con los Trabajos Terminales. Su estructura permite separar la interfaz de usuario, la lógica de negocio, el almacenamiento de información y la ejecución de tareas en segundo plano.
+
+La solución utiliza una arquitectura de monolito modular en el backend, en la que las funcionalidades se encuentran agrupadas por dominios o responsabilidades específicas. Esta organización facilita el mantenimiento, la comprensión y la ampliación del sistema sin necesidad de dividirlo en múltiples microservicios.
+
+\subsubsection{Capa de presentación (Frontend)}
+Esta capa representa el punto de interacción entre los usuarios y el sistema. Está desarrollada con Nuxt 4 y Vue 3, utilizando Tailwind CSS para la construcción y presentación de los elementos visuales.
+
+Su principal responsabilidad es proporcionar las interfaces necesarias para que los diferentes tipos de usuarios puedan realizar sus actividades, de acuerdo con sus permisos y funciones. Entre estas actividades se encuentran la consulta y gestión de protocolos, propuestas, evaluaciones, seguimiento de proyectos, mensajes, avisos y calendarios académicos.
+
+El frontend se comunica con el backend mediante solicitudes HTTP a través de una API REST. También utiliza conexiones WebSocket para recibir actualizaciones en tiempo real cuando se producen determinados eventos dentro del sistema.
+
+\subsubsection{Capa de lógica de negocio (Backend)}
+El backend está desarrollado con NestJS y constituye el núcleo funcional del sistema. Se encarga de procesar las solicitudes recibidas desde el frontend, aplicar las reglas de negocio, validar las operaciones y controlar el acceso a los recursos.
+
+Su estructura sigue un enfoque de monolito modular, en el que las funcionalidades se organizan en módulos especializados, entre los que destacan:
+
+\begin{itemize}
+    \item \textbf{Identidad y autenticación:} administra las cuentas, los perfiles, las sesiones y los permisos de acceso.
+    \item \textbf{Registro y administración:} gestiona el registro y la revisión de las cuentas de alumnos.
+    \item \textbf{Protocolos:} administra la creación, revisión, evaluación y evolución de los Trabajos Terminales.
+    \item \textbf{Propuestas:} permite a los profesores publicar propuestas y a los alumnos realizar consultas de interés.
+    \item \textbf{Seguimiento:} administra los grupos, las etapas de ejecución y los resultados de los proyectos.
+    \item \textbf{Canales:} permite publicar avisos, actividades, reuniones y gestionar entregas y calificaciones.
+    \item \textbf{Mensajería:} administra las conversaciones y el intercambio de mensajes entre usuarios.
+    \item \textbf{Calendario y academias:} gestiona los periodos académicos, eventos y organización de las academias.
+    \item \textbf{Notificaciones:} administra las notificaciones generadas por las actividades del sistema.
+\end{itemize}
+
+Estos módulos comparten servicios e infraestructura interna para mantener una comunicación organizada y evitar la duplicación de responsabilidades.
+
+\subsubsection{Capa de persistencia y almacenamiento}
+Esta capa se encarga de conservar la información generada y utilizada por el sistema.
+
+Para la gestión de datos estructurados se utiliza PostgreSQL, mientras que Prisma funciona como herramienta de acceso y comunicación entre el backend y la base de datos. En ella se almacenan los datos de usuarios, cuentas, protocolos, propuestas, evaluaciones, periodos académicos, mensajes, registros y demás entidades necesarias para el funcionamiento de la plataforma.
+
+Por otra parte, los archivos y documentos cargados por los usuarios se almacenan mediante un servicio compatible con S3, implementado con SeaweedFS. Esto permite separar el almacenamiento de archivos del almacenamiento de información estructurada.
+
+\subsubsection{Componente de procesamiento en segundo plano (Worker)}
+El sistema incorpora un proceso independiente denominado Worker, desarrollado con NestJS, cuya responsabilidad principal es ejecutar tareas que no necesitan procesarse directamente durante una solicitud del usuario.
+
+Este componente utiliza una cola de trabajos administrada mediante pg-boss y almacenada en PostgreSQL. Entre sus responsabilidades se encuentra el procesamiento de tareas relacionadas con el envío de notificaciones push a los navegadores de los usuarios.
+
+De esta manera, se evita que determinadas operaciones secundarias interfieran con la respuesta inmediata de las solicitudes realizadas desde la interfaz.
+
+\subsubsection{Componentes de comunicación e infraestructura compartida}
+Además de las capas principales, el sistema cuenta con componentes de infraestructura que permiten la comunicación, seguridad y coordinación entre sus diferentes partes.
+
+Caddy funciona como proxy inverso y punto de entrada de la aplicación: dirige las solicitudes generales hacia el frontend y las solicitudes correspondientes a \texttt{/api} hacia el backend.
+
+Asimismo, el sistema utiliza mecanismos de autenticación mediante sesiones, protección CSRF, control de permisos por roles, eventos internos y comunicación en tiempo real mediante WebSocket.
+
+Finalmente, el paquete compartido de contratos contiene esquemas de validación y definiciones de tipos utilizados tanto por el frontend como por el backend. Esto permite mantener una estructura coherente en el intercambio de información entre ambos componentes.
+
+\subsubsection{Funcionamiento general de la arquitectura}
+El funcionamiento general comienza cuando un usuario accede al sistema desde un navegador. La solicitud llega a Caddy, que la dirige al frontend para mostrar la interfaz correspondiente o al backend cuando se requiere acceder a una operación de la API.
+
+El backend procesa la solicitud, verifica la identidad y los permisos del usuario, aplica las reglas de negocio y consulta o modifica la información almacenada en PostgreSQL. Cuando la operación involucra archivos, utiliza el servicio de almacenamiento SeaweedFS.
+
+Cuando una operación genera eventos o tareas adicionales, estos pueden activar mecanismos de notificación, actualización en tiempo real o procesamiento mediante el Worker.
+
+Esta organización permite que los componentes trabajen de manera coordinada, manteniendo separadas sus responsabilidades y facilitando la administración de los procesos de gestión de Trabajos Terminales.
+
+
+
 %---------------------------------------------------------
 \section{Diseño detallado}
 \label{sec:disenoDetallado}

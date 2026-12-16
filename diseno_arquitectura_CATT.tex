@@ -9,6 +9,147 @@ Este apartado describe la arquitectura del sistema CATT: sus elementos, la respo
 
 El sistema es un monolito modular con tres procesos desplegables: \texttt{web} (aplicación Nuxt), \texttt{api} (NestJS, con las reglas de negocio) y \texttt{worker} (cola de notificaciones push). Los datos, las sesiones y la cola de trabajos residen en PostgreSQL; los archivos, en un almacén compatible con S3.
 
+\subsection{Propiedades de software y requerimientos no funcionales a considerar}
+\label{sec:propiedadesRNF}
+
+Los requerimientos no funcionales establecen las condiciones de calidad, operación y comportamiento que debe cumplir CATT SYSTEM. Estos permiten definir criterios para evaluar la seguridad, el rendimiento, la disponibilidad, la confiabilidad y la facilidad de uso y mantenimiento de la plataforma.
+
+Las propiedades descritas a continuación se fundamentan en la arquitectura y las funcionalidades identificadas en el código fuente del proyecto. Los valores cuantitativos se plantean como objetivos iniciales de diseño, no como resultados obtenidos mediante pruebas de rendimiento o disponibilidad.
+
+\par\medskip\noindent\textbf{1. Seguridad}\par\nobreak
+CATT SYSTEM debe proteger la información académica y personal almacenada, evitando el acceso no autorizado a los módulos y recursos de la plataforma.
+
+El sistema cuenta con mecanismos de autenticación y autorización mediante sesiones, control de acceso por roles y validación de permisos. También implementa medidas de protección para las solicitudes HTTP y el manejo de credenciales.
+
+\noindent\textbf{Requerimientos y condiciones:}
+\begin{itemize}
+\item Las funcionalidades privadas deben requerir una sesión autenticada, excepto las rutas expresamente definidas como públicas.
+\item El acceso a los módulos debe estar condicionado por los permisos correspondientes al tipo de usuario.
+\item Las contraseñas deben almacenarse mediante mecanismos de hash seguros, evitando conservarlas en texto plano.
+\item Las sesiones deben utilizar cookies con atributos de seguridad, como \texttt{HttpOnly} y \texttt{SameSite}.
+\item Las operaciones que modifican información deben contar con protección contra ataques CSRF.
+\item Deben existir mecanismos para limitar intentos de inicio de sesión y reducir intentos automatizados.
+\item Las variables sensibles y credenciales de los servicios deben administrarse mediante variables de entorno.
+\end{itemize}
+
+\noindent\textbf{Objetivos y criterios de aceptación:}
+\begin{itemize}
+\item El 100 \% de las rutas privadas debe requerir autenticación.
+\item El 100 \% de las operaciones restringidas debe validar los permisos correspondientes.
+\item Las solicitudes de modificación sin protección CSRF válida deben ser rechazadas.
+\item Los intentos de acceso no autorizado deben producir una respuesta de rechazo sin exponer información sensible.
+\end{itemize}
+
+\noindent\textbf{Método de verificación:}
+Realizar pruebas de autenticación con usuarios de diferentes roles, intentar acceder a módulos restringidos, verificar el comportamiento de las sesiones y comprobar el rechazo de solicitudes sin protección CSRF válida.
+
+\par\medskip\noindent\textbf{2. Integridad y trazabilidad de la información}\par\nobreak
+La plataforma debe garantizar que los registros académicos y administrativos mantengan su consistencia durante las operaciones de consulta, creación, modificación y eliminación.
+
+Para ello, el backend utiliza PostgreSQL mediante Prisma y cuenta con un servicio de auditoría que registra acciones relevantes mediante una estructura encadenada de hashes.
+
+\noindent\textbf{Requerimientos y condiciones:}
+\begin{itemize}
+\item Las operaciones que involucren varios registros relacionados deben mantener la consistencia de la información mediante transacciones cuando corresponda.
+\item Las acciones auditadas deben identificar al actor, la acción realizada, la entidad involucrada y los metadatos asociados.
+\item Los registros de auditoría deben conservar su integridad mediante el mecanismo de encadenamiento de hashes.
+\item La carga de archivos debe mantener la correspondencia entre los archivos almacenados y sus metadatos en la base de datos.
+\item Los archivos deben validarse antes de aceptarse, incluyendo la comprobación de su contenido y tipo.
+\item El acceso a los archivos debe estar limitado a los usuarios autorizados.
+\end{itemize}
+
+\noindent\textbf{Objetivos y criterios de aceptación:}
+\begin{itemize}
+\item El 100 \% de las operaciones definidas como auditables debe generar su registro correspondiente.
+\item Los registros de auditoría deben permitir identificar quién realizó una acción y sobre qué entidad.
+\item Una modificación o eliminación de entradas anteriores de la cadena de auditoría debe poder detectarse mediante la validación de hashes.
+\item Una operación de carga que no pueda completarse correctamente no debe dejar archivos sin correspondencia con sus registros.
+\end{itemize}
+
+\noindent\textbf{Método de verificación:}
+Ejecutar operaciones sobre los registros, comprobar la generación de entradas de auditoría, revisar la consistencia de las transacciones y realizar pruebas de validación de archivos y de integridad de la cadena de hashes.
+
+\par\medskip\noindent\textbf{3. Rendimiento}\par\nobreak
+CATT SYSTEM debe ofrecer tiempos de respuesta adecuados para que los usuarios puedan consultar información, navegar entre módulos y realizar operaciones sin retrasos excesivos.
+
+La arquitectura utiliza Nuxt en el frontend y NestJS en el backend, con comunicación mediante solicitudes HTTP y respuestas JSON. La separación de las tareas en segundo plano mediante un worker permite evitar que determinadas operaciones bloqueen el procesamiento habitual de solicitudes.
+
+\noindent\textbf{Requerimientos y condiciones:}
+\begin{itemize}
+\item Las páginas principales deben mostrar su contenido en tiempos adecuados bajo condiciones normales de conexión.
+\item Las consultas frecuentes deben ejecutarse de manera eficiente.
+\item Las operaciones de escritura deben proporcionar una respuesta o confirmación al usuario en un tiempo razonable.
+\item Las tareas que no necesitan ejecutarse inmediatamente deben poder procesarse en segundo plano.
+\item Las imágenes y los archivos utilizados por la plataforma deben optimizarse para reducir tiempos de transferencia.
+\item El sistema debe evitar consultas y procesamiento innecesarios que afecten el tiempo de respuesta.
+\end{itemize}
+
+\noindent\textbf{Objetivos iniciales de rendimiento:}
+
+{\footnotesize
+\begin{longtable}{|>{\raggedright\arraybackslash}p{.52\textwidth}|>{\raggedright\arraybackslash}p{.38\textwidth}|}
+\hline
+{\cellcolor{colorAgua}Indicador} & {\cellcolor{colorAgua}Objetivo inicial} \\ \hline
+\endhead
+First Contentful Paint (FCP) & $\leq$ 1.8 s \\ \hline
+Largest Contentful Paint (LCP) & $\leq$ 2.5 s \\ \hline
+Interaction to Next Paint (INP) & $\leq$ 200 ms \\ \hline
+Cumulative Layout Shift (CLS) & $\leq$ 0.1 \\ \hline
+Consultas GET comunes a la API & $\leq$ 500 ms \\ \hline
+Operaciones de escritura comunes & $\leq$ 1 s \\ \hline
+Carga de imágenes pequeñas optimizadas & 0.5--1.5 s \\ \hline
+\end{longtable}
+}
+
+Los valores de FCP, LCP, INP y CLS corresponden a umbrales de referencia de Google para una buena experiencia de usuario. Se consideran objetivos de evaluación en el percentil 75 de las visitas. Los tiempos de respuesta de la API y de las imágenes son metas internas propuestas para el proyecto, no límites establecidos por Google.
+
+\noindent\textbf{Método de verificación:}
+Utilizar herramientas como Lighthouse y PageSpeed Insights para evaluar el rendimiento del frontend. Para el backend, medir los tiempos de respuesta de los endpoints mediante pruebas de solicitudes y herramientas de carga. Comparar los resultados obtenidos con los objetivos establecidos.
+
+\par\medskip\noindent\textbf{4. Disponibilidad}\par\nobreak
+La plataforma debe permanecer accesible para los usuarios durante los periodos de operación académica y administrativa, reduciendo las interrupciones ocasionadas por fallos de los servicios que la integran.
+
+La arquitectura contempla PostgreSQL, almacenamiento de archivos compatible con S3, una API, un worker y un proxy inverso. También dispone de endpoints para comprobar el estado de los servicios principales.
+
+\noindent\textbf{Requerimientos y condiciones:}
+\begin{itemize}
+\item El sistema debe permitir comprobar si el proceso de la API continúa activo.
+\item Debe verificar la disponibilidad de PostgreSQL, la cola de tareas y el almacenamiento de archivos.
+\item Los componentes deben poder desplegarse de forma organizada mediante Docker Compose.
+\item Los errores de conexión con servicios externos deben identificarse y comunicarse sin provocar fallos silenciosos.
+\item Las tareas en segundo plano deben contar con mecanismos de reintento cuando corresponda.
+\end{itemize}
+
+\noindent\textbf{Objetivo inicial de disponibilidad:}
+Se propone una disponibilidad mensual del 99.5 \%, como meta de diseño para una futura etapa de operación y evaluación.
+
+{\footnotesize
+\begin{longtable}{|>{\raggedright\arraybackslash}p{.35\textwidth}|>{\raggedright\arraybackslash}p{.55\textwidth}|}
+\hline
+{\cellcolor{colorAgua}Disponibilidad} & {\cellcolor{colorAgua}Tiempo de interrupción aproximado en 30 días} \\ \hline
+\endhead
+99 \% & 7 h 12 min \\ \hline
+99.5 \% & 3 h 36 min \\ \hline
+99.9 \% & 43 min 12 s \\ \hline
+\end{longtable}
+}
+
+Este porcentaje es una meta propuesta y no representa una disponibilidad actualmente medida o garantizada.
+
+\noindent\textbf{Método de verificación:}
+Monitorear periódicamente los endpoints de salud, registrar los periodos de interrupción y calcular la disponibilidad mensual. También se pueden realizar pruebas controladas de desconexión de servicios para verificar el comportamiento del sistema ante fallos.
+
+\par\medskip\noindent\textbf{5. Confiabilidad}\par\nobreak
+El sistema debe ejecutar sus operaciones de manera consistente y manejar adecuadamente los errores que puedan presentarse durante su funcionamiento.
+
+La confiabilidad es importante porque CATT SYSTEM administra información relacionada con procesos académicos y administrativos que deben conservar su consistencia.
+
+\noindent\textbf{Requerimientos y condiciones:}
+\begin{itemize}
+\item Las operaciones de base de datos deben utilizar transacciones cuando sea necesario mantener la consistencia entre varios registros.
+\item Los errores deben manejarse de forma controlada y comprensible. % TODO: Completar esta viñeta y el resto de puntos (Objetivos / Método de verificación) si se cortó el texto original
+\end{itemize}
+
 \subsection{Descripción de cada elemento de la arquitectura}
 \label{sec:arqElementos}
 
