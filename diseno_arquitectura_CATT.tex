@@ -292,4 +292,55 @@ Este recorrido corresponde al envío del borrador descrito en el caso de uso de 
 Las dependencias van de la presentación hacia la API (\texttt{pages \ensuremath{\rightarrow} composables \ensuremath{\rightarrow} api}). Dentro de la API van de los controladores hacia los servicios, y de estos hacia \texttt{shared} y \texttt{PrismaService}. Entre dominios hay dependencias dirigidas por importación de módulo, por ejemplo \texttt{seguimiento \ensuremath{\rightarrow} protocolo \ensuremath{\rightarrow} propuesta} y \texttt{protocolo \ensuremath{\rightarrow} calendar, archivo, notification, profile, identity}; no hay ciclos entre módulos ni uso de \texttt{forwardRef}.
 
 La comunicación hacia atrás, de la infraestructura al dominio, nunca es una importación: se hace por eventos (\texttt{DomainEvents}), por reglas registradas (\texttt{NotificationRegistry}, \texttt{SchedulerService.\allowbreak{}register}) o por colas (pg-boss). \texttt{api} y \texttt{worker} no se invocan entre sí: solo comparten PostgreSQL y las definiciones de colas. \texttt{contracts} es la única dependencia compartida entre \texttt{web} y \texttt{api}, y lo es solo en compilación.
+
+\subsection{Ventajas y desventajas de la arquitectura}
+\label{sec:arqVentajasDesventajas}
+
+La arquitectura cliente-servidor de CATT, con un backend de tipo monolito modular, presenta beneficios y limitaciones derivados de sus decisiones de diseño. El análisis considera la implementación documentada del sistema y su alcance dentro de ESCOM[cite: 1].
+
+\par\medskip\noindent\textbf{Ventajas}\par\nobreak
+
+\begin{itemize}
+\item \textbf{Modularidad.} La separación en módulos de protocolos, seguimiento, propuestas y mensajería organiza la lógica según las responsabilidades del dominio[cite: 1].
+\item \textbf{Mantenimiento.} La estructura de controladores y servicios y las restricciones de importación mediante ESLint favorecen la localización de cambios y errores[cite: 1].
+\item \textbf{Reutilización.} Los contratos compartidos con Zod y TypeScript reducen la duplicación de esquemas y tipos entre Nuxt y NestJS[cite: 1].
+\item \textbf{Seguridad centralizada.} Los mecanismos de autenticación, autorización por roles y protección CSRF permiten aplicar controles comunes desde el backend[cite: 1].
+\item \textbf{Integridad de datos.} Las transacciones de PostgreSQL permiten confirmar o revertir conjuntamente cambios de estado, registros de eventos y auditoría en operaciones de protocolos[cite: 1].
+\item \textbf{Desacoplamiento.} Los eventos de dominio permiten reutilizar el servicio de notificaciones; pg-boss y el worker separan la entrega Web Push del procesamiento principal[cite: 1].
+\item \textbf{Reproducibilidad.} Docker Compose proporciona una configuración común para ejecutar los servicios en entornos locales y de demostración[cite: 1].
+\end{itemize}
+
+\par\medskip\noindent\textbf{Desventajas}\par\nobreak
+
+\begin{itemize}
+\item \textbf{Escalabilidad horizontal limitada.} La API admite una sola instancia debido al registro local de conexiones WebSocket y a la ejecución local de tareas de revisión programadas. Los módulos no se escalan de forma independiente[cite: 1].
+\item \textbf{Acoplamiento interno.} Algunos servicios mantienen numerosas dependencias; \texttt{ProtocoloService} presenta ocho dependencias en su constructor, lo que aumenta la complejidad de modificación[cite: 1].
+\item \textbf{Centralización de datos.} PostgreSQL concentra datos académicos, sesiones y colas de trabajos. Una interrupción puede afectar simultáneamente estas funciones[cite: 1].
+\item \textbf{Pérdida potencial de eventos.} \texttt{DomainEvents} opera en memoria. Una interrupción entre la confirmación de una transacción y la emisión del evento puede impedir la generación de una notificación[cite: 1].
+\item \textbf{Protección de solicitudes limitada.} La revisión arquitectónica identifica limitación de frecuencia en el inicio de sesión, pero no un mecanismo general para los demás endpoints[cite: 1].
+\item \textbf{Disponibilidad compartida.} Una interrupción del proceso de la API puede afectar conjuntamente los módulos del monolito[cite: 1].
+\item \textbf{Despliegue manual.} Existe integración continua para verificar y construir el código, pero no un proceso automatizado de despliegue[cite: 1].
+\end{itemize}
+
+\par\medskip\noindent\textbf{Análisis comparativo}\par\nobreak
+
+{\footnotesize
+\begin{longtable}{|>{\raggedright\arraybackslash}p{.22\textwidth}|>{\raggedright\arraybackslash}p{.35\textwidth}|>{\raggedright\arraybackslash}p{.35\textwidth}|}
+\hline
+{\cellcolor{colorAgua}Aspecto} & {\cellcolor{colorAgua}Ventaja} & {\cellcolor{colorAgua}Desventaja}\\ \hline
+\endhead
+Modularidad & Organización por dominio. & Acoplamiento de servicios. \\ \hline
+Persistencia & Integridad transaccional. & Dependencia centralizada de PostgreSQL. \\ \hline
+Comunicación & Eventos y entrega asíncrona. & Riesgo de pérdida de eventos en memoria. \\ \hline
+Seguridad & Controles de acceso comunes. & Sin limitación general identificada de solicitudes. \\ \hline
+Escalabilidad & Worker escalable de forma independiente. & Una sola instancia de la API. \\ \hline
+Despliegue & Entorno reproducible. & Publicación manual de versiones. \\ \hline
+\caption{Comparación de las decisiones arquitectónicas.}
+\label{tab:comparacionArquitectura}
+\end{longtable}
+}
+
+\par\medskip\noindent\textbf{Valoración general.}\par\nobreak
+
+La arquitectura resulta razonable para el alcance académico de CATT en ESCOM, al favorecer la integración y organización de sus funcionalidades. Sus restricciones de escalabilidad, disponibilidad y confiabilidad de eventos deben considerarse ante un posible crecimiento. No se dispone de pruebas de carga que permitan cuantificar su capacidad o rendimiento[cite: 1].
 \endgroup
