@@ -8,141 +8,455 @@
 	A continuacion presentamos el análisis del problema que sustenta el proyecto de desarrollo de software. El presente analisis establece las características presentes en el área de posgrado para describit a continuación los proncipales problemas encontrados y sus posibles soluciones.
 }
 
-%---------------------------------------------------------
 \section{Análisis de la problemática}
 
-\cdtInstrucciones{
-Las problemáticas de comunicación, compromiso e información dispersa afectan el desarrollo de los Trabajos Terminales, provocando dificultades en la coordinación entre alumnos, profesores y CATT, y retrasos en el cumplimiento de actividades. 
-}
-% - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-\subsection{Contexto del proyecto}
+\subsection{Descripción del contexto}
+La Escuela Superior de Cómputo (ESCOM), perteneciente al Instituto Politécnico Nacional (IPN), contempla dentro de su programa académico de Ingeniería en Sistemas Computacionales las unidades de aprendizaje Trabajo Terminal I (TT-I) y Trabajo Terminal II (TT-II), cuyo propósito es que los estudiantes desarrollen un proyecto que integre y demuestre las competencias adquiridas durante su formación profesional.
 
-La Comisión Académica de Trabajos Terminales (CATT) de la Escuela Superior de Cómputo (ESCOM) es el área encargada de recibir, organizar y dar seguimiento a los trabajos terminales realizados por los alumnos como parte de su proceso de titulación. Para llevar a cabo estas actividades, es necesario gestionar información relacionada con los alumnos, profesores, asesores, sinodales y las distintas etapas que conforman el desarrollo de un Trabajo Terminal. \\
+La coordinación y administración de las actividades relacionadas con estas unidades de aprendizaje corresponde a la Comisión Académica de Trabajos Terminales (CATT), organismo encargado de planificar y coordinar los procesos de registro, evaluación y seguimiento de los proyectos. Entre sus responsabilidades se encuentran la revisión de protocolos, la asignación de sinodales, la administración del calendario de actividades y la coordinación de las evaluaciones correspondientes. Asimismo, intervienen diferentes participantes, como alumnos, directores de Trabajo Terminal, sinodales, profesores de seguimiento y docentes titulares, cada uno con responsabilidades específicas dentro del proceso.
 
-Actualmente, la administración de estos procesos se realiza mediante diferentes herramientas y plataformas digitales, entre ellas archivos de Excel, páginas de internet y redes sociales. Esta distribución de los medios de trabajo provoca que la información no se encuentre concentrada en un solo lugar y que tanto los alumnos como el personal involucrado tengan dificultades para localizarla, consultarla y mantenerse al tanto de los avisos y actividades correspondientes. 
+Actualmente, la administración de estos procedimientos requiere el uso de diferentes herramientas digitales y medios de comunicación. Para el almacenamiento y consulta de información se utilizan hojas de cálculo de Excel, mediante las cuales se mantienen registros de los alumnos, protocolos y calificaciones. Sin embargo, la información se encuentra distribuida en diferentes archivos, por lo que es necesario consultar más de un documento para localizar y relacionar los datos correspondientes a cada estudiante y su proyecto.
 
-% - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-\subsection{Problemas identificados}
+De igual manera, el registro inicial de los protocolos se realiza mediante formularios de Google, mientras que la comunicación entre la CATT y los participantes se lleva a cabo principalmente a través del correo electrónico. Por otra parte, la publicación de calendarios, avisos, lineamientos y documentación se distribuye en diferentes plataformas, entre ellas el sitio web institucional de ESCOM y los medios oficiales de comunicación de la comisión. Esta dinámica obliga a los estudiantes y profesores a consultar distintas fuentes para mantenerse informados sobre las actividades y requisitos correspondientes a cada etapa del Trabajo Terminal.
 
-El problema general que atiende el presente proyecto es:  
+Durante el desarrollo de los proyectos también existe una interacción constante entre alumnos, directores, sinodales y profesores de seguimiento. Estos participantes deben intercambiar información, revisar documentos, comunicar observaciones y dar seguimiento a los avances académicos. No obstante, al depender de diferentes medios de comunicación y herramientas independientes, la consulta de información y la coordinación entre los involucrados pueden presentar dificultades, especialmente cuando los mensajes no son atendidos oportunamente o no existe un medio de comunicación compartido y consistente.
 
+En este contexto, la gestión de los Trabajos Terminales representa un proceso académico que involucra una cantidad considerable de información, documentación, participantes y fechas establecidas. Aunque actualmente existen procedimientos y herramientas para llevar a cabo estas actividades, su distribución en diferentes plataformas genera la necesidad de realizar consultas y registros de manera separada, lo que representa una oportunidad para mejorar la organización, disponibilidad y seguimiento de la información.
 
-\begin{quotation}
-	{\em Mejorar la administración, seguimiento y comunicación de los trabajos terminales}
-\end{quotation}
+Ante esta situación, surge la propuesta de desarrollar CATT SYSTEM, una plataforma web orientada a centralizar los procesos administrativos y académicos relacionados con los Trabajos Terminales de ESCOM, manteniendo los lineamientos institucionales establecidos y facilitando la interacción entre los diferentes participantes.
 
-Los problemas identificados son\FootnotePrioridad
+\subsection{Planteamiento del problema general}
+Actualmente, la gestión de los Trabajos Terminales en la Escuela Superior de Cómputo presenta dificultades relacionadas con la dispersión de la información, la falta de centralización de los procesos administrativos y las limitaciones en el seguimiento de las actividades académicas.
 
-\begin{problemas}
-	\problema{P-01}{Comunicación }{Los alumnos tienen dificultad para comunicarse tanto con el personal de la CATT, profesores y viceversa  }{MA}
-	\problema{P-02}{Dispersión de la información  }{La información relacionada con los Trabajos Terminales se encuentra distribuida en diferentes archivos, páginas de Facebook y plataformas, dificultando su consulta, actualización y administración. }{A}
-	\problema{P-03}{Centralización administrativa }{La CATT utiliza diferentes herramientas (múltiples hojas de Excel, formularios de Google, )para realizar sus actividades administrativas, lo que dificulta organizar, consultar y mantener un seguimiento adecuado de la información y los procesos de cada Trabajo Terminal. }{MA}
-	\problema{P-04}{Compromiso}{Los alumnos no respetan los tiempos delimitados por sus directores de protocolo, dejan pasar o aplazan reuniones, o simplemente no comunican en tiempo los avances adecuados }{B}
-	\problema{P-05}{Entregas tardías}{Los alumnos no respetan los tiempos establecidos de entrega de avances de sus trabajos}{B}
-	\problema{P-06}{Bitácoras inconsistentes}{Los alumnos entregan bitácoras con información falsa o alterada, que no corresponde con el trabajo que han realizado}{M}
-	\problema{P-07}{Plataforma propia}{La CATT no cuenta con un sistema, plataforma o pagina de Facebook en la que puedan subir información de manera propia, siempre tiene que solicitar la publicación de un articulo al responsable de la plataforma.}{M}
-	\problema{P-08}{ Proceso disperso}{Para poder registrar tu protocolo tienes que visitar mínimo 3 páginas de información, abrir 5 pdfs y mandar dos correos}{MA}
-	\problema{P-09}{ Localizar información constitucional}{Los alumnos tienen dificultades para encontrar las páginas y medios oficiales de la CATT, así como para identificar dónde consultar la información correspondiente a los Trabajos Terminales.}{MA}
-	\problema{P-10}{Reparticion desigual de protocolos}{Al momento de que cada profesor selecciona el protocolo que quiere dar seguimiento, sobran algunos que nadie elige, los cuales los jefes de academia asignan de manera no equitativa a los profesores}{M}
-\end{problemas}
+La Comisión Académica de Trabajos Terminales (CATT) utiliza diferentes herramientas para administrar la información de los estudiantes, registrar protocolos, consultar calificaciones y coordinar las actividades correspondientes a cada etapa del proceso. Esta información se encuentra distribuida en distintos archivos de Excel, formularios de Google y plataformas institucionales, lo que provoca que su consulta, actualización y organización requieran realizar búsquedas y registros independientes. Como consecuencia, localizar información específica de un alumno o de su Trabajo Terminal puede convertirse en una actividad tardada y poco eficiente.
 
-% - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-\subsection{Análisis de causas probables}
+Por otra parte, la comunicación entre los alumnos, directores, sinodales, profesores de seguimiento y la propia CATT depende principalmente del correo electrónico y en algunos casos Microsoft Teams (plataforma mal calificada por los alumnos, debido a sus limitantes en comunicación y avisos). Esta situación dificulta mantener un seguimiento continuo de las solicitudes, observaciones, evaluaciones y entregas, debido a que no siempre es posible identificar oportunamente si un mensaje fue recibido, si una actividad fue atendida o si existe algún pendiente por resolver.
 
+Asimismo, existe una problemática relacionada con el cumplimiento de las fechas establecidas para las actividades académicas. Durante el semestre, los profesores de seguimiento deben registrar los avances de los estudiantes en diferentes periodos; sin embargo, la falta de un mecanismo centralizado que permita registrar y consultar las fechas reales de entrega dificulta mantener un control preciso sobre estas actividades. Esto puede ocasionar inconsistencias entre las fechas programadas y las fechas reportadas por los participantes, reduciendo la confiabilidad del seguimiento y el cumplimiento de los plazos establecidos.
+
+Estas dificultades no afectan únicamente a la administración de la CATT, sino también a los estudiantes y profesores involucrados, quienes deben consultar diferentes plataformas, gestionar documentos por separado y mantener comunicación mediante distintos canales para cumplir con sus responsabilidades.
+
+Por lo tanto, se identifica la necesidad de implementar una solución tecnológica integral que permita centralizar la administración de los Trabajos Terminales, concentrando en un solo entorno el registro de información, la gestión de documentos, la comunicación entre participantes, el seguimiento de evaluaciones y el control de fechas de entrega. La ausencia de una herramienta que integre estas funciones representa una limitación para mantener un proceso organizado, transparente y eficiente durante todas las etapas de los Trabajos Terminales en ESCOM.
+
+\subsection{Descomposición del problema}
+Para comprender de manera más específica las dificultades presentes en la gestión de los Trabajos Terminales de ESCOM, el problema general puede dividirse en los siguientes aspectos:
+
+\subsubsection{Dispersión y organización de la información}
+La información de los alumnos, protocolos y calificaciones se encuentra distribuida en diferentes archivos de Excel y herramientas digitales. Esto dificulta su consulta, actualización y organización, debido a que es necesario recurrir a distintas fuentes para localizar los datos correspondientes a cada Trabajo Terminal.
+
+\subsubsection{Fragmentación de los medios de comunicación}
+La comunicación entre la CATT, los alumnos y el personal docente se realiza principalmente mediante correo electrónico y otros medios externos. La falta de un canal centralizado dificulta mantener una comunicación continua, consultar conversaciones anteriores y conocer el estado de las solicitudes o actividades pendientes.
+
+\subsubsection{Dificultades en el seguimiento académico}
+Los profesores de seguimiento deben registrar periódicamente los avances de los estudiantes durante el semestre. Sin embargo, la administración de estas actividades mediante procedimientos separados dificulta conocer oportunamente el estado de cada proyecto y mantener un control organizado de las revisiones y evaluaciones realizadas.
+
+\subsubsection{Falta de control y consistencia en las fechas de entrega}
+Las fechas establecidas para la entrega de avances y otras actividades académicas no siempre cuentan con un mecanismo que permita verificar de manera precisa cuándo fueron realizadas. Esto puede ocasionar diferencias entre las fechas programadas y las fechas reportadas por los participantes, afectando la confiabilidad del seguimiento académico y el cumplimiento de los plazos.
+
+\subsubsection{Administración y consulta de documentos}
+Los documentos relacionados con los Trabajos Terminales se reciben, almacenan y consultan mediante diferentes plataformas. Esta situación dificulta su localización y organización, además de complicar el seguimiento de las correcciones y modificaciones realizadas durante el desarrollo de cada proyecto.
+
+\subsubsection{Falta de integración de los procesos administrativos}
+Las actividades de registro, asignación de profesores y sinodales, evaluación, seguimiento y consulta de información se realizan mediante herramientas independientes. La ausencia de un entorno que integre estos procedimientos incrementa la necesidad de realizar tareas repetitivas y dificulta mantener una visión general del estado de cada Trabajo Terminal.
+
+\subsection{Causas y consecuencias}
+Las dificultades identificadas en la gestión de los Trabajos Terminales de ESCOM tienen su origen principalmente en la utilización de herramientas independientes para administrar la información, la comunicación y las actividades académicas. Esta situación genera distintos inconvenientes que afectan tanto al personal administrativo de la CATT como a los alumnos y profesores involucrados.
+
+A continuación, se describen las principales causas y sus respectivas consecuencias:
+
+\subsubsection{Información distribuida en diferentes archivos y plataformas}
 \begin{description}
-	\item[P-01] Existen los siguientes problemas de comunicación durante el proceso: 
-	\begin{itemize}
-		\item Alumno – profesor: La falta de comunicación se debe a que algunos profesores no proporcionan un canal de contacto adecuado, como WhatsApp u otro medio más directo. En su lugar, se limitan a utilizar el correo electrónico institucional o plataformas como Teams, en las que no siempre están atentos a los mensajes o incluso tienen desactivadas las notificaciones. 
-		\item CATT – Comunidad: Cuando la CATT publica algún comunicado importante, generalmente lo hace a través de Facebook. Sin embargo, existen dos páginas relacionadas con la comisión, por lo que no hay certeza sobre cuál es la oficial o a cuál deben prestar mayor atención los alumnos. Además, no existe un medio de comunicación directa y constante entre la CATT, los directivos y los alumnos. 
-	\end{itemize}
-	\item[P-02] La dispersión de la información es provocada por la existencia de múltiples canales de difusión, como la página web de ESCOM, la página general de Facebook de ESCOM y la página de Facebook de la CATT. Al no contar con un medio único y propio para publicar la información, los alumnos deben consultar diferentes plataformas para mantenerse informados. 
-	\item[P-03] Al tener un proceso de trabajo ya establecido, existe resistencia a utilizar o implementar nuevas tecnologías que permitan mejorar la forma en que se realizan las actividades. 
-	\item[P-04] Al no contar con un registro real de los avances, entregas y reuniones, los alumnos tienen la posibilidad de cumplir o hacer caso omiso de las fechas y actividades establecidas, sin que exista un seguimiento adecuado. 
-	\item[P-05] Las fechas de entrega de avances no se establecen ni registran de manera formal. En ocasiones, únicamente se comunican verbalmente, lo que provoca que no exista un registro claro al cual puedan recurrir los alumnos y profesores.  
-	\item[P-06] No se lleva un registro organizado y actualizado de los avances que presenta cada proyecto, lo que dificulta conocer su estado y el progreso que ha tenido durante su desarrollo. 
-	\item[P-07]  Existe la percepción de que no es necesario implementar un sistema externo que facilite y apoye la administración de los procesos relacionados con los Trabajos Terminales. 
-	\item[P-08] Al no contar con un proceso centralizado, es necesario utilizar diferentes herramientas para realizar las actividades administrativas, como el envío de correos electrónicos, el llenado de formatos, la elaboración de acuses y otros procedimientos. 
-	\item[P-09] La CATT utiliza distintas plataformas para publicar información y no mantiene un canal principal de difusión. En ocasiones, los comunicados se publican en la página general de Facebook de ESCOM y, en otras, en la página de Facebook de la propia CATT, lo que genera confusión entre los alumnos. 
-	\item[P-10] Al no contar con un registro de la cantidad de protocolos asignados a cada profesor, no existe un parámetro de referencia que permita determinar una distribución equitativa de los trabajos que debe revisar y a los que debe dar seguimiento cada uno. 
+	\item[Causa:] El registro y almacenamiento de información se realiza mediante diferentes archivos de Excel y formularios de Google, sin contar con una fuente única que concentre los datos de los alumnos, protocolos y calificaciones.
+	\item[Consecuencia:] Se incrementa el tiempo necesario para localizar y consultar información, además de dificultar su actualización y organización. Asimismo, existe el riesgo de generar registros duplicados o inconsistencias entre los diferentes archivos.
 \end{description}
 
-% - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-\subsection{Análisis de posibles consecuencias}
-
-
+\subsubsection{Dependencia de medios externos de comunicación}
 \begin{description}
-	\item[P-01]  No se llevará un seguimiento adecuado por parte de los profesores, lo que provocará una mala organización de los tiempos y las fechas de entrega de los Trabajos Terminales. 
-	\item[P-02] Se irán acumulando cada vez más canales de comunicación, hasta llegar a tener tantos medios disponibles que los alumnos no tendrán certeza de cuál es el correcto para consultar la información. 
-	\item[P-03] Se continuará acumulando una gran cantidad de archivos y documentos, haciendo que el proceso sea cada vez más complicado de comprender y llevar a cabo, especialmente para el personal nuevo que se incorpore a la CATT. 
-	\item[P-04] . Los alumnos dejarán de prestar atención a las fechas de entrega de avances y podrían limitar su comunicación con los profesores únicamente a los momentos en que necesiten alguna firma o autorización. Como consecuencia, los profesores también podrían perder el interés en involucrarse y dar seguimiento al desarrollo de los proyectos. 
-	\item[P-05] Las entregas intermedias de avances podrían dejar de realizarse. Este proceso, que debería servir para mantener un control adecuado del desarrollo de los proyectos, terminaría desapareciendo debido a la falta de seguimiento y cumplimiento por parte de los participantes.  
-	\item[P-06]  Al observar que algunos alumnos no respetan o modifican la información registrada en las bitácoras, se podría optar por dejar de revisarlas o considerarlas como un medio de seguimiento, perdiendo así su utilidad dentro del proceso. 
-	\item[P-07] La CATT continuará dependiendo de otras personas o áreas para publicar sus comunicados, lo que limitará su capacidad para difundir información de manera oportuna y autónoma. 
-	\item[P-08]  El proceso de registro de los protocolos se volverá cada vez más complicado, hasta llegar a un punto en el que la CATT tenga dificultades para administrar y controlar la cantidad de registros y solicitudes recibidas. 
-	\item[P-09] Los alumnos no tendrán certeza sobre cuál es el medio oficial para consultar información, lo que podría provocar confusiones, pérdida de comunicados importantes y consultas en plataformas que no se encuentran actualizadas. 
-	\item[P-10] Los profesores podrían manifestar inconformidad ante la distribución desigual de los protocolos, especialmente si consideran que la cantidad de trabajos asignados no corresponde a una carga de seguimiento equitativa. 
+	\item[Causa:] La comunicación entre alumnos, profesores, sinodales y personal de la CATT depende principalmente del correo electrónico y de otros medios externos, sin disponer de un canal institucional centralizado para todas las interacciones del proceso.
+	\item[Consecuencia:] Se dificulta dar seguimiento a las conversaciones, solicitudes y evaluaciones, así como identificar oportunamente si los mensajes fueron recibidos o atendidos por sus destinatarios.
 \end{description}
 
-% - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-\subsection{Características de la solución}
-
-
-Para atender la problemática anterior se propone implementar las siguientes acciones.
-
+\subsubsection{Falta de mecanismos centralizados para el seguimiento académico}
 \begin{description}
-	\item[P-01] Implementación de un sistema de chat interno que permita la comunicación directa entre profesores y alumnos. 
-	\item[P-02] Incorporación de un foro para la publicación y consulta de anuncios y comunicados oficiales. 
-	\item[P-03] Centralización de los procesos relacionados con los Trabajos Terminales en una misma aplicación web. 
-	\item[P-04] Implementación de un sistema de registro, avisos y recordatorios para las fechas de entrega de avances. 
-	\item[P-05] Incorporación de un calendario que permita consultar fechas importantes y recibir recordatorios de las actividades programadas. 
-	\item[P-06] Implementación de mecanismos para solicitar avances periódicamente y llevar un registro de las actividades realizadas por los alumnos. 
-	\item[P-07] Desarrollo de una plataforma web administrada directamente por el personal de la CATT, que permita gestionar la información y publicar comunicados sin depender de otras áreas. 
-	\item[P-08] Digitalización y estructuración del proceso de Trabajos Terminales para que sus etapas y actividades puedan realizarse y gestionarse dentro de la plataforma. 
-	\item[P-09] Concentración de la información relacionada con los Trabajos Terminales en la plataforma, permitiendo que los participantes puedan consultarla desde un mismo lugar. 
-	\item[P-10] Implementación de un sistema de conteo y control de los trabajos asignados a cada profesor, que permita consultar y evaluar la distribución de los protocolos. 
+	\item[Causa:] El registro de avances, revisiones y evaluaciones de los estudiantes depende de procedimientos y herramientas independientes, lo que dificulta mantener un control unificado de las actividades realizadas por cada participante.
+	\item[Consecuencia:] Se complica conocer el estado actual de cada Trabajo Terminal, identificar actividades pendientes y verificar el cumplimiento de las responsabilidades de alumnos y profesores.
 \end{description}
 
-% - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-\subsection{Síntesis de la problemática}
+\subsubsection{Insuficiente control de las fechas de entrega}
+\begin{description}
+	\item[Causa:] Los procedimientos actuales no cuentan con un mecanismo integrado que permita registrar y verificar de manera consistente las fechas reales de entrega de los avances académicos y otras actividades programadas.
+	\item[Consecuencia:] Pueden presentarse diferencias entre las fechas establecidas y las reportadas por los participantes, dificultando la supervisión del cumplimiento de los plazos y afectando la confiabilidad de los registros de seguimiento.
+\end{description}
 
+\subsubsection{Administración descentralizada de documentos}
+\begin{description}
+	\item[Causa:] Los documentos de los Trabajos Terminales se reciben y almacenan mediante diferentes herramientas y plataformas, sin un espacio único que permita organizar su historial de modificaciones y versiones.
+	\item[Consecuencia:] La localización de archivos anteriores o actualizados puede resultar complicada, dificultando la revisión de correcciones, la consulta de documentos y el seguimiento de los cambios realizados durante el desarrollo del proyecto.
+\end{description}
 
-%---------------------------------------------------------
-\section{Objetivos del proyecto}
+\subsubsection{Falta de integración entre los procedimientos administrativos y académicos}
+\begin{description}
+	\item[Causa:] Las actividades relacionadas con el registro de protocolos, asignación de sinodales, administración de calendarios, evaluaciones y seguimiento se gestionan mediante herramientas separadas.
+	\item[Consecuencia:] Se generan procesos fragmentados que requieren realizar consultas y actividades de manera independiente, aumentando la carga administrativa y dificultando la coordinación entre los diferentes participantes.
+\end{description}
 
-A partir del análisis realizado, se identificó que la gestión actual de los Trabajos Terminales presenta diversas dificultades relacionadas con la dispersión de información, la falta de comunicación entre los participantes y la ausencia de un seguimiento adecuado de las actividades y entregas. Estas situaciones afectan tanto la administración interna de la CATT como la participación de los alumnos y profesores durante el desarrollo de los proyectos. \\
+En conjunto, estas causas evidencian la necesidad de mejorar la forma en que se administra la información y se coordinan las actividades relacionadas con los Trabajos Terminales. Las consecuencias identificadas repercuten en la eficiencia de los procedimientos, la disponibilidad de la información y la capacidad de dar seguimiento oportuno a cada proyecto académico.
 
-Para atender estas problemáticas, se propone desarrollar una aplicación web que permita centralizar y digitalizar el proceso de los Trabajos Terminales en una sola plataforma. El sistema estará dirigido tanto al personal de la CATT, para facilitar la administración y el control de los procesos, como a los alumnos y profesores, quienes podrán consultar información, recibir comunicados, mantener comunicación y dar seguimiento a las actividades correspondientes. \\
+\subsection{Investigación de soluciones existentes (estado del arte)}
 
-Con la implementación de esta solución se espera mejorar la organización de la información, facilitar la comunicación entre los participantes, mantener un registro de los avances y entregas, así como reducir la dependencia de herramientas y plataformas externas. De esta manera, se busca contar con un proceso más organizado, accesible y eficiente, que facilite tanto las actividades administrativas de la CATT como el desarrollo y seguimiento de los Trabajos Terminales. 
-% - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-\subsection{Objetivo general}
+\subsubsection{Herramientas utilizadas actualmente en la CATT}
+Actualmente, la gestión de los Trabajos Terminales en la Escuela Superior de Cómputo (ESCOM) se apoya en diferentes herramientas digitales que cumplen funciones específicas dentro del proceso. Sin embargo, estas no se encuentran integradas en una sola plataforma, por lo que la información y las actividades administrativas se distribuyen entre distintos medios.
 
-Desarrollar una plataforma web, organizada y accesible para facilitar la comunicación, la gestión de documentos y el acceso a la información durante el proceso de Trabajos Terminales, mediante un chat integrado donde podrán participar los involucrados, un sistema de notificaciones, un módulo de gestión y consulta de documentos y un apartado de publicación de anuncios oficiales.
+Entre las herramientas utilizadas se encuentra una plataforma de acceso limitado cuya función consiste en permitir que los sinodales registren o compartan su veredicto respecto a la evaluación de los protocolos. Esta herramienta no está destinada a la consulta general de información ni al seguimiento integral de los Trabajos Terminales.
 
+También se utilizan archivos de Excel para almacenar y organizar información de los estudiantes, registros de protocolos y calificaciones. Para recopilar los datos iniciales de los protocolos se emplean formularios de Google Forms, mientras que la comunicación entre los participantes se realiza principalmente mediante correo electrónico.
 
-% - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-\subsection{Objetivos específicos}
+Por otra parte, la publicación de avisos, fechas importantes y comunicados se distribuye entre distintas páginas de Facebook y el sitio web institucional de ESCOM. Esto provoca que los participantes deban consultar diferentes medios para mantenerse informados sobre las actividades y los lineamientos del proceso.
 
+En conjunto, estas herramientas permiten realizar determinadas actividades de la CATT, pero no proporcionan un espacio centralizado que integre el registro, la evaluación, el seguimiento académico, la gestión documental y la comunicación entre los involucrados.
 
+\subsubsection{Necesidad de una solución integral}
+A partir del análisis de las herramientas actuales, se identifica la oportunidad de desarrollar una plataforma que reúna en un mismo entorno las actividades relacionadas con los Trabajos Terminales. La finalidad no es modificar los lineamientos institucionales, sino facilitar su cumplimiento mediante una mejor organización de la información y de los procesos.
+
+Por ello, CATT SYSTEM plantea integrar las funciones que actualmente se realizan mediante diferentes herramientas, permitiendo administrar los protocolos, las evaluaciones, las asignaciones de participantes, el seguimiento de los trabajos, las fechas importantes, las calificaciones y los documentos correspondientes. De esta manera, se busca reducir la dependencia de plataformas externas y facilitar el acceso a la información para cada participante, de acuerdo con su función dentro del proceso.
+
+\subsubsection{Referencias de soluciones implementadas en otras instituciones}
+Como referencia adicional, se identifican proyectos académicos e institucionales que han desarrollado plataformas para apoyar la gestión y el seguimiento de trabajos de titulación. Por ejemplo, el Instituto Tecnológico de Apizaco cuenta con un proyecto de plataforma web orientado al seguimiento de documentos de titulación, mientras que la Universidad Distrital Francisco José de Caldas desarrolló una propuesta para administrar y monitorear trabajos de grado desde su selección hasta su presentación final.
+
+Estos antecedentes muestran que la digitalización y centralización de los procesos académicos relacionados con trabajos de grado representan una alternativa utilizada en otras instituciones. No obstante, CATT SYSTEM se plantea de acuerdo con los procedimientos y necesidades particulares de la ESCOM.
+
+\subsection{Propuesta de una posible solución (versión preliminar del proyecto)}
+Se propone desarrollar una plataforma web denominada CATT SYSTEM, orientada a apoyar la gestión y organización de los procesos relacionados con los Trabajos Terminales de la Escuela Superior de Cómputo (ESCOM) del Instituto Politécnico Nacional.
+
+La propuesta consiste en centralizar, en un solo entorno digital, la información y las actividades relacionadas con el seguimiento de los Trabajos Terminales, con el propósito de facilitar la comunicación entre los participantes y mejorar la organización de los procesos académicos y administrativos.
+
+La plataforma buscará ofrecer un espacio en el que los alumnos, profesores, directores externos y personal encargado de la gestión académica puedan consultar y dar seguimiento a la información correspondiente a sus actividades y responsabilidades.
+
+De manera preliminar, se contempla que el sistema permita organizar la información de los Trabajos Terminales, facilitar el seguimiento de sus diferentes etapas, gestionar la participación de los involucrados y mantener disponibles los datos y documentos relacionados con cada proceso.
+
+Con esta propuesta se busca reducir la dispersión de información, facilitar el acceso a los datos necesarios y proporcionar una herramienta que contribuya a mejorar la coordinación y el seguimiento de los procesos de Trabajo Terminal.
+
+Esta versión representa una propuesta inicial de solución. Sus funcionalidades, estructura y características específicas se definirán y ajustarán conforme avance el análisis de los requerimientos y el desarrollo del proyecto.
+
+\subsection{Creación del proyecto}
+
+% TODO: Redactar introducción breve del apartado (descripción puntual del proyecto)
+
+\subsubsection{Nombre del proyecto}
+% TODO: Colocar el nombre oficial del proyecto (ej. CATT SYSTEM: Plataforma web para la gestión de Trabajos Terminales en ESCOM-IPN)
+
+\subsubsection{Objetivo}
+% TODO: Redactar el objetivo general (y objetivos específicos si aplica)
+
+\subsubsection{Identificación de requerimientos funcionales}
+% TODO: Redactar o listar los requerimientos funcionales (RF-01, RF-02, etc.)
+
+\subsubsection{Identificación de requerimientos no funcionales}
+Los requerimientos no funcionales establecen las condiciones de calidad y operación que deberá cumplir CATT SYSTEM para ofrecer un servicio adecuado a sus usuarios. Estos requisitos permitirán definir las características esperadas de la plataforma en aspectos como seguridad, rendimiento, disponibilidad, confiabilidad, usabilidad, mantenibilidad, compatibilidad, capacidad e integridad de la información.
+
+Para facilitar su identificación y seguimiento, cada requerimiento cuenta con un identificador único, una categoría, un nombre, una descripción, una prioridad, un criterio de aceptación y un método de verificación.
+
+Los valores cuantitativos establecidos en esta sección corresponden a objetivos preliminares de diseño y deberán validarse mediante las pruebas correspondientes durante el desarrollo del proyecto.
+
+\paragraph{1. Seguridad}
+La seguridad comprende las condiciones necesarias para proteger la información de los usuarios y restringir el acceso a las funcionalidades de la plataforma. Debido a que CATT SYSTEM estará destinado a gestionar información académica y administrativa, deberá contar con mecanismos que permitan identificar a sus usuarios y limitar sus acciones de acuerdo con sus responsabilidades.
+
+\textbf{RNF-01. Autenticación de usuarios}
 \begin{itemize}
-	\item Facilitar la comunicación mediante un chat incluido en el sistema donde el alumno podrá comunicarse con sus compañeros de equipo, maestros de seguimiento, titulares, directores de T.T. para asi no tener problemas con no encontrar a un profesor o tener que buscar o preguntar a terceros sobre el correo institucional del solicitado.
-	\item Gestionar documentos desde un modulo donde se podrá subir, eliminar y editar documentos referentes al proyecto, al que podrá hacer uso de el, el alumno, director de T.T. y maestro de seguimiento.
-	\item Ofrecer una comunicación clara mediante un sistema de notificaciones que vaya  de la mano con el modulo de gestion y consulta de documentos y con el apartado de la información oficial emitida por la catt, buscando mantener alerta a los alumnos o maestros de todo lo que se requiera en el proceso.
-	\item Compartir toda la información emitida por la catt. Asi como información sobre maestros involucrados en el proyecto y de igual forma información de los alumnos para los maestros 
+	\item \textbf{ID:} RNF-01
+	\item \textbf{Categoría:} Seguridad
+	\item \textbf{Nombre:} Autenticación de usuarios.
+	\item \textbf{Descripción:} El sistema deberá permitir el acceso únicamente a usuarios que cuenten con credenciales válidas, con el propósito de evitar el ingreso de personas no autorizadas.
+	\item \textbf{Prioridad:} Alta.
+	\item \textbf{Criterio de aceptación:} Los usuarios deberán poder iniciar sesión mediante credenciales válidas. Cuando se proporcionen datos incorrectos, el sistema deberá rechazar el acceso y mostrar un mensaje informativo.
+	\item \textbf{Método de verificación:} Realizar pruebas de inicio de sesión con credenciales válidas e inválidas.
 \end{itemize}
 
+\textbf{RNF-02. Control de acceso por roles}
+\begin{itemize}
+	\item \textbf{ID:} RNF-02
+	\item \textbf{Categoría:} Seguridad
+	\item \textbf{Nombre:} Control de acceso según el tipo de usuario.
+	\item \textbf{Descripción:} El sistema deberá restringir el acceso a las funcionalidades y a la información de acuerdo con el tipo de usuario y los permisos que tenga asignados.
+	\item \textbf{Prioridad:} Alta.
+	\item \textbf{Criterio de aceptación:} Cada usuario deberá visualizar y utilizar únicamente las funcionalidades para las cuales tenga autorización.
+	\item \textbf{Método de verificación:} Realizar pruebas de acceso utilizando diferentes tipos de cuenta e intentar ingresar a funcionalidades restringidas.
+\end{itemize}
 
-%---------------------------------------------------------
-\section{Usuarios identificados}
+\textbf{RNF-03. Protección de la información personal}
+\begin{itemize}
+	\item \textbf{ID:} RNF-03
+	\item \textbf{Categoría:} Seguridad
+	\item \textbf{Nombre:} Protección de datos personales.
+	\item \textbf{Descripción:} El sistema deberá proteger la información personal y académica almacenada, evitando su exposición a usuarios que no cuenten con autorización para consultarla o modificarla.
+	\item \textbf{Prioridad:} Alta.
+	\item \textbf{Criterio de aceptación:} La información restringida no deberá estar disponible para usuarios sin los permisos correspondientes.
+	\item \textbf{Método de verificación:} Realizar pruebas de acceso a registros de diferentes usuarios y comprobar que se respeten las restricciones de consulta y modificación.
+\end{itemize}
 
+\textbf{RNF-04. Protección de sesiones}
+\begin{itemize}
+	\item \textbf{ID:} RNF-04
+	\item \textbf{Categoría:} Seguridad
+	\item \textbf{Nombre:} Administración segura de sesiones.
+	\item \textbf{Descripción:} El sistema deberá administrar las sesiones de los usuarios de manera segura, evitando que personas no autorizadas puedan utilizar sesiones ajenas o acceder a información después de que la sesión haya finalizado.
+	\item \textbf{Prioridad:} Alta.
+	\item \textbf{Criterio de aceptación:} Al cerrar sesión o cuando esta expire, el usuario deberá perder el acceso a las funcionalidades privadas hasta que vuelva a autenticarse.
+	\item \textbf{Método de verificación:} Realizar pruebas de cierre de sesión, expiración y acceso posterior mediante sesiones finalizadas.
+\end{itemize}
 
-\begin{figure}[htbp!]
-	\begin{center}
-		\includegraphics[width=.8\textwidth]{images/organigramaEm}
-		\caption{Organigrama de la Mueblería Qetzal S. A. de C. V.}
-		\label{fig:organigrama}
-	\end{center}
-\end{figure}
+\paragraph{2. Rendimiento}
+El rendimiento establece los tiempos de respuesta y la velocidad con la que la plataforma deberá ejecutar sus operaciones. CATT SYSTEM deberá proporcionar una experiencia fluida durante la navegación, consulta de información y realización de actividades académicas y administrativas.
+
+\textbf{RNF-05. Tiempo de respuesta de las consultas}
+\begin{itemize}
+	\item \textbf{ID:} RNF-05
+	\item \textbf{Categoría:} Rendimiento
+	\item \textbf{Nombre:} Tiempo de respuesta de consultas.
+	\item \textbf{Descripción:} El sistema deberá responder a las consultas habituales de información en un tiempo adecuado, evitando retrasos que dificulten la interacción de los usuarios con la plataforma.
+	\item \textbf{Prioridad:} Alta.
+	\item \textbf{Criterio de aceptación:} Las consultas comunes deberán completarse en un tiempo objetivo máximo de 2 segundos bajo condiciones normales de operación.
+	\item \textbf{Método de verificación:} Medir los tiempos de respuesta de las consultas mediante pruebas controladas y registrar los resultados obtenidos.
+\end{itemize}
+
+\textbf{RNF-06. Tiempo de ejecución de operaciones}
+\begin{itemize}
+	\item \textbf{ID:} RNF-06
+	\item \textbf{Categoría:} Rendimiento
+	\item \textbf{Nombre:} Tiempo de ejecución de operaciones.
+	\item \textbf{Descripción:} Las operaciones habituales de creación, actualización y almacenamiento de información deberán ejecutarse en tiempos razonables para evitar interrupciones en las actividades de los usuarios.
+	\item \textbf{Prioridad:} Alta.
+	\item \textbf{Criterio de aceptación:} Las operaciones comunes de escritura deberán completarse en un tiempo objetivo máximo de 2 segundos, bajo condiciones normales de operación.
+	\item \textbf{Método de verificación:} Realizar pruebas de creación y modificación de registros, midiendo el tiempo transcurrido desde el envío de la solicitud hasta la confirmación del resultado.
+\end{itemize}
+
+\textbf{RNF-07. Tiempo de carga de la interfaz}
+\begin{itemize}
+	\item \textbf{ID:} RNF-07
+	\item \textbf{Categoría:} Rendimiento
+	\item \textbf{Nombre:} Carga de páginas principales.
+	\item \textbf{Descripción:} Las páginas principales de la plataforma deberán presentar su contenido en tiempos adecuados, procurando que los usuarios puedan comenzar a utilizar las funcionalidades sin esperas prolongadas.
+	\item \textbf{Prioridad:} Media.
+	\item \textbf{Criterio de aceptación:} Se buscará alcanzar un tiempo de Largest Contentful Paint (LCP) igual o inferior a 2.5 segundos en al menos el 75 \% de las visitas evaluadas.
+	\item \textbf{Método de verificación:} Evaluar las páginas mediante herramientas como Lighthouse o PageSpeed Insights, considerando las condiciones de conexión y los dispositivos utilizados.
+\end{itemize}
+
+\paragraph{3. Disponibilidad}
+La disponibilidad establece el tiempo durante el cual la plataforma deberá permanecer accesible para sus usuarios. Debido a que CATT SYSTEM estará relacionado con actividades académicas y administrativas, deberá procurar que sus servicios puedan utilizarse durante los periodos establecidos para la gestión de los Trabajos Terminales.
+
+\textbf{RNF-08. Disponibilidad del sistema}
+\begin{itemize}
+	\item \textbf{ID:} RNF-08
+	\item \textbf{Categoría:} Disponibilidad
+	\item \textbf{Nombre:} Acceso continuo a la plataforma.
+	\item \textbf{Descripción:} El sistema deberá mantenerse disponible durante los periodos de operación establecidos, procurando reducir las interrupciones que puedan afectar las actividades de los usuarios.
+	\item \textbf{Prioridad:} Alta.
+	\item \textbf{Criterio de aceptación:} Se establece como objetivo preliminar una disponibilidad mensual del 99.5 \%, considerando los periodos de servicio definidos para la plataforma.
+	\item \textbf{Método de verificación:} Registrar los periodos de funcionamiento e interrupción del sistema y calcular el porcentaje de disponibilidad mensual.
+\end{itemize}
+
+\textbf{RNF-09. Recuperación ante interrupciones}
+\begin{itemize}
+	\item \textbf{ID:} RNF-09
+	\item \textbf{Categoría:} Disponibilidad
+	\item \textbf{Nombre:} Recuperación de servicios.
+	\item \textbf{Descripción:} El sistema deberá contar con procedimientos que permitan restablecer sus servicios después de una interrupción, procurando reducir el impacto sobre las actividades de los usuarios.
+	\item \textbf{Prioridad:} Alta.
+	\item \textbf{Criterio de aceptación:} Después de una interrupción controlada, los servicios deberán poder restablecerse y permitir nuevamente el acceso a las funcionalidades principales.
+	\item \textbf{Método de verificación:} Realizar pruebas controladas de interrupción y recuperación, verificando el restablecimiento de los servicios principales.
+\end{itemize}
+
+\paragraph{4. Confiabilidad}
+La confiabilidad se refiere a la capacidad del sistema para ejecutar sus operaciones de manera correcta y consistente. CATT SYSTEM deberá manejar adecuadamente los errores que puedan presentarse durante su utilización, procurando evitar resultados inesperados o pérdida de información.
+
+\textbf{RNF-10. Manejo de errores}
+\begin{itemize}
+	\item \textbf{ID:} RNF-10
+	\item \textbf{Categoría:} Confiabilidad
+	\item \textbf{Nombre:} Tratamiento de errores del sistema.
+	\item \textbf{Descripción:} El sistema deberá identificar y manejar los errores que ocurran durante la ejecución de sus operaciones, proporcionando mensajes comprensibles y evitando que los fallos afecten innecesariamente otras funcionalidades.
+	\item \textbf{Prioridad:} Alta.
+	\item \textbf{Criterio de aceptación:} Cuando una operación no pueda completarse, el sistema deberá informar al usuario sobre el resultado y evitar mostrar información técnica sensible.
+	\item \textbf{Método de verificación:} Provocar errores controlados durante diferentes operaciones y comprobar las respuestas y mensajes presentados.
+\end{itemize}
+
+\textbf{RNF-11. Consistencia de las operaciones}
+\begin{itemize}
+	\item \textbf{ID:} RNF-11
+	\item \textbf{Categoría:} Confiabilidad
+	\item \textbf{Nombre:} Consistencia durante las operaciones.
+	\item \textbf{Descripción:} El sistema deberá procurar que las operaciones que involucren información relacionada se ejecuten de manera consistente, evitando que una falla deje registros en estados incompletos o contradictorios.
+	\item \textbf{Prioridad:} Alta.
+	\item \textbf{Criterio de aceptación:} Cuando una operación no pueda completarse correctamente, la información relacionada deberá conservar un estado consistente.
+	\item \textbf{Método de verificación:} Realizar pruebas de interrupción durante operaciones de registro y actualización, comprobando el estado final de la información.
+\end{itemize}
+
+\textbf{RNF-12. Procesamiento de tareas}
+\begin{itemize}
+	\item \textbf{ID:} RNF-12
+	\item \textbf{Categoría:} Confiabilidad
+	\item \textbf{Nombre:} Ejecución confiable de tareas.
+	\item \textbf{Descripción:} Las tareas que no requieran una ejecución inmediata deberán poder procesarse sin interferir innecesariamente con las operaciones habituales de los usuarios. Cuando una tarea falle, se deberá contemplar un mecanismo para gestionar su reintento o identificar su error.
+	\item \textbf{Prioridad:} Media.
+	\item \textbf{Criterio de aceptación:} Las tareas programadas o en segundo plano deberán registrar su resultado y permitir identificar aquellas que no pudieron completarse.
+	\item \textbf{Método de verificación:} Ejecutar tareas de prueba, provocar fallos controlados y verificar el comportamiento del procesamiento y los mecanismos de reintento.
+\end{itemize}
+
+\paragraph{5. Usabilidad}
+La usabilidad establece las condiciones que permitirán que los diferentes tipos de usuarios comprendan y utilicen la plataforma de manera sencilla. CATT SYSTEM deberá ofrecer una interfaz organizada, con opciones de navegación claras y funcionalidades que correspondan a las actividades de cada participante.
+
+\textbf{RNF-13. Facilidad de navegación}
+\begin{itemize}
+	\item \textbf{ID:} RNF-13
+	\item \textbf{Categoría:} Usabilidad
+	\item \textbf{Nombre:} Navegación intuitiva.
+	\item \textbf{Descripción:} La plataforma deberá presentar una estructura de navegación clara y organizada, permitiendo que los usuarios localicen las secciones y funcionalidades que necesitan para realizar sus actividades.
+	\item \textbf{Prioridad:} Alta.
+	\item \textbf{Criterio de aceptación:} Los usuarios deberán poder identificar las secciones principales y acceder a ellas sin requerir instrucciones técnicas especializadas.
+	\item \textbf{Método de verificación:} Realizar pruebas de navegación con usuarios representativos y evaluar si pueden completar actividades habituales.
+\end{itemize}
+
+\textbf{RNF-14. Consistencia de la interfaz}
+\begin{itemize}
+	\item \textbf{ID:} RNF-14
+	\item \textbf{Categoría:} Usabilidad
+	\item \textbf{Nombre:} Uniformidad visual y de interacción.
+	\item \textbf{Descripción:} La interfaz deberá conservar una presentación visual consistente entre sus diferentes secciones, utilizando elementos de navegación, botones, formularios y mensajes con comportamientos y estilos uniformes.
+	\item \textbf{Prioridad:} Media.
+	\item \textbf{Criterio de aceptación:} Los elementos que desempeñen funciones equivalentes deberán mantener una presentación y comportamiento consistentes en los distintos módulos.
+	\item \textbf{Método de verificación:} Revisar las interfaces de los diferentes módulos y comprobar la uniformidad de sus elementos visuales e interactivos.
+\end{itemize}
+
+\textbf{RNF-15. Claridad de mensajes y formularios}
+\begin{itemize}
+	\item \textbf{ID:} RNF-15
+	\item \textbf{Categoría:} Usabilidad
+	\item \textbf{Nombre:} Comprensión de mensajes y formularios.
+	\item \textbf{Descripción:} Los formularios, mensajes de confirmación y notificaciones deberán utilizar un lenguaje claro que permita a los usuarios comprender qué información deben proporcionar y cuál fue el resultado de sus acciones.
+	\item \textbf{Prioridad:} Alta.
+	\item \textbf{Criterio de aceptación:} Los formularios deberán identificar los campos obligatorios y proporcionar mensajes comprensibles cuando existan errores o falten datos.
+	\item \textbf{Método de verificación:} Realizar pruebas de llenado de formularios con datos válidos e inválidos y evaluar la claridad de los mensajes presentados.
+\end{itemize}
+
+\paragraph{6. Mantenibilidad}
+La mantenibilidad establece las condiciones que deberán facilitar la corrección de errores, actualización de funcionalidades y realización de mejoras en la plataforma. Se busca que el sistema pueda evolucionar conforme cambien las necesidades académicas y administrativas de la institución.
+
+\textbf{RNF-16. Organización del sistema}
+\begin{itemize}
+	\item \textbf{ID:} RNF-16
+	\item \textbf{Categoría:} Mantenibilidad
+	\item \textbf{Nombre:} Organización modular.
+	\item \textbf{Descripción:} El sistema deberá mantener una organización estructurada que permita identificar sus diferentes componentes y responsabilidades, facilitando su comprensión y modificación durante las actividades de mantenimiento.
+	\item \textbf{Prioridad:} Media.
+	\item \textbf{Criterio de aceptación:} Las funcionalidades deberán encontrarse organizadas de manera que sea posible identificar los componentes responsables de cada operación.
+	\item \textbf{Método de verificación:} Realizar una revisión de la estructura del sistema y comprobar que sus componentes y responsabilidades puedan identificarse claramente.
+\end{itemize}
+
+\textbf{RNF-17. Facilidad de actualización}
+\begin{itemize}
+	\item \textbf{ID:} RNF-17
+	\item \textbf{Categoría:} Mantenibilidad
+	\item \textbf{Nombre:} Modificación y actualización de funcionalidades.
+	\item \textbf{Descripción:} La plataforma deberá permitir incorporar mejoras, corregir errores y modificar funcionalidades sin provocar alteraciones innecesarias en otros componentes del sistema.
+	\item \textbf{Prioridad:} Media.
+	\item \textbf{Criterio de aceptación:} Las modificaciones realizadas en una funcionalidad no deberán afectar el comportamiento de otras funcionalidades que no estén relacionadas con el cambio.
+	\item \textbf{Método de verificación:} Realizar modificaciones controladas y ejecutar pruebas de regresión para comprobar que las funcionalidades existentes continúen operando correctamente.
+\end{itemize}
+
+\paragraph{7. Compatibilidad}
+La compatibilidad establece las condiciones necesarias para que los usuarios puedan acceder a CATT SYSTEM desde diferentes navegadores y dispositivos. Debido a que los participantes podrán utilizar equipos distintos, la plataforma deberá procurar una experiencia funcional sin depender de un único entorno de acceso.
+
+\textbf{RNF-18. Compatibilidad con navegadores}
+\begin{itemize}
+	\item \textbf{ID:} RNF-18
+	\item \textbf{Categoría:} Compatibilidad
+	\item \textbf{Nombre:} Funcionamiento en navegadores web.
+	\item \textbf{Descripción:} El sistema deberá poder utilizarse desde los principales navegadores web actuales, procurando conservar el funcionamiento de sus funcionalidades principales.
+	\item \textbf{Prioridad:} Alta.
+	\item \textbf{Criterio de aceptación:} Las funcionalidades principales deberán operar correctamente en las versiones estables actuales de Google Chrome, Mozilla Firefox y Microsoft Edge.
+	\item \textbf{Método de verificación:} Realizar pruebas de acceso, navegación y ejecución de operaciones principales en los navegadores establecidos.
+\end{itemize}
+
+\textbf{RNF-19. Adaptabilidad a dispositivos}
+\begin{itemize}
+	\item \textbf{ID:} RNF-19
+	\item \textbf{Categoría:} Compatibilidad
+	\item \textbf{Nombre:} Adaptación a diferentes tamaños de pantalla.
+	\item \textbf{Descripción:} La interfaz deberá adaptarse a diferentes resoluciones de pantalla para permitir su utilización desde computadoras de escritorio, laptops, tabletas y teléfonos móviles.
+	\item \textbf{Prioridad:} Media.
+	\item \textbf{Criterio de aceptación:} Las secciones principales deberán conservar su legibilidad y permitir la interacción con sus elementos sin presentar desbordamientos que impidan su utilización.
+	\item \textbf{Método de verificación:} Evaluar las interfaces mediante diferentes resoluciones y dispositivos, comprobando la visualización y funcionamiento de sus elementos.
+\end{itemize}
+
+\paragraph{8. Capacidad y concurrencia}
+La capacidad y concurrencia establecen las condiciones de operación esperadas cuando diferentes usuarios utilizan la plataforma al mismo tiempo. Para CATT SYSTEM se considera una población inicial aproximada de 300 alumnos, además de profesores, directores externos y personal administrativo.
+
+Es importante distinguir entre la cantidad de usuarios registrados y la cantidad de usuarios concurrentes. El hecho de contar con 300 alumnos registrados no implica que todos utilicen la plataforma simultáneamente.
+
+\textbf{RNF-20. Usuarios concurrentes}
+\begin{itemize}
+	\item \textbf{ID:} RNF-20
+	\item \textbf{Categoría:} Capacidad y concurrencia
+	\item \textbf{Nombre:} Atención de usuarios simultáneos.
+	\item \textbf{Descripción:} El sistema deberá permitir que diferentes usuarios accedan y realicen operaciones de manera simultánea, procurando mantener tiempos de respuesta adecuados y evitar errores ocasionados por la concurrencia.
+	\item \textbf{Prioridad:} Alta.
+	\item \textbf{Criterio de aceptación:} Se establece como objetivo preliminar soportar entre 50 y 100 usuarios simultáneos durante las operaciones habituales, manteniendo los objetivos de rendimiento establecidos.
+	\item \textbf{Método de verificación:} Realizar pruebas de carga simulando diferentes cantidades de usuarios concurrentes y medir los tiempos de respuesta, errores y comportamiento general del sistema.
+\end{itemize}
+
+\textbf{RNF-21. Crecimiento de la capacidad}
+\begin{itemize}
+	\item \textbf{ID:} RNF-21
+	\item \textbf{Categoría:} Capacidad y concurrencia
+	\item \textbf{Nombre:} Capacidad de crecimiento.
+	\item \textbf{Descripción:} El sistema deberá permitir evaluar e incrementar su capacidad de atención conforme aumente la cantidad de usuarios y las necesidades de operación de la plataforma.
+	\item \textbf{Prioridad:} Media.
+	\item \textbf{Criterio de aceptación:} La plataforma deberá permitir identificar los recursos y componentes que requieran mejoras cuando se incremente la carga de trabajo.
+	\item \textbf{Método de verificación:} Realizar pruebas progresivas de carga y analizar el comportamiento del sistema al aumentar la cantidad de solicitudes y usuarios simultáneos.
+\end{itemize}
+
+\paragraph{9. Integridad de la información}
+La integridad de la información establece las condiciones necesarias para conservar los datos académicos y administrativos de manera correcta, completa y consistente. CATT SYSTEM deberá procurar que los registros relacionados con los Trabajos Terminales mantengan su correspondencia y que las modificaciones se realicen únicamente mediante operaciones autorizadas.
+
+\textbf{RNF-22. Validación de información}
+\begin{itemize}
+	\item \textbf{ID:} RNF-22
+	\item \textbf{Categoría:} Integridad de la información
+	\item \textbf{Nombre:} Validación de datos ingresados.
+	\item \textbf{Descripción:} El sistema deberá validar la información proporcionada por los usuarios antes de almacenarla, evitando registros incompletos, incorrectos o que no cumplan con las condiciones establecidas para cada operación.
+	\item \textbf{Prioridad:} Alta.
+	\item \textbf{Criterio de aceptación:} Los datos que no cumplan con las validaciones correspondientes deberán ser rechazados y el sistema deberá informar al usuario sobre los campos que requieren corrección.
+	\item \textbf{Método de verificación:} Realizar pruebas de registro y modificación utilizando datos válidos, incompletos e incorrectos.
+\end{itemize}
+
+\textbf{RNF-23. Conservación de registros}
+\begin{itemize}
+	\item \textbf{ID:} RNF-23
+	\item \textbf{Categoría:} Integridad de la información
+	\item \textbf{Nombre:} Conservación de la información registrada.
+	\item \textbf{Descripción:} El sistema deberá procurar que la información almacenada se conserve de manera consistente y permanezca disponible para su consulta por los usuarios autorizados durante los periodos establecidos para la operación de la plataforma.
+	\item \textbf{Prioridad:} Alta.
+	\item \textbf{Criterio de aceptación:} Los registros almacenados correctamente deberán conservar sus datos y relaciones después de cerrar la sesión o finalizar una operación.
+	\item \textbf{Método de verificación:} Registrar información, finalizar la sesión, ingresar nuevamente y comprobar que los datos se mantengan disponibles y sin modificaciones inesperadas.
+\end{itemize}
+
+\textbf{RNF-24. Trazabilidad de modificaciones}
+\begin{itemize}
+	\item \textbf{ID:} RNF-24
+	\item \textbf{Categoría:} Integridad de la información
+	\item \textbf{Nombre:} Seguimiento de modificaciones.
+	\item \textbf{Descripción:} Las modificaciones relevantes realizadas sobre la información académica y administrativa deberán poder identificarse mediante registros que permitan conocer la acción realizada, el usuario responsable y el elemento afectado.
+	\item \textbf{Prioridad:} Alta.
+	\item \textbf{Criterio de aceptación:} Las operaciones definidas como relevantes deberán contar con información suficiente para identificar quién realizó la acción y sobre qué registro se efectuó.
+	\item \textbf{Método de verificación:} Realizar modificaciones de prueba y comprobar que se genere la información de seguimiento correspondiente.
+\end{itemize}
+
+\paragraph{Consideraciones finales}
+Los requerimientos no funcionales anteriores constituyen una propuesta inicial de las condiciones que deberá cumplir CATT SYSTEM. Su finalidad es establecer criterios de calidad que orienten el desarrollo y permitan evaluar posteriormente el comportamiento de la plataforma.
+
+Las prioridades asignadas representan una primera estimación de importancia para el proyecto y podrán modificarse conforme se definan con mayor precisión las necesidades de los usuarios.
+
+Asimismo, los valores relacionados con tiempos de respuesta, disponibilidad y usuarios concurrentes deberán validarse mediante pruebas durante las etapas posteriores. De esta manera, será posible determinar el grado de cumplimiento de los requerimientos y realizar los ajustes necesarios.
 
 
 %---------------------------------------------------------
